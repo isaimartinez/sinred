@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Sinred was built, a chat that runs entirely on a Mac</title>
+<meta name="description" content="The path of a message, how a reply is measured, MLX against llama.cpp on an M2 Pro, what went wrong, and seven exercises to practice.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Bricolage;src:url(font/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#edf1ee,#16201d);--surface:light-dark(#fff,#202c28);--ink:light-dark(#16211e,#eaf1ee);--mute:light-dark(#4c5b56,#a3b3ad);
+--brand:light-dark(#0f4c45,#8ed6c8);--soft:light-dark(#d9e7e2,#2a3f39);--line:light-dark(#d3dcd7,#31403b);
+--wait:light-dark(#b86e0b,#f0b252);--write:light-dark(#1b7f72,#5cc2b1);--focus:light-dark(#5b3fb0,#c9b6ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Bricolage,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;font-weight:750;max-width:14ch;color:var(--brand);text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.12;letter-spacing:-.022em;font-weight:700;max-width:24ch;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:650}
+p{max-width:66ch}
+a{color:var(--brand);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+code{font:.86em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+figcaption{margin-top:10px}
+.small,figcaption{font-size:16px;line-height:1.5;color:var(--mute)}
+.wrap{max-width:1080px;margin:auto;padding:0 24px}
+header{padding:clamp(48px,9vw,112px) 0 clamp(36px,5vw,64px)}
+header p{margin-top:24px;font-size:clamp(19px,2vw,22px);line-height:1.5;color:var(--mute);max-width:54ch}
+section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid var(--line);display:grid;gap:28px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;align-items:start}
+.stack{display:grid;gap:14px}
+/* The annotated trace */
+.trace{display:grid;gap:12px;margin-top:clamp(36px,6vw,64px)}
+.trace .strip{display:flex;height:34px}
+.wait{background:repeating-linear-gradient(115deg,var(--wait) 0 5px,transparent 5px 10px);border:1.5px solid var(--wait)}
+.write{background:var(--write)}
+.trace .strip .wait{flex:257 0 0}.trace .strip .write{flex:253 0 0;border-radius:0 5px 5px 0}
+.trace .notes{display:grid;grid-template-columns:257fr 253fr;gap:0;font-size:16px;line-height:1.45;color:var(--mute)}
+.trace .notes>div{padding-right:16px}
+.trace b{display:block;color:var(--ink);font-size:clamp(20px,2.6vw,28px);line-height:1.2;letter-spacing:-.015em}
+/* The path */
+.path{list-style:none;counter-reset:step;display:grid;gap:0}
+.path li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,17rem) minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
+.path li:first-child{border-top:0;padding-top:0}
+.path li::before{content:counter(step);font-size:28px;font-weight:700;line-height:1.1;color:var(--write)}
+.path p{color:var(--mute)}
+/* Bars */
+.bars{display:grid;gap:26px}
+.bars .group{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 7.5rem;gap:14px;align-items:center}
+.row i{display:block;height:24px;width:calc(var(--v)*1%);background:var(--write);border-radius:0 4px 4px 0}
+.row.other i{background:none;border:1.5px solid var(--write)}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 24px 12px 0;border-top:1px solid var(--line)}
+th{font-weight:650}
+thead th{border-top:0;color:var(--mute);font-weight:500}
+/* Exercises */
+.practice{list-style:none;display:grid}
+.practice li{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.practice li:first-child{border-top:0;padding-top:0}
+details{max-width:66ch}
+summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+details p{padding:12px 16px;background:var(--surface);border-radius:10px}
+footer{padding:32px 0 64px;border-top:1px solid var(--line)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}
+.path li{grid-template-columns:36px minmax(0,1fr)}.path li p{grid-column:2}
+.row{grid-template-columns:minmax(0,1fr) auto}.row span:first-child{grid-column:1/-1;margin-bottom:-6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>A chat that runs entirely on a Mac</h1>
+  <p>Sinred is a Next.js app that talks to a 4-billion-parameter model on the same machine. This page covers how it works, how it was measured, what went wrong, and what you can change to practice.</p>
+  <figure class="trace">
+    <div class="strip" role="img" aria-label="Bar of a real reply: 257 milliseconds waiting and 253 writing"><span class="wait"></span><span class="write"></span></div>
+    <div class="notes">
+      <div><b>257 ms</b>reading the message, until the first text</div>
+      <div><b>253 ms</b>writing the other 14 tokens, at 55.3 per second</div>
+    </div>
+    <figcaption>A real reply of 15 tokens, measured on 2026-12-23 on a MacBook Pro M2 Pro with 32 GB. The writing time was worked out from its speed.</figcaption>
+  </figure>
+</header>
+
+<section>
+  <h2>The path of a message</h2>
+  <ol class="path">
+    <li><h3>The browser sends it</h3><p>It notes the time and calls <code>POST /api/chat</code> with the whole conversation. The model keeps no memory between requests, so it is given all of it every time. See <code>lib/use-chat.ts</code>.</p></li>
+    <li><h3>The app checks who is asking</h3><p>Another page open in the same browser gets a 403. A model that is not on the list gets a 400. See <code>app/api/chat/route.ts</code>.</p></li>
+    <li><h3>The app calls the model</h3><p>It goes to <code>127.0.0.1:8080</code>, and no address off this machine is accepted. It always sends <code>max_tokens</code>, because without it <code>mlx_lm.server</code> stops at 512. See <code>lib/mlx.ts</code>.</p></li>
+    <li><h3>The text comes back in pieces</h3><p>The app forwards the stream untouched. A network chunk can cut a line in half, so <code>lib/sse.ts</code> keeps the incomplete part for the next one.</p></li>
+    <li><h3>The browser does the arithmetic</h3><p>Three times and the server's token count give the wait, the total and the speed. Then it asks for the process's memory. See <code>lib/metrics.ts</code>.</p></li>
+  </ol>
+  <div class="two">
+    <figure><img src="img/screen.jpg" width="1024" height="768" alt="The app with two replies and their traces on the same scale"><figcaption>Two replies on one scale. You can compare the bars before reading the numbers.</figcaption></figure>
+    <figure><img src="img/offline.jpg" width="1024" height="768" alt="The Offline panel, with the path from the browser to the app and from the app to the model"><figcaption>"Offline" shows the path and says whether the Mac is online. It does not turn off Wi-Fi.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Measuring a reply without fooling yourself</h2>
+  <div class="two">
+    <div class="stack"><h3>Speed leaves out the wait</h3><p>Reading the message and writing the reply are different jobs. Add them up, and a long question makes the model look slow. Here speed is <code>(tokens - 1) / time after the first text</code>. One is subtracted because the first token arrives just as that time starts.</p></div>
+    <div class="stack"><h3>"Memory" is several numbers</h3><p>RSS counts what the process has resident. The footprint is what Activity Monitor shows. The app publishes both by name, and lists installed RAM apart, because that is not what the model uses.</p></div>
+    <div class="stack"><h3>Missing is not zero</h3><p>If you stop a reply, the server never sends the token count. The app says so and leaves the speed empty.</p></div>
+    <div class="stack"><h3>One reply is not a conversation</h3><p>These numbers come from short replies. Nobody measured 10 minutes straight here, so there is no thermal curve to show.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>The same model on two engines</h2>
+  <p>Qwen3 4B Instruct 2507, with a 512-token prompt and 128 generated tokens. Each number is the median of five runs on the same Mac.</p>
+  <div class="bars">
+    <div class="group"><h3>Writing the reply, in tokens per second</h3>
+      <div class="row"><span>MLX</span><i style="--v:100"></i><span>65.2</span></div>
+      <div class="row other"><span>llama.cpp</span><i style="--v:79.3"></i><span>51.7</span></div></div>
+    <div class="group"><h3>Reading the prompt, in tokens per second</h3>
+      <div class="row"><span>MLX</span><i style="--v:78.6"></i><span>403.6</span></div>
+      <div class="row other"><span>llama.cpp</span><i style="--v:100"></i><span>513.4</span></div></div>
+  </div>
+  <p class="small">Each group has its own scale. These are two different quantizations, MLX 4-bit and Q4_K_M, so this compares each whole package. In the chat the speed was lower, 52.3 to 57.2, and the cause was not investigated. The runs are in <a href="../../benches/README.md">benches</a>.</p>
+</section>
+
+<section>
+  <h2>The decisions, and what each one costs</h2>
+  <div class="table"><table>
+    <thead><tr><th>Decision</th><th>Why</th><th>What you lose</th></tr></thead>
+    <tbody>
+      <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Quality. A larger model reasons better</td></tr>
+      <tr><th>Next.js in the middle</th><td>The browser never touches the model, and limits have one place to live</td><td>One more hop, inside the same machine</td></tr>
+      <tr><th>The stopwatch in the browser</th><td>It measures what the person waits for</td><td>It is not directly comparable with a benchmark</td></tr>
+      <tr><th>The model's revision pinned by hash</th><td>Two people measure the same bytes</td><td>It has to be updated by hand</td></tr>
+      <tr><th>Minimal Markdown, no library</th><td>About fifty lines you can read in full</td><td>Lists and tables stay as text</td></tr>
+      <tr><th>The typeface inside the package</th><td>Asking Google for it would break the offline demo</td><td>78 KB in the repo for this page</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What went wrong</h2>
+  <div class="two">
+    <div class="stack"><h3>The model was on disk and could not be found</h3><p>Downloading it by hash does not create the <code>main</code> reference, and offline nothing could find it. The rule it left: test the main promise first.</p></div>
+    <div class="stack"><h3>One error blamed another</h3><p>A wrong address showed up as "server down", and the suggested command fixed nothing. A <code>catch</code> that was too broad swallowed the reason.</p></div>
+    <div class="stack"><h3>Two benchmarks measured different things</h3><p>One generated from scratch and the other after reading 512 tokens. Before comparing two numbers, check that they measure the same thing.</p></div>
+    <figure><img src="img/no-server.jpg" width="1024" height="768" loading="lazy" alt="The app, in its dark theme, says the server is not running and gives the command to start it"><figcaption>With no server, the screen gives the exact command and recovers by itself once you run it.</figcaption></figure>
+  </div>
+  <p>The full list is in the <a href="../agent-log.md">agent log</a>.</p>
+</section>
+
+<section>
+  <h2>Seven exercises to practice</h2>
+  <p>They go from small to large. Do each one on its own branch, and call it done when <code>./scripts/gate.sh</code> passes.</p>
+  <ol class="practice">
+    <li><h3>1. Make a reply get cut off</h3><p>Lower <code>MAX_TOKENS</code> to 40 and ask for a story. Find what tells the browser that the reply is incomplete.</p>
+      <details><summary>Hint</summary><p>Look for <code>finish_reason</code> in <code>lib/sse.ts</code> and follow the value <code>length</code> to the screen.</p></details></li>
+    <li><h3>2. Add "New conversation"</h3><p>A button that clears the turns. Decide what happens if it is pressed while the model is writing.</p>
+      <details><summary>Hint</summary><p>The state lives in <code>useChat</code>. Abort first, then clear.</p></details></li>
+    <li><h3>3. Draw real lists</h3><p>Today a line that starts with "- " is plain text. Turn it into a list, and write the test before the code.</p>
+      <details><summary>Hint</summary><p>Add a type to <code>Block</code> in <code>lib/text.ts</code>. Mind the list that has only half arrived.</p></details></li>
+    <li><h3>4. Find out why the chat is slower than the benchmark</h3><p>There are about 10 tokens per second nobody has explained. Change one thing per try and write down each result.</p>
+      <details><summary>Hint</summary><p>Start by measuring <code>mlx_lm.server</code> with <code>curl</code>, without Next.js. Then remove <code>top_p</code> and <code>top_k</code>.</p></details></li>
+    <li><h3>5. Measure 10 minutes straight</h3><p>A script that keeps asking for replies and saves the speed of each. It is the thermal curve this repo is missing.</p>
+      <details><summary>Hint</summary><p>Always send the same message with no history, so that only the temperature changes. Note whether the Mac is plugged in.</p></details></li>
+    <li><h3>6. Try another model</h3><p>Download an 8B one in MLX format, pick it in the app and measure it. If it is one that reasons before answering, you will see a long silence: make the screen explain it.</p>
+      <details><summary>Hint</summary><p>The reasoning arrives in another field of the <code>delta</code>, which <code>lib/sse.ts</code> ignores today.</p></details></li>
+    <li><h3>7. Score the answers</h3><p>The app warns that quality has not been scored. Write 20 cases of summarizing, rewriting and extracting, each with an answer that can be checked, and publish how many pass.</p>
+      <details><summary>Hint</summary><p>Start with extracting: "what day is the appointment?" checks itself. Run each case three times, because the temperature is not zero.</p></details></li>
+  </ol>
+</section>
+
+<section>
+  <h2>What is still open</h2>
+  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried with another model either, or in Safari or Firefox.</p>
+</section>
+
+<footer class="small"><p>The code was written with Claude Code from a brief by Isai Martinez. Continue with the <a href="../../README.md">README</a>, the <a href="../design/identity.md">design system</a> or the <a href="../code-system.md">code system</a>.</p></footer>
+</div>
+</body>
+</html>

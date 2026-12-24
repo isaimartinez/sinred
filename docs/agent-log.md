@@ -1,0 +1,45 @@
+# Agent log
+
+What went wrong while building this with an agent, how it was noticed, and the rule it left. Everything here is from 2026-12-23.
+
+## The downloaded model did not exist offline
+
+The download pins its revision by hash, so everyone gets the same bytes. Done that way, Hugging Face does not create the `main` reference, and with `HF_HUB_OFFLINE=1` the model was not found even though it was on disk. Online, nobody would have noticed: it would have looked it up again.
+
+**Noticed** by trying to load it offline before writing the app.
+**Rule:** test the main promise first. `download-model.sh` now writes the reference when it is missing.
+
+## A configuration error said "server down"
+
+With an `MLX_BASE_URL` on another machine the request was blocked, but a broad `catch` swallowed the reason, and the screen asked for `serve.sh`, which fixed nothing.
+
+**Noticed** by starting the app with a URL elsewhere, on purpose.
+**Rule:** whatever validates configuration goes outside the network's `try`. A test covers it.
+
+## Two benchmarks that did not measure the same thing
+
+By default `llama-bench` generates from an empty context, and `mlx_lm.benchmark` does it after reading 512 tokens. With the defaults, the table would have compared two different jobs.
+
+**Noticed** by reading the code of `mlx_lm.benchmark` before writing the script.
+**Rule:** before comparing two numbers, check that they measure the same thing.
+
+## 0.29 GB of memory
+
+llama.cpp's footprint came out almost ten times smaller than the model itself. It does not use less: macOS leaves the weights out of that counter, because they are read as a mapped file.
+
+**Noticed** because the number was too good.
+**Rule:** every memory figure names its counter. The table also publishes RSS, which is in both.
+
+## The picker covered the name on a phone
+
+At 375 px the model picker sat on top of the wordmark. On a desktop everything looked right.
+
+**Noticed** in the phone screenshot.
+**Rule:** look at every change to the top bar at 375 px too.
+
+## The repository was first published in Spanish
+
+The brief asked for a Spanish README and interface, and also for this repo to follow Patchwell, where everything is in English. The agent followed the first and mentioned the difference only at the end.
+
+**Noticed** by the owner, after it was public.
+**Rule:** when two instructions disagree, ask before publishing. `scripts/gate.sh` now fails on Spanish text.

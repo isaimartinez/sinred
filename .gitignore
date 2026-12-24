@@ -1,0 +1,23 @@
+# dependencies and builds
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.venv/
+__pycache__/
+
+# personal settings
+.env
+.env.*
+!.env.example
+
+# weights and caches: never in the repository
+models/
+.cache/
+huggingface/
+*.safetensors
+*.gguf
+*.npz
+
+.DS_Store
+*.log

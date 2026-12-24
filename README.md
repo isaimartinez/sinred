@@ -1,0 +1,137 @@
+# Sinred
+
+A Next.js chat that talks only to a language model running on your Mac, with [MLX](https://github.com/ml-explore/mlx). Every reply shows its speed, its wait and its memory. There is no cloud API and there are no keys. The name is Spanish for "no network".
+
+<img src="docs/howto/img/screen.jpg" alt="The app with two replies. Under each one, a bar separates waiting time from writing time. On the right: speed, time to first text and memory." width="820">
+
+The bar under each reply is its time: the striped part is the wait until the first text, the solid part is how long it took to write. All bars share one scale, so you can compare them at a glance.
+
+## Run it locally
+
+You need a Mac with Apple Silicon, Python 3 and Node.js 24 ([`.tool-versions`](.tool-versions)). 16 GB of memory is the intended minimum for the 4B model, but it has only been tried on the 32 GB Mac below.
+
+```bash
+git clone https://github.com/isaimartinez/sinred.git
+cd sinred
+```
+
+1. Create the environment and install `mlx-lm`:
+
+   ```bash
+   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+   ```
+
+2. Download the model: 2.1 GB for the chat and 2.3 GB for the comparison benchmark. `./scripts/download-model.sh mlx` gets only the chat's:
+
+   ```bash
+   ./scripts/download-model.sh
+   ```
+
+3. Start the model server and leave it running:
+
+   ```bash
+   ./scripts/serve.sh
+   ```
+
+4. In a second terminal, from the same folder, start the app:
+
+   ```bash
+   npm install
+   ```
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open http://127.0.0.1:4317
+
+The model goes to the Hugging Face cache (`~/.cache/huggingface`) and the GGUF to `models/`. Neither goes into git.
+
+## The offline demo
+
+1. Do the full setup once, with internet.
+2. Turn off the Mac's Wi-Fi.
+3. Send a message. It should answer just the same.
+
+The **Offline** button in the app shows the path of a message, and whether the Mac is online at that moment. It does not turn off Wi-Fi.
+
+**What was checked:** on 2026-12-23 both processes ran in a macOS sandbox that denied every connection except to localhost, and the chat gave a full answer. It has not been tried with Wi-Fi actually off.
+
+## Measurements
+
+On a MacBook Pro with an Apple M2 Pro, 32 GB and macOS 27.2.1, plugged in. It has a fan. Median of five runs with a 512-token prompt and 128 generated tokens, on 2026-12-23:
+
+| | MLX, the chat's runtime | llama.cpp, the comparison |
+| --- | --- | --- |
+| Generation | 65.2 tokens/s | 51.7 tokens/s |
+| Prompt reading | 403.6 tokens/s | 513.4 tokens/s |
+| Peak resident memory (RSS) | 2.45 GB | 2.66 GB |
+| Peak footprint | 3.20 GB | 0.29 GB |
+| Version | mlx-lm 0.32.2, mlx 0.33.0 | Homebrew 1.2.0, commit `7b923e60a` |
+| Format | MLX, 4-bit | GGUF, Q4_K_M |
+
+Here MLX writes faster and llama.cpp reads faster. These are two different quantizations of the same model, so the table compares each whole package, not only the engines. **Do not compare the two footprints:** llama.cpp's leaves out the weights, which it reads as a mapped file.
+
+In the chat, nine short replies that day ran at 52.3 to 57.2 tokens/s, with 183 to 322 ms to the first text. That is slower than the benchmark, and the cause was not investigated.
+
+### Run the benchmarks
+
+Stop the chat's server first, because it uses the same GPU:
+
+```bash
+./scripts/bench-mlx.sh
+```
+
+```bash
+brew install llama.cpp
+```
+
+```bash
+./scripts/bench-llama.sh
+```
+
+Each script writes its table to [`benches/`](benches/README.md), with the five runs and your Mac's details.
+
+### The model
+
+Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), under the Apache 2.0 license.
+
+| | Repository | Revision | sha256 |
+| --- | --- | --- | --- |
+| Chat | [`mlx-community/Qwen3-4B-Instruct-2507-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit), `model.safetensors` | `50d42775` | `2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f` |
+| Comparison | [`unsloth/Qwen3-4B-Instruct-2507-GGUF`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` | `a06e946b` | `3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597` |
+
+`download-model.sh` pins the revisions and prints the hashes so you can compare them.
+
+## Three technical decisions
+
+1. **The browser never meets the model.** It talks only to the app, and the app talks to `127.0.0.1:8080`. A browser rule (`connect-src 'self'`) blocks any other destination, and the app refuses an `MLX_BASE_URL` that is not this machine.
+2. **The stopwatch is in the browser.** It measures what the person waits for, app and proxy included. The token count comes from `mlx_lm.server`.
+3. **Memory is the process's own.** It is read from macOS, and the screen says which counter it is. Installed RAM is listed apart, under its own name.
+
+## Limits
+
+- `mlx_lm.server` is not a production server. It says so when it starts.
+- Both servers listen on this machine only. Do not expose them to the network.
+- A 4B model is good for focused conversation, summarizing, rewriting and extracting data. It does not replace a large model for long reasoning, hard code or recent facts.
+- The quality of its answers has not been scored here, in English or in Mexican Spanish.
+- A cold number does not describe a long conversation, above all on a MacBook Air, which has no fan. Nothing here ran for 10 minutes straight, so there is no thermal curve.
+- The default is the 4B model even with 32 GB, so the demo can be repeated on 16 GB. A mixture-of-experts model of about 30B needs 32 GB or more and its own measurement, which was not done.
+- The picker lists the MLX models in your Hugging Face cache. Only the 4B one was tried.
+- Ollama is not this repo's runtime.
+
+## How it was built
+
+| To see | Read |
+| --- | --- |
+| The whole walkthrough, with exercises to practice | [docs/howto](docs/howto/index.html). Open it with `open docs/howto/index.html` |
+| Colors, type, the trace and the voice | [docs/design/identity.md](docs/design/identity.md) |
+| Where each file goes, and why | [docs/code-system.md](docs/code-system.md) |
+| What went wrong, and the rule each mistake left | [docs/agent-log.md](docs/agent-log.md) |
+| The rules for working here with agents | [CLAUDE.md](CLAUDE.md) |
+
+`./scripts/gate.sh` runs every check. The code was written with Claude Code from a brief by Isai Martinez.
+
+## Licenses
+
+The code is [MIT](LICENSE). The model is not in the repo and has its own license, Apache 2.0. The typeface is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), under the SIL Open Font License 1.1.
