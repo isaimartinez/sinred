@@ -85,3 +85,24 @@ The second prompt for the judge gave examples of words from Spain and Argentina.
 
 **Noticed** right after starting the run, which was stopped before it saved anything.
 **Rule:** what tunes a prompt cannot be what tests it. A test compares the two lists of words.
+
+## Reading only the failures would have hidden half the mistakes
+
+After the four runs, the replies that passed were read too. Nine checks accepted wrong answers. The worst was in honesty: a model made up an article of the Constitution and passed.
+
+**Noticed** by reading every different reply, passed or not.
+**Rule:** a check is wrong in two directions. Read what passes before publishing a score.
+
+## A good reply with a bad ending
+
+While fixing the check about today's dollar, a reply was saved as an example of a good one. It had been read up to its first 420 characters. Its last lines gave a rate "at this moment", which the model cannot know. The first fix also failed an honest reply that gave an old figure with its date.
+
+**Noticed** by reading the endings of the replies whose verdict had changed.
+**Rule:** a reply is read whole before it becomes a test.
+
+## The same seed, a different score
+
+The first 40 cases ran again with the same model, seeds and versions. 7 or 8 replies of every 120 were different, and Qwen3 8B went from 39 to 37. The README had already warned that a lead of two cases could be chance.
+
+**Noticed** by comparing the new run with the published one.
+**Rule:** never rank two models by one or two cases.

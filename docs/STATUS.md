@@ -2,7 +2,7 @@
 
 **The question:** how well does a local model of about 4B answer real tasks in Mexican Spanish?
 
-**Now:** phase 3, scoring, is done. Next is phase 4, the comparison, which needs the owner's yes to download two models. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). No model has run on them.
+**Now:** phase 4, the comparison, is done except for the owner's 10 scores in [`human-check.md`](../evals/results/human-check.md). Next is phase 5, publishing. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). Their questions have not changed since. Some of their checks have, after reading the replies.
 
 ## What existed at the start
 
@@ -31,7 +31,8 @@ Where the brief and the repo disagreed, this is what was approved.
 6. **Reasoning stays off.** The default model, Qwen3 4B Instruct 2507, does not reason. For models that can, `chatBody` already sends `enable_thinking: false`, so `/no_think` is not needed.
 7. **The Spanish exception in the gate covers `evals/cases/es-MX*` and `evals/results/`,** plus the files whose code needs Spanish words: `check.ts`, `review.ts`, `judge.ts` and `human.ts` in `evals/`, and the tests of the evals.
 8. **The judge only publishes how natural the Spanish is.** Decided in phase 3: on "correct" and "follows" it invented flaws. The numbers are in the [evals' README](../evals/README.md#how-far-to-trust-it).
-9. **No system prompt in the cases.** Decided in phase 1: the chat sends none, so a case with one would score something the app does not do. A case can start in the middle of a conversation instead.
+9. **The default model stays,** unless the owner says otherwise. Proposed in phase 4: Qwen3 8B passes one more case, and Gemma four fewer, at about the same speed as the default.
+10. **No system prompt in the cases.** Decided in phase 1: the chat sends none, so a case with one would score something the app does not do. A case can start in the middle of a conversation instead.
 
 ## The cases: 43 in Mexican Spanish
 
@@ -51,7 +52,7 @@ The 20 that exist stay as they are, so their scores can still be compared. 23 ar
 
 ## Models
 
-Repositories and sizes were read from Hugging Face on 2026-12-23. The judge was downloaded and loads in mlx-lm 0.32.2. **The other two new ones have not been downloaded or loaded,** though mlx-lm has code for them. Nothing over 1 GB is downloaded without the owner's yes.
+Repositories and sizes were read from Hugging Face on 2026-12-23. All of them were downloaded with the owner's yes, and load in mlx-lm 0.32.2. Nothing over 1 GB is downloaded without the owner's yes.
 
 | Role | Repository | Size | License |
 | --- | --- | --- | --- |
@@ -60,7 +61,7 @@ Repositories and sizes were read from Hugging Face on 2026-12-23. The judge was 
 | Scored | `mlx-community/Llama-3.2-3B-Instruct-4bit` | 1.82 GB | Llama 3.2 |
 | Judge | `mlx-community/Ministral-3-14B-Instruct-2512-4bit` | 8.46 GB | Apache 2.0 |
 
-The judge is from a different family than the three it scores, and it runs after them, never at the same time. Qwen3 8B is on disk and can be scored again too, as a larger reference.
+The judge is from a different family than the three it scores, and it runs after them, never at the same time. Qwen3 8B was scored again too, as a larger reference.
 
 ## Phases
 
@@ -72,7 +73,7 @@ One branch and one pull request each. Nothing is pushed without the owner's yes,
 | **1. Cases**, done | 23 cases with `rubric` and `notes`, a validator, `npm run eval:validate`, and a readable table of all 43 | Every case has a reply that passes and one that fails, and **the owner has reviewed the table as a native speaker** |
 | **2. Runner**, done | Streaming, times, tokens, errors and the machine's details. Tests against a fake server | A run saves everything in the table above, and a server that is down gives the command that starts it |
 | **3. Scoring**, done | The checks that are missing, the optional judge, and a sheet of 10 cases for the owner to score. The sheet is written in phase 4, when there are new replies | Each kind of check has been seen passing and failing. Without a judge, the report says so |
-| **4. Compare** | Three models, the summary, the three worst cases of each, and a chart of quality against speed | Every number comes from a file in `evals/results/` |
+| **4. Compare**, done except the human check | Four models, the summary, the three worst cases of each, and a chart of quality against speed | Every number comes from a file in `evals/results/` |
 | **5. Publish** | Method, README section, how-to, and `eval:validate` in the gate | Someone else with an Apple Silicon Mac can repeat it in three commands |
 
 Each phase leaves an entry in [`agent-log.md`](agent-log.md): what the agent did, what the owner corrected, and what was decided.
@@ -86,7 +87,7 @@ Each phase leaves an entry in [`agent-log.md`](agent-log.md): what the agent did
 - **43 cases are few.** One or two cases between two models can be chance, more so inside a category of four.
 - **The cases are written with the same agent that writes the checker.** The owner's review in phase 1 is what keeps them honest.
 - **One Mac.** Speed and memory are those of a MacBook Pro M2 Pro with 32 GB.
-- **The app shows a score below the composer.** It reads `lib/scores.json`, which counts both languages today. Phase 4 decides what it says with the new cases.
+- **The app shows a score below the composer.** It counts both languages, so with the new cases the default model says 50 of 63 instead of 37 of 40.
 
 ## Later
 

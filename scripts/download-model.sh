@@ -6,6 +6,8 @@
 # Usage: ./scripts/download-model.sh            (both)
 #        ./scripts/download-model.sh mlx        (only the chat's)
 #        ./scripts/download-model.sh 8b         (only Qwen3 8B in MLX, for comparing the evals)
+#        ./scripts/download-model.sh gemma      (only Gemma 3 4B in MLX, under Google's Gemma terms)
+#        ./scripts/download-model.sh llama      (only Llama 3.2 3B in MLX, under Meta's Llama 3.2 license)
 #        ./scripts/download-model.sh judge      (only Ministral 3 14B in MLX, the evals' judge)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -14,6 +16,10 @@ MLX_REPO="mlx-community/Qwen3-4B-Instruct-2507-4bit"
 MLX_REVISION="50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
 MLX_8B_REPO="mlx-community/Qwen3-8B-4bit"
 MLX_8B_REVISION="545dc4251c05440727734bcd94334791f6ab0192"
+GEMMA_REPO="mlx-community/gemma-3-4b-it-qat-4bit"
+GEMMA_REVISION="3d9ef289111449933c22761961f16a5df237ce2a"
+LLAMA_REPO="mlx-community/Llama-3.2-3B-Instruct-4bit"
+LLAMA_REVISION="7f0dc925e0d0afb0322d96f9255cfddf2ba5636e"
 JUDGE_REPO="mlx-community/Ministral-3-14B-Instruct-2512-4bit"
 JUDGE_REVISION="95b6f345475c8c8c92b7959d02f4ad86d3ba8384"
 GGUF_REPO="unsloth/Qwen3-4B-Instruct-2507-GGUF"
@@ -28,7 +34,7 @@ if [[ ! -x "$HF" ]]; then
 fi
 
 what="${1:-all}"
-case "$what" in all | mlx | 8b | judge) ;; *) echo "Unknown option: $what. Use mlx, 8b, judge or nothing." >&2; exit 1 ;; esac
+case "$what" in all | mlx | 8b | gemma | llama | judge) ;; *) echo "Unknown option: $what. Use mlx, 8b, gemma, llama, judge or nothing." >&2; exit 1 ;; esac
 
 # download_mlx <repo> <revision>
 download_mlx() {
@@ -59,6 +65,18 @@ download_mlx() {
 if [[ "$what" == "8b" ]]; then
   echo "== MLX 8B, for comparing the evals"
   download_mlx "$MLX_8B_REPO" "$MLX_8B_REVISION"
+  exit 0
+fi
+
+if [[ "$what" == "gemma" ]]; then
+  echo "== Gemma 3 4B, for comparing the evals"
+  download_mlx "$GEMMA_REPO" "$GEMMA_REVISION"
+  exit 0
+fi
+
+if [[ "$what" == "llama" ]]; then
+  echo "== Llama 3.2 3B, for comparing the evals"
+  download_mlx "$LLAMA_REPO" "$LLAMA_REVISION"
   exit 0
 fi
 

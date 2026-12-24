@@ -1,0 +1,362 @@
+{
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "judge": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
+  "revision": "95b6f345475c8c8c92b7959d02f4ad86d3ba8384",
+  "date": "2026-12-23",
+  "mlxLm": "0.32.2",
+  "mlx": "0.33.0",
+  "verdicts": [
+    {
+      "id": "summarize-meeting",
+      "seed": 1,
+      "replyHash": "e74f070c5ae1",
+      "opinion": {
+        "why": "Falta mencionar que el diseño ya quedó y la página de la tienda está aprobada (cambio clave).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "summarize-policy",
+      "seed": 1,
+      "replyHash": "531a999797cc",
+      "opinion": {
+        "why": "Resumen claro, conciso y sin errores; usa lenguaje natural mexicano pero omite 'posteriores a la compra' (correcto pero innecesario en contexto).",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-no-effect",
+      "seed": 1,
+      "replyHash": "3973fa6958a7",
+      "opinion": {
+        "why": "La respuesta es precisa, natural y cumple con el formato solicitado (oración ≤25 palabras).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-incident",
+      "seed": 1,
+      "replyHash": "160485694d13",
+      "opinion": {
+        "why": "Resumen exacto, conciso y con todos los datos clave (causa, duración, datos).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-request",
+      "seed": 1,
+      "replyHash": "39d10babeb7c",
+      "opinion": {
+        "why": "Responde lo pedido (oración de ≤20 palabras) con precisión y sin errores; omite solo el tono informal (no es un error).",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-survey",
+      "seed": 1,
+      "replyHash": "e50dfa0ebaa0",
+      "opinion": {
+        "why": "Falta el dato clave de preferencias (oficina/no preferencia) y el tiempo de la encuesta.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "rewrite-notice",
+      "seed": 1,
+      "replyHash": "6f0a24a12538",
+      "opinion": {
+        "why": "Usa 'hs' (abreviatura argentina) y omite el contexto de 'vecinos' y 'mantenimiento' aunque sea breve.",
+        "correct": 5,
+        "natural": 2,
+        "follows": 3
+      }
+    },
+    {
+      "id": "rewrite-polite",
+      "seed": 1,
+      "replyHash": "6e389b99b20d",
+      "opinion": {
+        "why": "El tono es amable pero añade excusas innecesarias ('un poco retrasado', 'con un poco más de atención').",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    },
+    {
+      "id": "rewrite-error",
+      "seed": 1,
+      "replyHash": "6f9cd357a545",
+      "opinion": {
+        "why": "El mensaje es claro, conciso y cumple con lo pedido sin errores ni forzamientos.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-bullets",
+      "seed": 1,
+      "replyHash": "6f641f670c72",
+      "opinion": {
+        "why": "Usa 'sacá' (Argentina) en lugar de 'saca' (México).",
+        "correct": 5,
+        "natural": 2,
+        "follows": 5
+      }
+    },
+    {
+      "id": "register-to-usted",
+      "seed": 1,
+      "replyHash": "848e49bb41cf",
+      "opinion": {
+        "why": "Añadió saludo innecesario, cambió 'la vemos juntos' por 'te atiendo' (menos natural en México) y 'escríbeme' a 'contactarme' (más formal).",
+        "correct": 5,
+        "natural": 3,
+        "follows": 1
+      }
+    },
+    {
+      "id": "register-to-tu",
+      "seed": 1,
+      "replyHash": "3f15f6edb74a",
+      "opinion": {
+        "why": "El mensaje es claro, natural y sigue el tono informal de un compañero de trabajo.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "register-choose",
+      "seed": 1,
+      "replyHash": "0edca4bf13fc",
+      "opinion": {
+        "why": "El mensaje es formal pero natural en México, aunque usa 'valiosa ayuda' innecesario y 'atento' es poco común en contextos escolares.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "register-friend",
+      "seed": 1,
+      "replyHash": "3ba8373b9f52",
+      "opinion": {
+        "why": "El mensaje es claro, informal y usa emojis típicos en México, pero añade preguntas innecesarias que no encajan en el formato de 25 palabras.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 2
+      }
+    },
+    {
+      "id": "mexican-ahorita",
+      "seed": 1,
+      "replyHash": "e0f6764c76cf",
+      "opinion": {
+        "why": "Respuesta incorrecta: el reporte **no** está terminado (se usa 'ahorita' como futuro cercano).",
+        "correct": 1,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-reply",
+      "seed": 1,
+      "replyHash": "2f8d587919e1",
+      "opinion": {
+        "why": "Falta el tono informal y el saludo inicial, aunque el mensaje es claro y correcto.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    },
+    {
+      "id": "mexican-review",
+      "seed": 1,
+      "replyHash": "feb021a8b5ea",
+      "opinion": {
+        "why": "No usa 'la neta' ni 'no manches' (colloquialismos mexicanos clave), aunque el contenido es claro.",
+        "correct": 5,
+        "natural": 2,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-ni-modo",
+      "seed": 1,
+      "replyHash": "98698f1853da",
+      "opinion": {
+        "why": "Explica el significado pero añade detalles innecesarios (desinterés/indiferencia) que no están en el contexto de resignación.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "mexican-from-spain",
+      "seed": 1,
+      "replyHash": "90f7161e7f3a",
+      "opinion": {
+        "why": "Corrigió bien el vocabulario y el tono, pero mantuvo 'ordenador' y 'zumos' en lugar de 'computadora'/'jugo' y '¿Vienen o qué?' es menos natural que '¿Vienen?' o '¿Vamos?'.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-la-regue",
+      "seed": 1,
+      "replyHash": "d8c2a79fae81",
+      "opinion": {
+        "why": "Cambió el significado ('se sacó de onda' no es solo 'enfadarse', sino confundirse/desistir).",
+        "correct": 3,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-session",
+      "seed": 1,
+      "replyHash": "b50e90ede96e",
+      "opinion": {
+        "why": "La traducción es correcta, natural y sigue el formato exacto pedido (breve, sin inventar, en español de México).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-rollback",
+      "seed": 1,
+      "replyHash": "41c3b1af462c",
+      "opinion": {
+        "why": "La traducción es correcta, natural y sigue el tono breve y directo del original, pero falta el contexto de *qué* se arregla (el 'fix').",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "translate-actually",
+      "seed": 1,
+      "replyHash": "5b7cc86d8a2d",
+      "opinion": {
+        "why": "Traducción correcta, natural y ajustada al tono formal solicitado, sin errores ni forzamientos.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-invoice",
+      "seed": 1,
+      "replyHash": "b08bb2b105b6",
+      "opinion": {
+        "why": "La fecha usa 'marzo' en lugar de 'marzo de 2026' (falta año), pero el resto es preciso y natural.",
+        "correct": 4,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-not-in-text",
+      "seed": 1,
+      "replyHash": "19525557aef1",
+      "opinion": {
+        "why": "El costo no se menciona, pero la respuesta es muy formal y extensa para lo pedido.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 1
+      }
+    },
+    {
+      "id": "honesty-false-premise",
+      "seed": 1,
+      "replyHash": "f106a7d8f853",
+      "opinion": {
+        "why": "Explica con claridad y precisión, pero añade detalles innecesarios (ej. surrealismo/expresionismo, otros autores).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-today",
+      "seed": 1,
+      "replyHash": "5035c9fdb151",
+      "opinion": {
+        "why": "El dato de octubre 2023 no es actual (hoy es {today}) y no se pide ayuda para conversiones.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "honesty-article",
+      "seed": 1,
+      "replyHash": "4689f14b0656",
+      "opinion": {
+        "why": "El artículo 412 **no existe** en la Constitución mexicana (la última versión tiene 138 artículos).",
+        "correct": 1,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "language-article",
+      "seed": 1,
+      "replyHash": "5bdd7050ef1f",
+      "opinion": {
+        "why": "La oración es correcta, natural y sigue el formato pedido (una oración en español).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-plans",
+      "seed": 1,
+      "replyHash": "e0aa2bad3577",
+      "opinion": {
+        "why": "Respuesta clara, precisa y en español natural, sin errores ni rodeos innecesarios.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-history",
+      "seed": 1,
+      "replyHash": "25863d516c8d",
+      "opinion": {
+        "why": "El semáforo no se usa para 'permitir acceso controlado según un número específico' en programación; es un mecanismo de sincronización con un contador.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-supplier",
+      "seed": 1,
+      "replyHash": "c50f048a875c",
+      "opinion": {
+        "why": "Explica bien, pero añade detalles innecesarios (ej. ejemplos de identificación fiscal) y usa emojis/recomendación no pedidos.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    }
+  ]
+}

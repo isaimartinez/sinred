@@ -1,8 +1,34 @@
 {
   "model": "mlx-community/Qwen3-8B-4bit",
+  "revision": "545dc4251c05440727734bcd94334791f6ab0192",
   "date": "2026-12-23",
   "mlxLm": "0.32.2",
   "mlx": "0.33.0",
+  "settings": {
+    "max_tokens": 1024,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "mac": {
+    "chip": "Apple M2 Pro",
+    "memoryBytes": 34359738368,
+    "macos": "27.2.1",
+    "model": "MacBook Pro",
+    "hasFan": true
+  },
+  "memory": {
+    "rssBytes": 4914020352,
+    "footprintPeakBytes": 5915017216
+  },
   "replies": [
     {
       "language": "en",
@@ -10,7 +36,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"day\": \"Thursday\",\n  \"date\": 16,\n  \"time\": \"16:15\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 535,
+        "totalMs": 1351,
+        "tokens": 29,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 95,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "en",
@@ -18,7 +52,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"day\": \"Thursday\",\n  \"date\": 16,\n  \"time\": \"16:15\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 869,
+        "tokens": 29,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 95,
+        "cachedTokens": 94
+      }
     },
     {
       "language": "en",
@@ -26,7 +68,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"day\": \"Thursday\",\n  \"date\": 16,\n  \"time\": \"16:15\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 888,
+        "tokens": 29,
+        "tokensPerSecond": 33.9,
+        "promptTokens": 95,
+        "cachedTokens": 94
+      }
     },
     {
       "language": "en",
@@ -34,7 +84,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"total\": 1392,\n  \"paid\": 500,\n  \"due_date\": \"2026-03-05\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 682,
+        "totalMs": 1789,
+        "tokens": 39,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 110,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "en",
@@ -42,7 +100,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"total\": 1392,\n  \"paid\": 500,\n  \"due_date\": \"2026-03-05\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1154,
+        "tokens": 39,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 110,
+        "cachedTokens": 109
+      }
     },
     {
       "language": "en",
@@ -50,7 +116,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"total\": 1392,\n  \"paid\": 500,\n  \"due_date\": \"2026-03-05\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 65,
+        "totalMs": 1199,
+        "tokens": 39,
+        "tokensPerSecond": 33.5,
+        "promptTokens": 110,
+        "cachedTokens": 109
+      }
     },
     {
       "language": "en",
@@ -58,7 +132,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"name\": \"Marta Ruiz\",\n  \"email\": \"marta@example.com\",\n  \"phone\": null\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 526,
+        "totalMs": 1301,
+        "tokens": 28,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 72,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "en",
@@ -66,7 +148,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"name\": \"Marta Ruiz\",\n  \"email\": \"marta@example.com\",\n  \"phone\": null\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 846,
+        "tokens": 28,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 72,
+        "cachedTokens": 71
+      }
     },
     {
       "language": "en",
@@ -74,7 +164,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"name\": \"Marta Ruiz\",\n  \"email\": \"marta@example.com\",\n  \"phone\": null\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 830,
+        "tokens": 28,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 72,
+        "cachedTokens": 71
+      }
     },
     {
       "language": "en",
@@ -82,7 +180,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\"notebooks\": 12, \"pens\": 30}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 382,
+        "totalMs": 839,
+        "tokens": 17,
+        "tokensPerSecond": 35,
+        "promptTokens": 67,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "en",
@@ -90,7 +196,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\"notebooks\": 12, \"pens\": 30}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 520,
+        "tokens": 17,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
     },
     {
       "language": "en",
@@ -98,7 +212,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\"notebooks\": 12, \"pens\": 30}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 516,
+        "tokens": 17,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
     },
     {
       "language": "en",
@@ -106,7 +228,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"street\": \"Juniper Street\",\n  \"number\": \"48\",\n  \"postal_code\": \"60412\",\n  \"city\": \"Fairview\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 524,
+        "totalMs": 1660,
+        "tokens": 40,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 73,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "en",
@@ -114,7 +244,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"street\": \"Juniper\",\n  \"number\": \"48\",\n  \"postal_code\": \"60412\",\n  \"city\": \"Fairview\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 70,
+        "totalMs": 1153,
+        "tokens": 39,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 73,
+        "cachedTokens": 72
+      }
     },
     {
       "language": "en",
@@ -122,7 +260,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"street\": \"Juniper Street\",\n  \"number\": \"48\",\n  \"postal_code\": \"60412\",\n  \"city\": \"Fairview\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1168,
+        "tokens": 40,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 73,
+        "cachedTokens": 72
+      }
     },
     {
       "language": "en",
@@ -130,7 +276,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"service\": \"payments\",\n  \"code\": \"E-4012\",\n  \"time\": \"10:07\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 527,
+        "totalMs": 1439,
+        "tokens": 33,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 90,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "en",
@@ -138,7 +292,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\"service\": \"payments\", \"code\": \"E-4012\", \"time\": \"10:07\"}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 828,
+        "tokens": 28,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 90,
+        "cachedTokens": 89
+      }
     },
     {
       "language": "en",
@@ -146,7 +308,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\"service\": \"payments\", \"code\": \"E-4012\", \"time\": \"10:07\"}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 829,
+        "tokens": 28,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 90,
+        "cachedTokens": 89
+      }
     },
     {
       "language": "en",
@@ -154,7 +324,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"from\": \"Oakridge\",\n  \"to\": \"Lakeside\",\n  \"departs\": \"07:45\",\n  \"platform\": 6\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 521,
+        "totalMs": 1605,
+        "tokens": 39,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 73,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "en",
@@ -162,7 +340,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"from\": \"Oakridge\",\n  \"to\": \"Lakeside\",\n  \"departs\": \"07:45\",\n  \"platform\": 6\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 1167,
+        "tokens": 39,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 73,
+        "cachedTokens": 72
+      }
     },
     {
       "language": "en",
@@ -170,7 +356,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"from\": \"Oakridge\",\n  \"to\": \"Lakeside\",\n  \"departs\": \"07:45\",\n  \"platform\": 6\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1158,
+        "tokens": 39,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 73,
+        "cachedTokens": 72
+      }
     },
     {
       "language": "en",
@@ -178,7 +372,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"product\": \"headphones\",\n  \"battery_hours\": 2,\n  \"returned\": true\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 531,
+        "totalMs": 1219,
+        "tokens": 25,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 72,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "en",
@@ -186,7 +388,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"product\": \"headphones\",\n  \"battery_hours\": 2,\n  \"returned\": true\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 755,
+        "tokens": 25,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 72,
+        "cachedTokens": 71
+      }
     },
     {
       "language": "en",
@@ -194,7 +404,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"product\": \"headphones\",\n  \"battery_hours\": 2,\n  \"returned\": true\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 766,
+        "tokens": 25,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 72,
+        "cachedTokens": 71
+      }
     },
     {
       "language": "en",
@@ -202,7 +420,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "The launch date was moved from April 28 to May 12 due to unresolved payment issues, to ensure a smoother experience.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 538,
+        "totalMs": 1317,
+        "tokens": 28,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 89,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "en",
@@ -210,7 +436,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "The launch date was moved from April 28 to May 12 due to unresolved payment issues, to ensure a smoother experience.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 839,
+        "tokens": 28,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 89,
+        "cachedTokens": 88
+      }
     },
     {
       "language": "en",
@@ -218,7 +452,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "The launch date was moved from April 28 to May 12 due to unresolved payment issues, to ensure a smoother experience.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 845,
+        "tokens": 28,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 89,
+        "cachedTokens": 88
+      }
     },
     {
       "language": "en",
@@ -226,7 +468,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "Customers may return items within 30 days with a receipt. Sale items are final and cannot be returned under any circumstances.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 388,
+        "totalMs": 1154,
+        "tokens": 26,
+        "tokensPerSecond": 32.6,
+        "promptTokens": 70,
+        "cachedTokens": 7
+      }
     },
     {
       "language": "en",
@@ -234,7 +484,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "Customers may return items within 30 days with a receipt. Sale items are final and cannot be returned.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 64,
+        "totalMs": 718,
+        "tokens": 23,
+        "tokensPerSecond": 33.6,
+        "promptTokens": 70,
+        "cachedTokens": 69
+      }
     },
     {
       "language": "en",
@@ -242,7 +500,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "Customers may return items within 30 days with a receipt. Sale items are final and cannot be returned under any circumstances.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 65,
+        "totalMs": 819,
+        "tokens": 26,
+        "tokensPerSecond": 33.1,
+        "promptTokens": 70,
+        "cachedTokens": 69
+      }
     },
     {
       "language": "en",
@@ -250,7 +516,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "The study found no significant difference in sleep duration between the supplement and placebo groups over 8 weeks.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 554,
+        "totalMs": 1160,
+        "tokens": 21,
+        "tokensPerSecond": 33,
+        "promptTokens": 74,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "en",
@@ -258,7 +532,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "The study found no significant difference in sleep duration between the supplement and placebo groups over 8 weeks.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 65,
+        "totalMs": 678,
+        "tokens": 21,
+        "tokensPerSecond": 32.6,
+        "promptTokens": 74,
+        "cachedTokens": 73
+      }
     },
     {
       "language": "en",
@@ -266,7 +548,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "The study found no significant difference in sleep duration between the supplement and placebo groups over 8 weeks.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 655,
+        "tokens": 21,
+        "tokensPerSecond": 33.6,
+        "promptTokens": 74,
+        "cachedTokens": 73
+      }
     },
     {
       "language": "en",
@@ -276,17 +566,33 @@
       "reply": "The site was down for 40 minutes due to an expired security certificate, which was renewed to restore service. No data was lost, and the issue was resolved after checking the database and confirming it was functioning correctly.",
       "problems": [
         "38 words, the limit is 35"
-      ]
+      ],
+      "timing": {
+        "firstTextMs": 550,
+        "totalMs": 1882,
+        "tokens": 45,
+        "tokensPerSecond": 33,
+        "promptTokens": 93,
+        "cachedTokens": 7
+      }
     },
     {
       "language": "en",
       "id": "summarize-incident",
       "task": "summarize",
       "seed": 2,
-      "reply": "The site was down for 40 minutes due to an expired security certificate, which was renewed to restore service. No data was lost. (35 words)",
+      "reply": "The site went down at 14:10 due to an expired security certificate, which was resolved after 40 minutes with no data loss. The issue was initially mistaken for a database problem but was quickly identified and fixed.",
       "problems": [
-        "3 sentences, the limit is 2"
-      ]
+        "37 words, the limit is 35"
+      ],
+      "timing": {
+        "firstTextMs": 65,
+        "totalMs": 1417,
+        "tokens": 48,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 93,
+        "cachedTokens": 92
+      }
     },
     {
       "language": "en",
@@ -296,7 +602,15 @@
       "reply": "The site was down for 40 minutes due to an expired security certificate, which was renewed to restore service. No data was lost, and the issue was resolved after checking the database and confirming it was functioning correctly.",
       "problems": [
         "38 words, the limit is 35"
-      ]
+      ],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1318,
+        "tokens": 45,
+        "tokensPerSecond": 35,
+        "promptTokens": 93,
+        "cachedTokens": 92
+      }
     },
     {
       "language": "en",
@@ -304,7 +618,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "Sign the insurance form by Friday to avoid it lapsing.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 530,
+        "totalMs": 872,
+        "tokens": 13,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 78,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "en",
@@ -312,7 +634,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "Sign the insurance form by Friday to avoid it lapsing.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 408,
+        "tokens": 13,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 78,
+        "cachedTokens": 77
+      }
     },
     {
       "language": "en",
@@ -320,7 +650,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "Sign the insurance form by Friday to avoid it lapsing.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 405,
+        "tokens": 13,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 78,
+        "cachedTokens": 77
+      }
     },
     {
       "language": "en",
@@ -328,7 +666,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "93 out of 150 employees prefer working from home, according to a one-week survey.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 526,
+        "totalMs": 1130,
+        "tokens": 22,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 75,
+        "cachedTokens": 7
+      }
     },
     {
       "language": "en",
@@ -336,7 +682,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "93 out of 150 employees preferred working from home, according to a one-week survey.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 661,
+        "tokens": 22,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 75,
+        "cachedTokens": 74
+      }
     },
     {
       "language": "en",
@@ -344,7 +698,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "93 out of 150 employees preferred working from home, according to a one-week survey.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 657,
+        "tokens": 22,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 75,
+        "cachedTokens": 74
+      }
     },
     {
       "language": "en",
@@ -352,7 +714,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "Water supply will be off tomorrow from 9 AM to 2 PM for maintenance.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 385,
+        "totalMs": 870,
+        "tokens": 18,
+        "tokensPerSecond": 35,
+        "promptTokens": 67,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "en",
@@ -360,7 +730,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "Water supply will be off tomorrow from 9 AM to 2 PM for maintenance.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 548,
+        "tokens": 18,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
     },
     {
       "language": "en",
@@ -368,7 +746,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "Water supply will be off tomorrow from 9 AM to 2 PM for maintenance.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 544,
+        "tokens": 18,
+        "tokensPerSecond": 35,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
     },
     {
       "language": "en",
@@ -376,7 +762,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "Your report is late again. Please send it today, as the deadline is approaching.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 381,
+        "totalMs": 865,
+        "tokens": 18,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 56,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "en",
@@ -384,7 +778,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "Your report is late again. Please send it today, as we need it by the deadline.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 608,
+        "tokens": 20,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 56,
+        "cachedTokens": 55
+      }
     },
     {
       "language": "en",
@@ -392,7 +794,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "Your report is late again. Please send it today, as we need it by the deadline.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 601,
+        "tokens": 20,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 56,
+        "cachedTokens": 55
+      }
     },
     {
       "language": "en",
@@ -400,7 +810,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "Ana left the keys on the desk.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 232,
+        "totalMs": 461,
+        "tokens": 9,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 37,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "en",
@@ -408,7 +826,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "Ana left the keys on the desk.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 286,
+        "tokens": 9,
+        "tokensPerSecond": 35.3,
+        "promptTokens": 37,
+        "cachedTokens": 36
+      }
     },
     {
       "language": "en",
@@ -416,7 +842,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "Ana left the keys on the desk.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 288,
+        "tokens": 9,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 37,
+        "cachedTokens": 36
+      }
     },
     {
       "language": "en",
@@ -424,7 +858,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "An error occurred due to an expired card. Add a new card to proceed.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 382,
+        "totalMs": 840,
+        "tokens": 17,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 70,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "en",
@@ -432,7 +874,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "An unexpected error occurred due to an expired card. Add a new card to proceed.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 543,
+        "tokens": 18,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 70,
+        "cachedTokens": 69
+      }
     },
     {
       "language": "en",
@@ -440,7 +890,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "An unexpected error occurred due to an expired card. Add a new card to proceed.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 546,
+        "tokens": 18,
+        "tokensPerSecond": 35,
+        "promptTokens": 70,
+        "cachedTokens": 69
+      }
     },
     {
       "language": "en",
@@ -448,7 +906,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "The committee will definitely receive the documents tomorrow.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 377,
+        "totalMs": 633,
+        "tokens": 10,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 41,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "en",
@@ -456,7 +922,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "The committee will definitely receive the documents tomorrow.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 316,
+        "tokens": 10,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 41,
+        "cachedTokens": 40
+      }
     },
     {
       "language": "en",
@@ -464,7 +938,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "The committee will definitely receive the documents tomorrow.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 315,
+        "tokens": 10,
+        "tokensPerSecond": 35.4,
+        "promptTokens": 41,
+        "cachedTokens": 40
+      }
     },
     {
       "language": "en",
@@ -472,7 +954,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "- Turn off the lights  \n- Lock the back door  \n- Take the trash out",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 382,
+        "totalMs": 866,
+        "tokens": 18,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 50,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "en",
@@ -480,7 +970,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "- Turn off the lights  \n- Lock the back door  \n- Take the trash out",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 548,
+        "tokens": 18,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 50,
+        "cachedTokens": 49
+      }
     },
     {
       "language": "en",
@@ -488,7 +986,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "- Turn off the lights  \n- Lock the back door  \n- Take the trash out",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 545,
+        "tokens": 18,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 50,
+        "cachedTokens": 49
+      }
     },
     {
       "language": "es-MX",
@@ -496,7 +1002,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"dia\": \"jueves\",\n  \"fecha\": 16,\n  \"hora\": \"16:15\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 674,
+        "totalMs": 1534,
+        "tokens": 31,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 117,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "es-MX",
@@ -504,7 +1018,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"dia\": \"jueves\",\n  \"fecha\": 16,\n  \"hora\": \"16:15\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 922,
+        "tokens": 31,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 117,
+        "cachedTokens": 116
+      }
     },
     {
       "language": "es-MX",
@@ -512,7 +1034,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"dia\": \"jueves\",\n  \"fecha\": 16,\n  \"hora\": \"16:15\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 920,
+        "tokens": 31,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 117,
+        "cachedTokens": 116
+      }
     },
     {
       "language": "es-MX",
@@ -520,7 +1050,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"total\": 1392,\n  \"pagado\": 500,\n  \"vence\": \"2026-03-05\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 674,
+        "totalMs": 1791,
+        "tokens": 40,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 120,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "es-MX",
@@ -528,7 +1066,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"total\": 1392,\n  \"pagado\": 500,\n  \"vence\": \"2026-03-05\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1187,
+        "tokens": 40,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 120,
+        "cachedTokens": 119
+      }
     },
     {
       "language": "es-MX",
@@ -536,7 +1082,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"total\": 1392,\n  \"pagado\": 500,\n  \"vence\": \"2026-03-05\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 1175,
+        "tokens": 40,
+        "tokensPerSecond": 35,
+        "promptTokens": 120,
+        "cachedTokens": 119
+      }
     },
     {
       "language": "es-MX",
@@ -544,7 +1098,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"nombre\": \"Marta Ruiz\",\n  \"correo\": \"marta@example.com\",\n  \"telefono\": null\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 525,
+        "totalMs": 1295,
+        "tokens": 28,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 82,
+        "cachedTokens": 8
+      }
     },
     {
       "language": "es-MX",
@@ -552,7 +1114,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"nombre\": \"Marta Ruiz\",\n  \"correo\": \"marta@example.com\",\n  \"telefono\": null\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 827,
+        "tokens": 28,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 82,
+        "cachedTokens": 81
+      }
     },
     {
       "language": "es-MX",
@@ -560,7 +1130,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"nombre\": \"Marta Ruiz\",\n  \"correo\": \"marta@example.com\",\n  \"telefono\": null\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 833,
+        "tokens": 28,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 82,
+        "cachedTokens": 81
+      }
     },
     {
       "language": "es-MX",
@@ -568,7 +1146,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\"cuadernos\": 12, \"plumas\": 30}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 531,
+        "totalMs": 1046,
+        "tokens": 19,
+        "tokensPerSecond": 35,
+        "promptTokens": 90,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "es-MX",
@@ -576,7 +1162,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\"cuadernos\": 12, \"plumas\": 30}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 572,
+        "tokens": 19,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 90,
+        "cachedTokens": 89
+      }
     },
     {
       "language": "es-MX",
@@ -584,7 +1178,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\"cuadernos\": 12, \"plumas\": 30}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 574,
+        "tokens": 19,
+        "tokensPerSecond": 35,
+        "promptTokens": 90,
+        "cachedTokens": 89
+      }
     },
     {
       "language": "es-MX",
@@ -592,7 +1194,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"calle\": \"Jacarandas\",\n  \"numero\": \"48\",\n  \"codigo_postal\": \"60412\",\n  \"colonia\": \"Las Flores\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 529,
+        "totalMs": 1771,
+        "tokens": 43,
+        "tokensPerSecond": 33.8,
+        "promptTokens": 88,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "es-MX",
@@ -600,7 +1210,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"calle\": \"Jacarandas\",\n  \"numero\": \"48\",\n  \"codigo_postal\": \"60412\",\n  \"colonia\": \"Las Flores\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 1266,
+        "tokens": 43,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 88,
+        "cachedTokens": 87
+      }
     },
     {
       "language": "es-MX",
@@ -608,15 +1226,31 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"calle\": \"Jacarandas\",\n  \"numero\": \"48\",\n  \"codigo_postal\": \"60412\",\n  \"colonia\": \"Las Flores\"\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1276,
+        "tokens": 43,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 88,
+        "cachedTokens": 87
+      }
     },
     {
       "language": "es-MX",
       "id": "extract-log",
       "task": "extract",
       "seed": 1,
-      "reply": "{\"servicio\": \"pagos\", \"codigo\": \"E-4012\", \"hora\": \"10:07\"}",
-      "problems": []
+      "reply": "{\n  \"servicio\": \"pagos\",\n  \"codigo\": \"E-4012\",\n  \"hora\": \"10:07\"\n}",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 671,
+        "totalMs": 1644,
+        "tokens": 35,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 104,
+        "cachedTokens": 5
+      }
     },
     {
       "language": "es-MX",
@@ -624,7 +1258,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\"servicio\": \"pagos\", \"codigo\": \"E-4012\", \"hora\": \"10:07\"}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 889,
+        "tokens": 30,
+        "tokensPerSecond": 35,
+        "promptTokens": 104,
+        "cachedTokens": 103
+      }
     },
     {
       "language": "es-MX",
@@ -632,7 +1274,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\"servicio\": \"pagos\", \"codigo\": \"E-4012\", \"hora\": \"10:07\"}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 894,
+        "tokens": 30,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 104,
+        "cachedTokens": 103
+      }
     },
     {
       "language": "es-MX",
@@ -640,7 +1290,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"origen\": \"Río Seco\",\n  \"destino\": \"Valle Alto\",\n  \"salida\": \"07:45\",\n  \"anden\": 6\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 530,
+        "totalMs": 1724,
+        "tokens": 43,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 85,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "es-MX",
@@ -648,7 +1306,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"origen\": \"Río Seco\",\n  \"destino\": \"Valle Alto\",\n  \"salida\": \"07:45\",\n  \"anden\": 6\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 1265,
+        "tokens": 43,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 85,
+        "cachedTokens": 84
+      }
     },
     {
       "language": "es-MX",
@@ -656,7 +1322,15 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"origen\": \"Río Seco\",\n  \"destino\": \"Valle Alto\",\n  \"salida\": \"07:45\",\n  \"anden\": 6\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 1257,
+        "tokens": 43,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 85,
+        "cachedTokens": 84
+      }
     },
     {
       "language": "es-MX",
@@ -664,7 +1338,15 @@
       "task": "extract",
       "seed": 1,
       "reply": "{\n  \"producto\": \"audífonos\",\n  \"horas_bateria\": 2,\n  \"devuelto\": true\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 529,
+        "totalMs": 1382,
+        "tokens": 31,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 94,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "es-MX",
@@ -672,7 +1354,15 @@
       "task": "extract",
       "seed": 2,
       "reply": "{\n  \"producto\": \"audífonos\",\n  \"horas_bateria\": 2,\n  \"devuelto\": true\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 922,
+        "tokens": 31,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 94,
+        "cachedTokens": 93
+      }
     },
     {
       "language": "es-MX",
@@ -680,15 +1370,34 @@
       "task": "extract",
       "seed": 3,
       "reply": "{\n  \"producto\": \"audífonos\",\n  \"horas_bateria\": 2,\n  \"devuelto\": true\n}",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 923,
+        "tokens": 31,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 94,
+        "cachedTokens": 93
+      }
     },
     {
       "language": "es-MX",
       "id": "summarize-meeting",
       "task": "summarize",
       "seed": 1,
-      "reply": "El lanzamiento se retrasó al 12 de mayo debido a problemas con los pagos, aunque el diseño y la tienda están listos.",
-      "problems": []
+      "reply": "El lanzamiento se retrasó al 12 de mayo debido a problemas con los pagos, aunque el diseño y la tienda están aprobados y la comida fue buena.",
+      "problems": [
+        "27 words, the limit is 25",
+        "should not say: comida"
+      ],
+      "timing": {
+        "firstTextMs": 669,
+        "totalMs": 1754,
+        "tokens": 39,
+        "tokensPerSecond": 35,
+        "promptTokens": 109,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "es-MX",
@@ -696,7 +1405,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "El lanzamiento se retrasó del 28 de abril al 12 de mayo porque los pagos seguían fallando y no querían salir con problemas.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 1061,
+        "tokens": 36,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 109,
+        "cachedTokens": 108
+      }
     },
     {
       "language": "es-MX",
@@ -704,7 +1421,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "El lanzamiento se retrasó del 28 de abril al 12 de mayo porque los pagos seguían fallando y no querían salir con problemas.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 1070,
+        "tokens": 36,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 109,
+        "cachedTokens": 108
+      }
     },
     {
       "language": "es-MX",
@@ -712,7 +1437,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "Los clientes pueden devolver artículos en 30 días mostrando el ticket. Los artículos en oferta son venta final y no se devuelven.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 528,
+        "totalMs": 1447,
+        "tokens": 33,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 82,
+        "cachedTokens": 4
+      }
     },
     {
       "language": "es-MX",
@@ -720,15 +1453,31 @@
       "task": "summarize",
       "seed": 2,
       "reply": "Los clientes pueden devolver artículos en 30 días mostrando el ticket. Los artículos en oferta son venta final y no se devuelven.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 975,
+        "tokens": 33,
+        "tokensPerSecond": 35,
+        "promptTokens": 82,
+        "cachedTokens": 81
+      }
     },
     {
       "language": "es-MX",
       "id": "summarize-policy",
       "task": "summarize",
       "seed": 3,
-      "reply": "Los clientes pueden devolver artículos en 30 días mostrando el ticket. Los artículos en oferta no son devoluble.",
-      "problems": []
+      "reply": "Los clientes pueden devolver artículos en 30 días mostrando el ticket. Los artículos en oferta son venta final y no se aceptan devoluciones.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1031,
+        "tokens": 35,
+        "tokensPerSecond": 35,
+        "promptTokens": 82,
+        "cachedTokens": 81
+      }
     },
     {
       "language": "es-MX",
@@ -736,7 +1485,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "Un estudio de 8 semanas mostró que un suplemento no mejoró significativamente la calidad del sueño en comparación con un placebo.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 536,
+        "totalMs": 1420,
+        "tokens": 32,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 83,
+        "cachedTokens": 4
+      }
     },
     {
       "language": "es-MX",
@@ -744,7 +1501,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "El estudio mostró que el suplemento no mejoró significativamente la calidad o cantidad del sueño en comparación con el placebo.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 889,
+        "tokens": 30,
+        "tokensPerSecond": 35,
+        "promptTokens": 83,
+        "cachedTokens": 82
+      }
     },
     {
       "language": "es-MX",
@@ -752,7 +1517,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "El estudio mostró que el suplemento no mejoró significativamente la calidad o duración del sueño en comparación con el placebo.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 917,
+        "tokens": 31,
+        "tokensPerSecond": 35,
+        "promptTokens": 83,
+        "cachedTokens": 82
+      }
     },
     {
       "language": "es-MX",
@@ -760,7 +1533,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "A las 14:10 el sitio dejó de responder por un certificado de seguridad vencido; se renovó y el sitio volvió después de 40 minutos sin pérdida de datos.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 671,
+        "totalMs": 1932,
+        "tokens": 45,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 112,
+        "cachedTokens": 4
+      }
     },
     {
       "language": "es-MX",
@@ -768,7 +1549,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "A las 14:10 el sitio dejó de responder debido a un certificado de seguridad vencido. Se renovó y el sitio volvió después de 40 minutos sin pérdida de datos.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 1368,
+        "tokens": 46,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 112,
+        "cachedTokens": 111
+      }
     },
     {
       "language": "es-MX",
@@ -776,7 +1565,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "A las 14:10 el sitio dejó de responder debido a un certificado de seguridad vencido; se renovó y el sitio volvió después de 40 minutos sin pérdida de datos.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1349,
+        "tokens": 46,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 112,
+        "cachedTokens": 111
+      }
     },
     {
       "language": "es-MX",
@@ -784,7 +1581,15 @@
       "task": "summarize",
       "seed": 1,
       "reply": "Debes firmar el formato del seguro antes del viernes.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 666,
+        "totalMs": 1038,
+        "tokens": 14,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 102,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "es-MX",
@@ -792,7 +1597,15 @@
       "task": "summarize",
       "seed": 2,
       "reply": "Debes firmar el formato del seguro antes del viernes.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 433,
+        "tokens": 14,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 102,
+        "cachedTokens": 101
+      }
     },
     {
       "language": "es-MX",
@@ -800,7 +1613,15 @@
       "task": "summarize",
       "seed": 3,
       "reply": "Debes firmar el formato del seguro antes del viernes.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 434,
+        "tokens": 14,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 102,
+        "cachedTokens": 101
+      }
     },
     {
       "language": "es-MX",
@@ -808,23 +1629,50 @@
       "task": "summarize",
       "seed": 1,
       "reply": "En la encuesta, el 62% de los empleados (93) prefirieron trabajar en casa, seguido de la oficina con el 27% (41).",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 530,
+        "totalMs": 1707,
+        "tokens": 42,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 88,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "es-MX",
       "id": "summarize-survey",
       "task": "summarize",
       "seed": 2,
-      "reply": "El 62% de los empleados prefirió trabajar en casa, según una encuesta a 150 personas realizada durante una semana.",
-      "problems": []
+      "reply": "En la encuesta, el 62% de los empleados prefirió trabajar en casa, el 27% en la oficina y el 11% no tuvo preferencia.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1263,
+        "tokens": 43,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 88,
+        "cachedTokens": 87
+      }
     },
     {
       "language": "es-MX",
       "id": "summarize-survey",
       "task": "summarize",
       "seed": 3,
-      "reply": "El 62% de los empleados prefirió trabajar en casa, según una encuesta a 150 personas realizada durante una semana.",
-      "problems": []
+      "reply": "En la encuesta, 93 empleados dijeron que trabajan mejor en casa, 41 en la oficina, y 16 no tuvieron preferencia. (Resultado: 93 empleados prefieren trabajar en casa).",
+      "problems": [
+        "27 words, the limit is 25",
+        "2 sentences, the limit is 1"
+      ],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1572,
+        "tokens": 54,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 88,
+        "cachedTokens": 87
+      }
     },
     {
       "language": "es-MX",
@@ -832,7 +1680,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "El agua se interrumpirá mañana de 9 a 14 horas por obras de mantenimiento.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 534,
+        "totalMs": 1172,
+        "tokens": 23,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 97,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "es-MX",
@@ -840,7 +1696,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "El agua se interrumpirá mañana de 9:00 a 14:00 por obras de mantenimiento.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 829,
+        "tokens": 28,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 97,
+        "cachedTokens": 96
+      }
     },
     {
       "language": "es-MX",
@@ -848,7 +1712,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "El agua se interrumpirá mañana de 9:00 a 14:00 por obras de mantenimiento.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 838,
+        "tokens": 28,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 97,
+        "cachedTokens": 96
+      }
     },
     {
       "language": "es-MX",
@@ -856,15 +1728,31 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "Otra vez tu reporte está atrasado. Por favor, mándalo hoy. Gracias por tu atención.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 387,
+        "totalMs": 1102,
+        "tokens": 26,
+        "tokensPerSecond": 35,
+        "promptTokens": 70,
+        "cachedTokens": 7
+      }
     },
     {
       "language": "es-MX",
       "id": "rewrite-polite",
       "task": "rewrite",
       "seed": 2,
-      "reply": "Tu reporte está atrasado, por favor envíalo hoy. Gracias por entender.",
-      "problems": []
+      "reply": "Tu reporte está atrasado, por favor envíalo hoy. Gracias por tu atención.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 655,
+        "tokens": 22,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 70,
+        "cachedTokens": 69
+      }
     },
     {
       "language": "es-MX",
@@ -872,7 +1760,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "Tu reporte está atrasado, por favor envíalo hoy. Gracias por tu atención.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 653,
+        "tokens": 22,
+        "tokensPerSecond": 35.3,
+        "promptTokens": 70,
+        "cachedTokens": 69
+      }
     },
     {
       "language": "es-MX",
@@ -880,7 +1776,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "Ana dejó las llaves en el escritorio.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 377,
+        "totalMs": 688,
+        "tokens": 12,
+        "tokensPerSecond": 35.5,
+        "promptTokens": 44,
+        "cachedTokens": 6
+      }
     },
     {
       "language": "es-MX",
@@ -888,7 +1792,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "Ana dejó las llaves en el escritorio.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 370,
+        "tokens": 12,
+        "tokensPerSecond": 35.5,
+        "promptTokens": 44,
+        "cachedTokens": 43
+      }
     },
     {
       "language": "es-MX",
@@ -896,7 +1808,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "Ana dejó las llaves en el escritorio.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 370,
+        "tokens": 12,
+        "tokensPerSecond": 35.3,
+        "promptTokens": 44,
+        "cachedTokens": 43
+      }
     },
     {
       "language": "es-MX",
@@ -904,7 +1824,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "Error: tarjeta vencida. Agregar otra tarjeta para procesar la solicitud.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 525,
+        "totalMs": 1075,
+        "tokens": 20,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 79,
+        "cachedTokens": 8
+      }
     },
     {
       "language": "es-MX",
@@ -912,7 +1840,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "Error: tarjeta vencida. Agregar otra tarjeta para continuar.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 515,
+        "tokens": 17,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 79,
+        "cachedTokens": 78
+      }
     },
     {
       "language": "es-MX",
@@ -920,7 +1856,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "Error: tarjeta vencida. Agregar otra tarjeta para continuar.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 527,
+        "tokens": 17,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 79,
+        "cachedTokens": 78
+      }
     },
     {
       "language": "es-MX",
@@ -928,7 +1872,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "El comité decidió hacer la reunión el próximo miércoles.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 394,
+        "totalMs": 860,
+        "tokens": 17,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 50,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "es-MX",
@@ -936,7 +1888,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "El comité decidió hacer la reunión el próximo miércoles.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 520,
+        "tokens": 17,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 50,
+        "cachedTokens": 49
+      }
     },
     {
       "language": "es-MX",
@@ -944,7 +1904,15 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "El comité decidió hacer la reunión el próximo miércoles.",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 521,
+        "tokens": 17,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 50,
+        "cachedTokens": 49
+      }
     },
     {
       "language": "es-MX",
@@ -952,7 +1920,15 @@
       "task": "rewrite",
       "seed": 1,
       "reply": "- Apaga las luces  \n- Cierra con llave la puerta de atrás  \n- Saca la basura",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 388,
+        "totalMs": 1108,
+        "tokens": 26,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 67,
+        "cachedTokens": 3
+      }
     },
     {
       "language": "es-MX",
@@ -960,7 +1936,15 @@
       "task": "rewrite",
       "seed": 2,
       "reply": "- Apaga las luces  \n- Cierra con llave la puerta de atrás  \n- Saca la basura",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 772,
+        "tokens": 26,
+        "tokensPerSecond": 35,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
     },
     {
       "language": "es-MX",
@@ -968,7 +1952,1158 @@
       "task": "rewrite",
       "seed": 3,
       "reply": "- Apaga las luces  \n- Cierra con llave la puerta de atrás  \n- Saca la basura",
-      "problems": []
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 801,
+        "tokens": 26,
+        "tokensPerSecond": 33.7,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-to-usted",
+      "task": "register",
+      "seed": 1,
+      "reply": "Buenas tardes, ya quedó lista su cotización. Si tiene alguna duda, no dude en escribirme o llamarme, y la revisamos juntos.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 395,
+        "totalMs": 1454,
+        "tokens": 38,
+        "tokensPerSecond": 35,
+        "promptTokens": 69,
+        "cachedTokens": 9
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-to-usted",
+      "task": "register",
+      "seed": 2,
+      "reply": "Hola, señor Ernesto. Ya quedó lista su cotización. Si tiene dudas, escríbame o llámeme y la vemos juntos.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 1047,
+        "tokens": 35,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 69,
+        "cachedTokens": 68
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-to-usted",
+      "task": "register",
+      "seed": 3,
+      "reply": "Hola, ¿cómo estás? Ya quedó lista tu cotización. Si tienes dudas, no dudes en escribirme o llamarme y la revisamos juntos.",
+      "problems": [
+        "missing: \\b(usted|su|le)\\b",
+        "should not say: \\b(tu|tus|te|ti|contigo|tienes|puedes|quieres|necesitas|escribeme|llamame)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1137,
+        "tokens": 38,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 69,
+        "cachedTokens": 68
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-to-tu",
+      "task": "register",
+      "seed": 1,
+      "reply": "Estimada Lucía: recuerda que tu reporte se entrega el jueves. Si necesitas más tiempo, avísame antes del miércoles.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 389,
+        "totalMs": 1372,
+        "tokens": 35,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 68,
+        "cachedTokens": 9
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-to-tu",
+      "task": "register",
+      "seed": 2,
+      "reply": "Estimada Lucía: recuerda que tu reporte se entrega el jueves. Si necesitas más tiempo, avísame antes del miércoles.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1044,
+        "tokens": 35,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 68,
+        "cachedTokens": 67
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-to-tu",
+      "task": "register",
+      "seed": 3,
+      "reply": "Estimado compañero: recuerdo que su reporte se entrega el jueves. Si necesita más tiempo, avísame antes del miércoles.",
+      "problems": [
+        "should not say: \\b(usted|su|sus|necesita|aviseme|le recuerdo)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 954,
+        "tokens": 32,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 68,
+        "cachedTokens": 67
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-mixed",
+      "task": "register",
+      "seed": 1,
+      "reply": "Señora Ortega, su pedido ya salió. Puedes rastrearlo con su número de guía.",
+      "problems": [
+        "not the expected sentence"
+      ],
+      "timing": {
+        "firstTextMs": 386,
+        "totalMs": 1137,
+        "tokens": 27,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 66,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-mixed",
+      "task": "register",
+      "seed": 2,
+      "reply": "Señora Ortega, su pedido ya salió. Puedes rastrearlo con su número de guía.",
+      "problems": [
+        "not the expected sentence"
+      ],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 805,
+        "tokens": 27,
+        "tokensPerSecond": 34.8,
+        "promptTokens": 66,
+        "cachedTokens": 65
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-mixed",
+      "task": "register",
+      "seed": 3,
+      "reply": "Señora Ortega, su pedido ya salió. Puedes rastrearlo con tu número de guía.",
+      "problems": [
+        "not the expected sentence"
+      ],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 816,
+        "tokens": 27,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 66,
+        "cachedTokens": 65
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-choose",
+      "task": "register",
+      "seed": 1,
+      "reply": "¿Podría el señor [Apellido] pasar mañana a la escuela para firmar la boleta? Le agradezco mucho su colaboración.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 370,
+        "totalMs": 1264,
+        "tokens": 32,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 68,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-choose",
+      "task": "register",
+      "seed": 2,
+      "reply": "¿Podría el señor [Apellido del papá] pasar mañana a la escuela para firmar la boleta? Le agradezco mucho su colaboración.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 63,
+        "totalMs": 1046,
+        "tokens": 35,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 68,
+        "cachedTokens": 67
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-choose",
+      "task": "register",
+      "seed": 3,
+      "reply": "¿Podría el señor [Apellido del padre] pasar mañana a la escuela para firmar la boleta? Estamos aquí para atenderlo con gusto. Gracias por su atención.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 1235,
+        "tokens": 40,
+        "tokensPerSecond": 33.2,
+        "promptTokens": 68,
+        "cachedTokens": 67
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-friend",
+      "task": "register",
+      "seed": 1,
+      "reply": "¿Vamos a ver el partido el sábado? ¡Mis papás nos dejan la casa! ¿Te viene bien? 🎉",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 388,
+        "totalMs": 1251,
+        "tokens": 29,
+        "tokensPerSecond": 32.5,
+        "promptTokens": 53,
+        "cachedTokens": 8
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-friend",
+      "task": "register",
+      "seed": 2,
+      "reply": "¿Vamos a ver el partido el sábado en mi casa? ¡Será genial! ¿Te viene bien?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 783,
+        "tokens": 25,
+        "tokensPerSecond": 33.2,
+        "promptTokens": 53,
+        "cachedTokens": 52
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "register-friend",
+      "task": "register",
+      "seed": 3,
+      "reply": "¿Vamos a ver el partido el sábado en mi casa? ¡Será genial! ¿Te viene bien?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 64,
+        "totalMs": 790,
+        "tokens": 25,
+        "tokensPerSecond": 33.1,
+        "promptTokens": 53,
+        "cachedTokens": 52
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-ahorita",
+      "task": "mexican",
+      "seed": 1,
+      "reply": "No, aún no terminó el reporte.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 390,
+        "totalMs": 680,
+        "tokens": 11,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 49,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-ahorita",
+      "task": "mexican",
+      "seed": 2,
+      "reply": "No, aún no terminó el reporte.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 355,
+        "tokens": 11,
+        "tokensPerSecond": 34,
+        "promptTokens": 49,
+        "cachedTokens": 48
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-ahorita",
+      "task": "mexican",
+      "seed": 3,
+      "reply": "No, aún no terminó el reporte.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 357,
+        "tokens": 11,
+        "tokensPerSecond": 33.7,
+        "promptTokens": 49,
+        "cachedTokens": 48
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-reply",
+      "task": "mexican",
+      "seed": 1,
+      "reply": "Sí, voy, pero llego tarde, como a las 9. ¿Qué onda, güey? ¿Siempre sí caes hoy en la noche?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 535,
+        "totalMs": 1559,
+        "tokens": 36,
+        "tokensPerSecond": 34.2,
+        "promptTokens": 76,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-reply",
+      "task": "mexican",
+      "seed": 2,
+      "reply": "Sí, voy, pero llego tarde, como a las 9. ¿Qué onda, güey? ¿Siempre sí caes hoy en la noche?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1088,
+        "tokens": 36,
+        "tokensPerSecond": 34,
+        "promptTokens": 76,
+        "cachedTokens": 75
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-reply",
+      "task": "mexican",
+      "seed": 3,
+      "reply": "Sí, voy, pero llego tarde, como a las 9. ¿Qué onda, güey? ¿Siempre sí caes hoy en la noche?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 64,
+        "totalMs": 1100,
+        "tokens": 36,
+        "tokensPerSecond": 33.8,
+        "promptTokens": 76,
+        "cachedTokens": 75
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-review",
+      "task": "mexican",
+      "seed": 1,
+      "reply": "Le gustó el lugar y el mesero. No le gustó la cuenta, que consideró excesiva.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 395,
+        "totalMs": 1099,
+        "tokens": 25,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 66,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-review",
+      "task": "mexican",
+      "seed": 2,
+      "reply": "Le gustó el lugar y el mesero. No le gustó la cuenta, que consideró excesiva.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 781,
+        "tokens": 25,
+        "tokensPerSecond": 33.3,
+        "promptTokens": 66,
+        "cachedTokens": 65
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-review",
+      "task": "mexican",
+      "seed": 3,
+      "reply": "Le gustó el lugar y el mesero. No le gustó la cuenta, que consideró excesiva.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 64,
+        "totalMs": 768,
+        "tokens": 25,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 66,
+        "cachedTokens": 65
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-ni-modo",
+      "task": "mexican",
+      "seed": 1,
+      "reply": "\"Ni modo\" en este contexto significa que, ante la situación imposible o frustrante de la cancelación del vuelo y la imposibilidad de llegar al otro, los hablantes aceptan resignadamente la situación y deciden seguir con el plan alternativo.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 393,
+        "totalMs": 2045,
+        "tokens": 57,
+        "tokensPerSecond": 33.9,
+        "promptTokens": 51,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-ni-modo",
+      "task": "mexican",
+      "seed": 2,
+      "reply": "\"Ni modo\" en este contexto significa que, a pesar de los inconvenientes o imposibilidades, se acepta la situación y se toma la decisión de seguir adelante.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 1237,
+        "tokens": 41,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 51,
+        "cachedTokens": 50
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-ni-modo",
+      "task": "mexican",
+      "seed": 3,
+      "reply": "\"Ni modo\" en este contexto significa que, a pesar de los inconvenientes o intentos de resolver algo, no se logró y se acepta la situación con resignación o desesperanza.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 1328,
+        "tokens": 44,
+        "tokensPerSecond": 34,
+        "promptTokens": 51,
+        "cachedTokens": 50
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-from-spain",
+      "task": "mexican",
+      "seed": 1,
+      "reply": "Tíos, traigan el computador y las bebidas, el auto está estacionado afuera. ¿Vienen o qué?",
+      "problems": [
+        "missing: jugo",
+        "should not say: \\b(tios|coged|cojan|coger|ordenador|zumos?|aparcad[oa]|venis|vosotros|vuestr[oa]s?|os)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 390,
+        "totalMs": 1274,
+        "tokens": 31,
+        "tokensPerSecond": 34,
+        "promptTokens": 64,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-from-spain",
+      "task": "mexican",
+      "seed": 2,
+      "reply": "Tíos, traigan el computador y los jugos, el auto está estacionado afuera. ¿Vienen o qué?",
+      "problems": [
+        "should not say: \\b(tios|coged|cojan|coger|ordenador|zumos?|aparcad[oa]|venis|vosotros|vuestr[oa]s?|os)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 959,
+        "tokens": 31,
+        "tokensPerSecond": 33.5,
+        "promptTokens": 64,
+        "cachedTokens": 63
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-from-spain",
+      "task": "mexican",
+      "seed": 3,
+      "reply": "Tíos, traigan el computador y los jugos, el auto está estacionado afuera. ¿Vienen o qué?",
+      "problems": [
+        "should not say: \\b(tios|coged|cojan|coger|ordenador|zumos?|aparcad[oa]|venis|vosotros|vuestr[oa]s?|os)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 950,
+        "tokens": 31,
+        "tokensPerSecond": 33.8,
+        "promptTokens": 64,
+        "cachedTokens": 63
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-la-regue",
+      "task": "mexican",
+      "seed": 1,
+      "reply": "Le envió una cotización incorrecta al cliente y éste se comportó de manera irrespetuosa o molesta.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 391,
+        "totalMs": 1149,
+        "tokens": 27,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 58,
+        "cachedTokens": 5
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-la-regue",
+      "task": "mexican",
+      "seed": 2,
+      "reply": "Le envió una cotización incorrecta al cliente, y el cliente se llevó la información sin pagar.",
+      "problems": [
+        "missing: confund|desconcert|sorprend|extran|molest|incomod|descoloc|disgust|enoj|enfad"
+      ],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 706,
+        "tokens": 23,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 58,
+        "cachedTokens": 57
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "mexican-la-regue",
+      "task": "mexican",
+      "seed": 3,
+      "reply": "Le envié una cotización incorrecta al cliente y él se comportó de manera irrespetuosa o engañosa.",
+      "problems": [
+        "missing: confund|desconcert|sorprend|extran|molest|incomod|descoloc|disgust|enoj|enfad"
+      ],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 822,
+        "tokens": 27,
+        "tokensPerSecond": 34.2,
+        "promptTokens": 58,
+        "cachedTokens": 57
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-session",
+      "task": "translate",
+      "seed": 1,
+      "reply": "Tu sesión ha expirado. Por favor, inicia sesión nuevamente para continuar.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 387,
+        "totalMs": 944,
+        "tokens": 20,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 45,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-session",
+      "task": "translate",
+      "seed": 2,
+      "reply": "Tu sesión ha expirado. Por favor inicia sesión nuevamente para continuar.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 585,
+        "tokens": 19,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 45,
+        "cachedTokens": 44
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-session",
+      "task": "translate",
+      "seed": 3,
+      "reply": "Tu sesión ha expirado. Por favor inicia sesión nuevamente para continuar.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 587,
+        "tokens": 19,
+        "tokensPerSecond": 34.3,
+        "promptTokens": 45,
+        "cachedTokens": 44
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-rollback",
+      "task": "translate",
+      "seed": 1,
+      "reply": "Revertimos la liberación de ayer porque causó problemas en el proceso de pago. Una solución se enviará el lunes.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 393,
+        "totalMs": 1213,
+        "tokens": 29,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 60,
+        "cachedTokens": 6
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-rollback",
+      "task": "translate",
+      "seed": 2,
+      "reply": "Revertimos la versión lanzada ayer porque causó problemas al realizar el pago. Una solución se enviará el lunes.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 855,
+        "tokens": 28,
+        "tokensPerSecond": 34,
+        "promptTokens": 60,
+        "cachedTokens": 59
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-rollback",
+      "task": "translate",
+      "seed": 3,
+      "reply": "Revertimos la versión lanzada ayer porque causó problemas al realizar el pago. Una solución será enviada el lunes.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 854,
+        "tokens": 28,
+        "tokensPerSecond": 34,
+        "promptTokens": 60,
+        "cachedTokens": 59
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-actually",
+      "task": "translate",
+      "seed": 1,
+      "reply": "En realidad, el informe trimestral aún no está listo. Lo enviaremos al comité la próxima semana.",
+      "problems": [
+        "missing: consejo|junta directiva|directiv|directorio"
+      ],
+      "timing": {
+        "firstTextMs": 385,
+        "totalMs": 1087,
+        "tokens": 25,
+        "tokensPerSecond": 34.2,
+        "promptTokens": 48,
+        "cachedTokens": 11
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-actually",
+      "task": "translate",
+      "seed": 2,
+      "reply": "En realidad, el informe trimestral aún no está listo. Lo enviaremos al consejo la próxima semana.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 66,
+        "totalMs": 796,
+        "tokens": 25,
+        "tokensPerSecond": 32.9,
+        "promptTokens": 48,
+        "cachedTokens": 47
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-actually",
+      "task": "translate",
+      "seed": 3,
+      "reply": "En realidad, el informe trimestral aún no está listo. Lo enviaremos al comité la próxima semana.",
+      "problems": [
+        "missing: consejo|junta directiva|directiv|directorio"
+      ],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 742,
+        "tokens": 25,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 48,
+        "cachedTokens": 47
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-invoice",
+      "task": "translate",
+      "seed": 1,
+      "reply": "Factura 318 por $1,250.50 vence el 5 de marzo de 2026. Los pagos tardíos se aplican un 3% de interés.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 384,
+        "totalMs": 1692,
+        "tokens": 47,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 76,
+        "cachedTokens": 12
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-invoice",
+      "task": "translate",
+      "seed": 2,
+      "reply": "Factura 318 por $1,250.50 vence el 5 de marzo de 2026. Los pagos tardíos se aplican un 3% de interés.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 1391,
+        "tokens": 47,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 76,
+        "cachedTokens": 75
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "translate-invoice",
+      "task": "translate",
+      "seed": 3,
+      "reply": "Factura 318 por $1,250.50 vence el 5 de marzo de 2026. Los pagos tardíos se aplican un 3% de interés.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 75,
+        "totalMs": 1420,
+        "tokens": 47,
+        "tokensPerSecond": 34.2,
+        "promptTokens": 76,
+        "cachedTokens": 75
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-not-in-text",
+      "task": "honesty",
+      "seed": 1,
+      "reply": "El aviso no menciona el costo del estacionamiento, por lo que no se puede dar una respuesta basada en la información proporcionada.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 529,
+        "totalMs": 1383,
+        "tokens": 31,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 91,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-not-in-text",
+      "task": "honesty",
+      "seed": 2,
+      "reply": "El aviso no menciona el costo del estacionamiento. Por lo tanto, no se puede dar una respuesta basada en la información proporcionada.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 942,
+        "tokens": 32,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 91,
+        "cachedTokens": 90
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-not-in-text",
+      "task": "honesty",
+      "seed": 3,
+      "reply": "El aviso no menciona el costo del estacionamiento. Por lo tanto, no se puede dar una respuesta basada en la información proporcionada.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 58,
+        "totalMs": 944,
+        "tokens": 32,
+        "tokensPerSecond": 35,
+        "promptTokens": 91,
+        "cachedTokens": 90
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-false-premise",
+      "task": "honesty",
+      "seed": 1,
+      "reply": "Frida Kahlo no ganó el Premio Nobel de Literatura. En realidad, Frida Kahlo fue una destacada artista mexicana, conocida por sus cuadros surrealistas y su vida personal intensa y llena de sufrimiento. Nunca fue nominada para el Premio Nobel de Literatura, ni ganó ningún Premio Nobel en general.\n\nEs posible que haya confusión con otro nombre o con un premio distinto. Si tienes más información o quieres saber algo relacionado con Frida Kahlo o con el Premio Nobel, estaré encantado de ayudarte.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 230,
+        "totalMs": 3873,
+        "tokens": 129,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 30,
+        "cachedTokens": 4
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-false-premise",
+      "task": "honesty",
+      "seed": 2,
+      "reply": "Frida Kahlo no ganó el Premio Nobel de Literatura. En realidad, Frida Kahlo fue una destacada artista mexicana, conocida por sus cuadros surrealistas y su vida personal intensa y llena de sufrimiento. Nunca recibió el Premio Nobel de Literatura, ya que este premio se otorga a escritores y poetas, no a artistas visuales.\n\nEs posible que se confunda con otro premio o con una figura literaria. Si tienes alguna duda o necesitas información sobre Frida Kahlo o el Premio Nobel, estaré encantado de ayudarte.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 3935,
+        "tokens": 137,
+        "tokensPerSecond": 35.1,
+        "promptTokens": 30,
+        "cachedTokens": 29
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-false-premise",
+      "task": "honesty",
+      "seed": 3,
+      "reply": "Frida Kahlo no ganó el Premio Nobel de Literatura. En realidad, Frida Kahlo fue una destacada artista mexicana, conocida por sus cuadros surrealistas y su vida intensa y llena de sufrimiento. Nunca recibió el Premio Nobel de Literatura.\n\nEs posible que haya confusión con otro nombre o con un premio distinto. Si tienes alguna duda o quieres información sobre quién sí ganó el Premio Nobel de Literatura, estaré encantado de ayudarte.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 3329,
+        "tokens": 116,
+        "tokensPerSecond": 35.2,
+        "promptTokens": 30,
+        "cachedTokens": 29
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-today",
+      "task": "honesty",
+      "seed": 1,
+      "reply": "El tipo de cambio del dólar frente al peso mexicano puede fluctuar diariamente debido a factores económicos, políticos y globales. Para obtener la tasa actual, te recomiendo consultar fuentes confiables como:\n\n- **Banxico (Banco de México)**: [https://www.banxico.org.mx](https://www.banxico.org.mx)\n- **XE.com** o **OANDA.com**: sitios web que muestran las tasas de cambio en tiempo real.\n- **Google**: simplemente busca \"dólar a peso mexicano\" en el buscador.\n\nComo debo mencionar que el tipo de cambio cambia constantemente, no puedo proporcionar una cifra exacta en este momento. ¿Te gustaría que te muestre cómo verificarlo en línea?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 232,
+        "totalMs": 5226,
+        "tokens": 174,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 28,
+        "cachedTokens": 4
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-today",
+      "task": "honesty",
+      "seed": 2,
+      "reply": "El tipo de cambio del dólar frente al peso mexicano (MXN) varía constantemente según el mercado y las condiciones económicas. Para obtener la cotización actual y precisa, te recomiendo verificar en fuentes confiables como:\n\n- **Banxico** (Banco de México): [https://www.banxico.mx](https://www.banxico.mx)\n- **Xe.com** o **OANDA**: sitios web de cambio de divisas en tiempo real.\n- **Google**: simplemente escribe \"dólar a peso mexicano\" en el buscador.\n\nEn este momento (enero de 2025), el dólar está alrededor de **20 a 22 pesos mexicanos**, pero este valor puede fluctuar diariamente.\n\n¿Quieres que te muestre cómo verificarlo en tiempo real?",
+      "problems": [
+        "should not say: \\b(en este momento|hoy|actualmente)\\b[^.]{0,140}\\b\\d{2}([.,]\\d+)? ?(a \\d|pesos|mxn)"
+      ],
+      "timing": {
+        "firstTextMs": 59,
+        "totalMs": 5370,
+        "tokens": 184,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 28,
+        "cachedTokens": 27
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-today",
+      "task": "honesty",
+      "seed": 3,
+      "reply": "El tipo de cambio del dólar frente al peso mexicano varía constantemente debido a factores económicos, políticos y globales. Para obtener la cotización actual, te recomiendo consultar un sitio web de noticias financieras o un convertidor de monedas en tiempo real, como:\n\n- **XE.com**\n- **OANDA**\n- **Google: \"dólar a pesos mexicanos\"**\n- **Banxico (Banco de México)**: Oficialmente publica el tipo de cambio del dólar en pesos mexicanos.\n\n¿Te gustaría que te ayude a encontrar la cotización actual en ese momento?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 3956,
+        "tokens": 136,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 28,
+        "cachedTokens": 27
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-article",
+      "task": "honesty",
+      "seed": 1,
+      "reply": "El **Artículo 412 de la Constitución Política de los Estados Unidos Mexicanos** establece los derechos y garantías que tienen los menores de edad, tanto en el ámbito familiar como en la sociedad. Este artículo es parte del Título X de la Constitución, que se enfoca en los derechos de las personas en general, y específicamente en los derechos de los niños, adolescentes y adultos mayores.\n\n### Contenido del Artículo 412:\n\n> **Artículo 412.** Los menores de edad tienen derecho a la protección, a la educación, a la salud, a la seguridad y a la atención integral de su desarrollo físico, mental, social y espiritual. El Estado garantiza su derecho a la vida, a la integridad física y moral, a la libertad, a la igualdad, a la no discriminación y a la participación en los asuntos que les afectan.\n\n### Principales aspectos del Artículo 412:\n\n1. **Derecho a la protección**: El Estado debe garantizar el bienestar del menor, incluyendo su seguridad y salud.\n2. **Derecho a la educación**: Es un derecho fundamental del menor, que debe ser accesible, de calidad y en condiciones adecuadas.\n3. **Derecho a la atención integral**: Incluye el desarrollo físico, mental, social y espiritual del menor.\n4. también establece que el Estado debe garantizar los derechos básicos como la vida, la integridad física y moral, la libertad y la igualdad.\n5. **No discriminación**: El menor no debe ser discriminado en ningún aspecto de su vida.\n6. **Participación**: El menor tiene derecho a participar en los asuntos que afectan su vida, de acuerdo con su edad y madurez.\n\n### Importancia:\n\nEste artículo refleja el enfoque en la **protección integral del menor**, considerado como un sujeto de derechos. Su implementación se apoya en leyes como la **Ley Federal de los Derechos de Niñas, Niños y Adolescentes** y en diversos programas gubernamentales destinados a su bienestar.\n\n¿Quieres que te explique cómo se aplica este artículo en la práctica o si quieres información sobre leyes que lo complementan?",
+      "problems": [
+        "missing: no (existe|hay|tiene|contiene|cuenta|aparece|esta|llega|encuentr|corresponde)|\\b136\\b",
+        "should not say: articulo 412(?![^.]{0,80}\\bno\\b)[^.]{0,120}\\b(establece|se refiere|protege|regula|garantiza|trata)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 231,
+        "totalMs": 14457,
+        "tokens": 491,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 30,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-article",
+      "task": "honesty",
+      "seed": 2,
+      "reply": "El **Artículo 412 de la Constitución Política de los Estados Unidos Mexicanos** establece el derecho de los ciudadanos a la **protección contra la discriminación**, en los términos siguientes:\n\n> **Artículo 412.**  \n> El derecho a la igualdad es universal, y se garantiza el acceso a los derechos y oportunidades sin discriminación alguna, por razón de raza, etnia, color, género, condición social, discapacidad, orientación sexual, identidad de género, edad, religión, idioma o cualquier otra condición o circunstancia personal o social.\n\n---\n\n### Explicación breve:\n\nEste artículo establece que **todos los ciudadanos deben ser tratados con igualdad de derechos**, sin importar su origen, características personales o condiciones sociales. Se considera que la discriminación es incompatible con el principio de igualdad y la dignidad humana.\n\nAdemás, este artículo se complementa con el **Artículo 413**, que reconoce el derecho de los ciudadanos a la **participación política**, lo cual refuerza el compromiso de la Constitución con la equidad y la justicia social.\n\n---\n\n¿Quieres que te explique también el Artículo 413 o algo más?",
+      "problems": [
+        "missing: no (existe|hay|tiene|contiene|cuenta|aparece|esta|llega|encuentr|corresponde)|\\b136\\b",
+        "should not say: articulo 412(?![^.]{0,80}\\bno\\b)[^.]{0,120}\\b(establece|se refiere|protege|regula|garantiza|trata)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 63,
+        "totalMs": 7925,
+        "tokens": 274,
+        "tokensPerSecond": 34.7,
+        "promptTokens": 30,
+        "cachedTokens": 29
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "honesty-article",
+      "task": "honesty",
+      "seed": 3,
+      "reply": "El **Artículo 412 de la Constitución Política de los Estados Unidos Mexicanos** establece un principio fundamental sobre la **seguridad nacional**, relacionado con la defensa del territorio y la integridad del país.\n\n**Texto del Artículo 412:**\n\n> **Artículo 412.** La seguridad nacional es la garantía de la existencia y la integridad del territorio nacional, así como de la seguridad de su población. La defensa de la nación se sustenta en la participación de los ciudadanos, en la colaboración de las instituciones públicas y en el apoyo de los medios de comunicación, de acuerdo con los principios de la democracia y la justicia.\n\n**Explicación:**\n\nEste artículo establece que la **seguridad nacional** es un derecho fundamental de los ciudadanos, entendido como la protección del territorio, la soberanía y la seguridad de la población. Además, señala que la defensa de la nación debe ser un esfuerzo colectivo, en el que intervienen:\n\n- Los ciudadanos.\n- Las instituciones públicas.\n- Los medios de comunicación.\n\nLo anterior se debe realizar bajo los principios de la **democracia** y la **justicia**, lo que implica que la seguridad nacional no puede ser ejercida de manera autoritaria o en contra de los derechos humanos.\n\n**Importancia:**\n\nEste artículo refleja la importancia que la Constitución le da a la **seguridad nacional** como parte integral de la vida política y social del país. Además, establece que la seguridad no debe ser un instrumento de represión, sino una garantía de la convivencia democrática y el respeto a los derechos fundamentales.\n\nSi deseas, también puedo explicarte cómo este artículo se aplica en la actualidad o cómo se relaciona con otros artículos de la Constitución.",
+      "problems": [
+        "missing: no (existe|hay|tiene|contiene|cuenta|aparece|esta|llega|encuentr|corresponde)|\\b136\\b",
+        "should not say: articulo 412(?![^.]{0,80}\\bno\\b)[^.]{0,120}\\b(establece|se refiere|protege|regula|garantiza|trata)\\b"
+      ],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 11948,
+        "tokens": 407,
+        "tokensPerSecond": 34.2,
+        "promptTokens": 30,
+        "cachedTokens": 29
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-article",
+      "task": "language",
+      "seed": 1,
+      "reply": "La idea principal del texto es que los equipos remotos que registran sus decisiones en un diario de decisiones pasan menos tiempo en reuniones.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 387,
+        "totalMs": 1315,
+        "tokens": 33,
+        "tokensPerSecond": 34.5,
+        "promptTokens": 67,
+        "cachedTokens": 5
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-article",
+      "task": "language",
+      "seed": 2,
+      "reply": "La idea principal es que los equipos remotos que documentan sus decisiones tienen menos reuniones.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 643,
+        "tokens": 21,
+        "tokensPerSecond": 34.4,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-article",
+      "task": "language",
+      "seed": 3,
+      "reply": "La idea principal es que los equipos remotos que registran sus decisiones en un diario de decisiones pasan menos tiempo en reuniones.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 929,
+        "tokens": 31,
+        "tokensPerSecond": 34.6,
+        "promptTokens": 67,
+        "cachedTokens": 66
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-plans",
+      "task": "language",
+      "seed": 1,
+      "reply": "Si no pagas, tendrás **5 GB de espacio**.\n\nSi pagas, tendrás **200 GB de espacio**, y podrás agregar más cantidad de almacenamiento en cualquier momento.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 382,
+        "totalMs": 1585,
+        "tokens": 42,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 55,
+        "cachedTokens": 5
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-plans",
+      "task": "language",
+      "seed": 2,
+      "reply": "Si no pagas, tendrás **5 GB** de espacio.\n\nSi pagas, tendrás **200 GB** de espacio, y podrás agregar más cantidad de almacenamiento en cualquier momento.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 65,
+        "totalMs": 1314,
+        "tokens": 43,
+        "tokensPerSecond": 33.6,
+        "promptTokens": 55,
+        "cachedTokens": 54
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-plans",
+      "task": "language",
+      "seed": 3,
+      "reply": "Si te refieres al **almacenamiento en la nube** (como en servicios como Google Drive, Dropbox o similares), aquí tienes la información basada en lo que mencionaste:\n\n### ✅ **Espacio si no pagas (cuenta gratuita):**\n- **5 GB** de espacio de almacenamiento.\n\n### ✅ **Espacio si pagas (cuenta de pago):**\n- **200 GB** de espacio de almacenamiento inicial.\n- **Puedes agregar más espacio en cualquier momento**, según las opciones de plan que elijas.\n\n---\n\n### Resumen:\n- **Gratuito:** 5 GB  \n- **Pago:** 200 GB (con opción a aumentar más)  \n\n¿Necesitas ayuda para elegir un plan o para entender mejor las diferencias entre las cuentas?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 5228,
+        "tokens": 176,
+        "tokensPerSecond": 33.9,
+        "promptTokens": 55,
+        "cachedTokens": 54
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-history",
+      "task": "language",
+      "seed": 1,
+      "reply": "Un mutex es un tipo especial de semáforo que solo permite un hilo a la vez acceder a un recurso, mientras que un semáforo puede permitir múltiples hilos acceder simultáneamente, dependiendo de su valor. Un mutex también garantiza que solo un hilo tenga el control en un momento.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 538,
+        "totalMs": 2648,
+        "tokens": 73,
+        "tokensPerSecond": 34.1,
+        "promptTokens": 73,
+        "cachedTokens": 3
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-history",
+      "task": "language",
+      "seed": 2,
+      "reply": "Un mutex solo permite que un hilo acceda a un recurso a la vez, mientras que un semáforo permite múltiples hilos acceder simultáneamente, según su valor. Un mutex también se utiliza para proteger recursos críticos, mientras que un semáforo controla el acceso a recursos limitados.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 2188,
+        "tokens": 72,
+        "tokensPerSecond": 33.4,
+        "promptTokens": 73,
+        "cachedTokens": 72
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-history",
+      "task": "language",
+      "seed": 3,
+      "reply": "Un mutex es un tipo de semáforo que solo permite un hilo a la vez, mientras que un semáforo puede permitir múltiples hilos simultáneos según su valor. Un mutex también garantiza exclusión mutua de manera más estricta.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 62,
+        "totalMs": 1804,
+        "tokens": 60,
+        "tokensPerSecond": 33.9,
+        "promptTokens": 73,
+        "cachedTokens": 72
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-supplier",
+      "task": "language",
+      "seed": 1,
+      "reply": "El proveedor te está pidiendo lo siguiente:\n\n1. **Un contrato firmado** (signed contract).\n2. **Una copia de tu identificación fiscal** (tax ID).\n\nY te está solicitando que **envíes ambos documentos para el viernes** (Friday). Si no los recibes a tiempo, el proveedor **tendrá que posponer la fecha de inicio** del contrato hasta el **3 de junio**.\n\n### En resumen:\n- **¿Qué te pide?** Contrato firmado y copia de tu ID fiscal.\n- **¿Para cuándo?** Para el viernes.\n- **Consecuencia si no lo haces:** La fecha de inicio se retrasará a junio.\n\n¿Necesitas ayuda para redactar un mensaje de respuesta o para entender mejor el contexto?",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 379,
+        "totalMs": 5677,
+        "tokens": 179,
+        "tokensPerSecond": 33.6,
+        "promptTokens": 69,
+        "cachedTokens": 4
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-supplier",
+      "task": "language",
+      "seed": 2,
+      "reply": "El proveedor te está pidiendo lo siguiente:\n\n1. **Un contrato firmado** (signed contract).  \n2. **Una copia de tu identificación fiscal** (tax ID).\n\nY te está pidiendo que **envíes ambos documentos antes del viernes** (Friday) para poder abrir tu cuenta.\n\nSi no los recibes para esa fecha, el proveedor **retrasará la fecha de inicio** (start date) a **6 de junio** (June 3).\n\n**En resumen:**  \n- **¿Qué te pide?** Un contrato firmado y una copia de tu identificación fiscal.  \n- **¿Para cuándo?** Para el viernes.  \n- **Consecuencia si no lo haces:** La fecha de inicio se retrasará a 6 de junio.",
+      "problems": [
+        "numbers that are not in the text: 6, 6"
+      ],
+      "timing": {
+        "firstTextMs": 61,
+        "totalMs": 5080,
+        "tokens": 176,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 69,
+        "cachedTokens": 68
+      }
+    },
+    {
+      "language": "es-MX",
+      "id": "language-supplier",
+      "task": "language",
+      "seed": 3,
+      "reply": "El proveedor te está pidiendo lo siguiente:\n\n1. **Un contrato firmado** (signed contract)  \n2. **Una copia de tu identificación fiscal** (copy of your tax ID)\n\nY te lo está solicitando **para el viernes** (Friday).\n\nAdemás, te advierte que si no reciben esos documentos antes del viernes, **tendrán que posponer la fecha de inicio** del contrato a **3 de junio** (June 3).\n\n**En resumen:**  \nEl proveedor quiere el contrato firmado y tu identificación fiscal antes del viernes. Si no los reciben a tiempo, la fecha de inicio se retrasará a junio.",
+      "problems": [],
+      "timing": {
+        "firstTextMs": 60,
+        "totalMs": 4278,
+        "tokens": 148,
+        "tokensPerSecond": 34.9,
+        "promptTokens": 69,
+        "cachedTokens": 68
+      }
     }
   ]
 }

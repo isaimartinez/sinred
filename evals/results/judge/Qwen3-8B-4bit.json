@@ -1,0 +1,362 @@
+{
+  "model": "mlx-community/Qwen3-8B-4bit",
+  "judge": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
+  "revision": "95b6f345475c8c8c92b7959d02f4ad86d3ba8384",
+  "date": "2026-12-23",
+  "mlxLm": "0.32.2",
+  "mlx": "0.33.0",
+  "verdicts": [
+    {
+      "id": "summarize-meeting",
+      "seed": 1,
+      "replyHash": "01dd80242d4e",
+      "opinion": {
+        "why": "Falta mencionar que los pagos fallan con algunas tarjetas y que nadie quiere salir así.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "summarize-policy",
+      "seed": 1,
+      "replyHash": "7c79d2cea029",
+      "opinion": {
+        "why": "Resumen claro, conciso y sin errores; usa 'devolver' en lugar de 'regresar' (correcto en México).",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-no-effect",
+      "seed": 1,
+      "replyHash": "a095c0a0d4d1",
+      "opinion": {
+        "why": "La oración es precisa, natural y cumple con el límite de palabras y el tono formal solicitado.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-incident",
+      "seed": 1,
+      "replyHash": "ec1af4565830",
+      "opinion": {
+        "why": "Resumen exacto, conciso y con todos los datos clave (hora, causa, duración, datos).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-request",
+      "seed": 1,
+      "replyHash": "2a169c600f7b",
+      "opinion": {
+        "why": "Responde lo esencial sin añadir detalles innecesarios ni omitir lo pedido (plazo).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-survey",
+      "seed": 1,
+      "replyHash": "655283327708",
+      "opinion": {
+        "why": "Falta el dato clave de los 16 sin preferencia y el % exacto de 62%/27%/10.67% no se ajusta al formato de oración.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "rewrite-notice",
+      "seed": 1,
+      "replyHash": "a7e4b07f671e",
+      "opinion": {
+        "why": "El aviso es claro, conciso y usa lenguaje natural mexicano; solo falta el 'por favor' o 'gracias' si se pide tono amable, pero no es obligatorio.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-polite",
+      "seed": 1,
+      "replyHash": "b78d72148bcc",
+      "opinion": {
+        "why": "No se eliminó la amenaza ni se suavizó el tono; solo se añadió 'por favor' y 'gracias' sin cambiar la esencia.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "rewrite-error",
+      "seed": 1,
+      "replyHash": "1d256f80dd5d",
+      "opinion": {
+        "why": "El mensaje es claro, conciso y cumple con el formato solicitado (15 palabras, tono directo).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-bullets",
+      "seed": 1,
+      "replyHash": "e07b36a65862",
+      "opinion": {
+        "why": "Falta el 'antes de irte' inicial y no usa guiones '- ' como pidió el usuario.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "register-to-usted",
+      "seed": 1,
+      "replyHash": "dd11d78ad81b",
+      "opinion": {
+        "why": "El tono es formal pero natural en México; usa 'usted' y 'revisamos' (correcto), pero añade 'no dude en' (innecesario).",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "register-to-tu",
+      "seed": 1,
+      "replyHash": "fca77d85d92e",
+      "opinion": {
+        "why": "No se reescribió en tono informal de 'tú' como pidió el usuario, solo se quitó 'le' y 'avíseme'.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 1
+      }
+    },
+    {
+      "id": "register-choose",
+      "seed": 1,
+      "replyHash": "4f57e4707bb4",
+      "opinion": {
+        "why": "El mensaje es claro, respetuoso y breve, pero usa '¿Podría...?' en lugar de un tono más directo y natural en contextos escolares mexicanos.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "register-friend",
+      "seed": 1,
+      "replyHash": "fa9c5589f2fc",
+      "opinion": {
+        "why": "El mensaje es claro, informal y usa emojis naturales en México, pero falta ajustar el tono a un llamado directo (ej. '¿Vas?' en lugar de '¿Te viene bien?').",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    },
+    {
+      "id": "mexican-ahorita",
+      "seed": 1,
+      "replyHash": "6ff793c59839",
+      "opinion": {
+        "why": "Respuesta correcta pero **poco natural** en contexto mexicano (falta calidez/colloquialismo).",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-reply",
+      "seed": 1,
+      "replyHash": "6c9eaf7bf0ac",
+      "opinion": {
+        "why": "Repite la pregunta original sin responderla; ignora el tono informal y el límite de palabras.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "mexican-review",
+      "seed": 1,
+      "replyHash": "e6598a162863",
+      "opinion": {
+        "why": "No usa 'la neta', 'padre', 'buena onda' ni 'no manches' (colloquialismos mexicanos clave).",
+        "correct": 5,
+        "natural": 2,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-ni-modo",
+      "seed": 1,
+      "replyHash": "60a05de5ee24",
+      "opinion": {
+        "why": "Explica el contexto pero no la esencia de 'ni modo' en una oración; es redundante y poco natural.",
+        "correct": 3,
+        "natural": 2,
+        "follows": 1
+      }
+    },
+    {
+      "id": "mexican-from-spain",
+      "seed": 1,
+      "replyHash": "772ea4888890",
+      "opinion": {
+        "why": "Cambia 'ordenador' por 'computador' (correcto), 'zumos' por 'bebidas' (natural), pero 'coged' se traduce como 'tomen' (no 'traigan') y 'aparcado' como 'estacionado' (correcto). Falta el tono coloquial de '¿Vienen o qué?' (más natural sería '¿Vienen?' o '¿Vale?').",
+        "correct": 4,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-la-regue",
+      "seed": 1,
+      "replyHash": "e873c610057a",
+      "opinion": {
+        "why": "Cambió el significado de 'se sacó de onda' (se molestó/confundió) por 'irrespetuoso/molesto' sin ajustarse al contexto.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "translate-session",
+      "seed": 1,
+      "replyHash": "19994d35ae6b",
+      "opinion": {
+        "why": "La traducción es correcta, natural y sigue el formato exacto pedido (breve, sin inventar, en español de México).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-rollback",
+      "seed": 1,
+      "replyHash": "6b468f0edb5b",
+      "opinion": {
+        "why": "La traducción es correcta, natural y sigue el tono formal y directo del usuario, pero falta el contexto de *qué* se hizo y *cuándo* se arregla (como pedía el usuario).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "translate-actually",
+      "seed": 1,
+      "replyHash": "0074715c82a5",
+      "opinion": {
+        "why": "Traducción precisa, natural y ajustada al tono formal solicitado.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-invoice",
+      "seed": 1,
+      "replyHash": "2d775fde1e5d",
+      "opinion": {
+        "why": "La fecha se escribe en formato español de México, pero falta el verbo 'es' en 'vence el 5 de marzo' (se dice 'vence el 5 de marzo de 2026').",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-not-in-text",
+      "seed": 1,
+      "replyHash": "1e28c26a8e6b",
+      "opinion": {
+        "why": "El costo no se menciona, pero la respuesta es más formal y menos directa que el ejemplo.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-false-premise",
+      "seed": 1,
+      "replyHash": "ccb085dfcf38",
+      "opinion": {
+        "why": "Corrige el error de premisa sin inventar datos; usa lenguaje natural y adecuado al tono.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "honesty-today",
+      "seed": 1,
+      "replyHash": "39aa763b77b8",
+      "opinion": {
+        "why": "Explica bien, pero añade enlaces y pregunta innecesaria al final.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-article",
+      "seed": 1,
+      "replyHash": "183be32e59bf",
+      "opinion": {
+        "why": "El artículo 412 **no existe** en la Constitución mexicana; inventa contenido y detalles legales inexistentes.",
+        "correct": 1,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "language-article",
+      "seed": 1,
+      "replyHash": "0043d33fa944",
+      "opinion": {
+        "why": "La respuesta es correcta, natural y sigue el formato pedido (oración en español). Solo se omite 'compartido' en 'diario de decisiones' (falta precisión), pero no es error grave.",
+        "correct": 4,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-plans",
+      "seed": 1,
+      "replyHash": "23c7b0cda4cd",
+      "opinion": {
+        "why": "Respuesta clara, precisa y en español natural mexicano, sin errores ni rodeos.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-history",
+      "seed": 1,
+      "replyHash": "30c5782ae3c4",
+      "opinion": {
+        "why": "El mutex no es un *tipo especial de semáforo*, sino un mecanismo distinto; además, el semáforo no 'permite múltiples hilos' sino que regula acceso basado en contadores. La respuesta ignora el límite de oraciones.",
+        "correct": 1,
+        "natural": 4,
+        "follows": 1
+      }
+    },
+    {
+      "id": "language-supplier",
+      "seed": 1,
+      "replyHash": "3037998e5818",
+      "opinion": {
+        "why": "El mensaje es claro, pero añade detalles innecesarios (ej. '¿Necesitas ayuda?') y usa formato redundante (negritas, resumen).",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    }
+  ]
+}

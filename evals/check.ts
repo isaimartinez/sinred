@@ -112,11 +112,13 @@ function checkText(item: Case, language: Language, reply: string): string[] {
   }
 
   for (const pattern of item.must ?? []) if (!new RegExp(pattern).test(text)) problems.push(`missing: ${pattern}`);
-  for (const pattern of item.mustNot ?? []) if (new RegExp(pattern).test(text)) problems.push(`should not say: ${pattern}`);
+  // "[tu nombre]" is a gap for the person to fill in, not a word of the message.
+  const filled = text.replace(/\[[^\]]*\]/g, " ");
+  for (const pattern of item.mustNot ?? []) if (new RegExp(pattern).test(filled)) problems.push(`should not say: ${pattern}`);
 
   const given = messagesOf(item).map(({ content }) => content).join("\n");
   const known = new Set([...numbersIn(given), ...(item.numbers ?? [])]);
-  const invented = item.anyNumber ? [] : numbersIn(reply).filter((number) => !known.has(number));
+  const invented = item.anyNumber ? [] : numbersIn(withoutListNumbers(reply)).filter((number) => !known.has(number));
   if (invented.length > 0) problems.push(`numbers that are not in the text: ${invented.join(", ")}`);
 
   // A tie is no evidence: "no" is a word in both, and it may be the only common one in a short reply.
@@ -124,6 +126,9 @@ function checkText(item: Case, language: Language, reply: string): string[] {
   if (commonWords(text, other) > commonWords(text, language)) problems.push(`not in ${language}`);
   return problems;
 }
+
+/** The "1." that starts a line counts the items of a list. It is not a figure the reply claims. */
+const withoutListNumbers = (text: string) => text.replace(/^[\s*_]*\d{1,2}[.)](?=[\s*_])/gm, "");
 
 /** "9:00" and "9" are the same hour, and "1,392.00" the same amount as "1392". */
 function numbersIn(text: string): string[] {

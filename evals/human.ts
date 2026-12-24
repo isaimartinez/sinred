@@ -22,14 +22,17 @@ export function sample(runs: Run[], cases: Case[]): Pick[] {
   const shuffled = all.sort((a, b) => hashOf(a.model + a.item.id).localeCompare(hashOf(b.model + b.item.id)));
   const byTask = TASKS.map((task) => shuffled.filter(({ item }) => item.task === task));
   const picked: Pick[] = [];
-  const seen = new Set<string>();
+  const timesPicked = (model: string) => picked.filter((pick) => pick.model === model).length;
   while (picked.length < SIZE && byTask.some((group) => group.length > 0)) {
     for (const group of byTask) {
-      // Not the same case twice: ten different cases say more.
-      let next = group.shift();
-      while (next && seen.has(next.item.id)) next = group.shift();
-      if (!next || picked.length === SIZE) continue;
-      seen.add(next.item.id);
+      // Not the same case twice, and the model with the fewest replies so far goes first.
+      const [next] = group
+        .filter(({ item }) => !picked.some((pick) => pick.item.id === item.id))
+        .sort((a, b) => timesPicked(a.model) - timesPicked(b.model));
+      if (!next || picked.length === SIZE) {
+        group.length = 0;
+        continue;
+      }
       picked.push(next);
     }
   }

@@ -98,19 +98,21 @@ Each script writes its table to [`benches/`](benches/README.md), with the five r
 
 ## Are the answers any good?
 
-20 short tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish. Code judges every reply, and a case passes only if three tries out of three pass. Same Mac, 2026-12-23:
+63 short cases: 20 tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish, and 23 more only in Spanish. Code judges every reply, and a case passes only if three tries out of three pass. MacBook Pro M2 Pro, 32 GB, 2026-12-23:
 
-| | Qwen3 4B, the default | Qwen3 8B |
-| --- | --- | --- |
-| **Cases passed** | **37 of 40** | **39 of 40** |
-| English | 19 of 20 | 19 of 20 |
-| Mexican Spanish | 18 of 20 | 20 of 20 |
-| Generation | 65.2 tokens/s | 36.2 tokens/s |
-| Peak footprint | 3.20 GB | 5.27 GB |
+| | Qwen3 4B, the default | Qwen3 8B | Gemma 3 4B | Llama 3.2 3B |
+| --- | --- | --- | --- | --- |
+| **Cases passed** | **50 of 63** | **51 of 63** | **46 of 63** | **29 of 63** |
+| English | 19 of 20 | 19 of 20 | 17 of 20 | 16 of 20 |
+| Mexican Spanish | 31 of 43 | 32 of 43 | 29 of 43 | 13 of 43 |
+| Tokens per second, median of these short replies | 55.9 | 34.7 | 54.9 | 72.1 |
+| Peak footprint | 3.65 GB | 5.51 GB | 3.80 GB | 2.72 GB |
 
-For short tasks like these, the 4B model is enough: the 8B one passed two more cases, which can be chance with only 40, at a little over half the speed. The 4B's three failures are worth knowing: it turned 93 of 150 people into 93%, it renamed a JSON key, and it went over a length limit.
+The 4B model stays the default: the 8B one passed one more case, which means nothing, at a little over half the speed. Llama is the fastest and is clearly behind in Spanish.
 
-Five checks turned out to be unfair and were fixed after reading the replies. With the original ones the scores were 35 and 37. The cases, every reply and what this does not measure are in [`evals/`](evals/README.md).
+**No model here is reliable in Mexican Spanish without a check.** The default one failed 12 of the 43 cases. It explained idioms wrong, stayed informal when asked for the formal register, and made up the text of an article of the Constitution that does not exist.
+
+Some checks were unfair or too lenient, and were fixed after reading the replies. The cases, every reply, how much the fixes changed and what this does not measure are in [`evals/`](evals/README.md).
 
 ```bash
 npm run eval
