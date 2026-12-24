@@ -2,7 +2,7 @@
 
 **The question:** how well does a local model of about 4B answer real tasks in Mexican Spanish?
 
-**Now:** phase 0, the plan. Written on 2026-12-23 and waiting for the owner's approval. No code has changed.
+**Now:** phase 1, the cases. The owner approved the plan on 2026-12-23. The 23 new cases are written and wait for the review of a native speaker, in [`es-MX.review.md`](../evals/cases/es-MX.review.md). No model has run on them.
 
 ## What already exists
 
@@ -19,9 +19,9 @@ The brief for this work was written before the first evals reached `main`. A goo
 | CI with a badge | `scripts/gate.sh` on every pull request | `eval:validate` |
 | No token line in `CLAUDE.md` | Done | Nothing |
 
-## Decisions to approve
+## Decisions
 
-Where the brief and the repo disagree, this is what the plan recommends.
+Where the brief and the repo disagreed, this is what was approved.
 
 1. **Extend `evals/`, do not add a second `eval/`.** Two folders with two scores for the same model would confuse whoever reads the repo. The names in the brief become `evals/cases/es-MX.json`, `evals/check.ts`, `evals/run.ts` and `evals/results/`.
 2. **Keep the chat's settings and three seeds, not temperature 0.** The eval then scores what a person gets in the app. At temperature 0 a repeated run should give the same reply, so `--repeat` would say nothing about variance.
@@ -29,7 +29,8 @@ Where the brief and the repo disagree, this is what the plan recommends.
 4. **No zod and no tsx.** Node 24 runs TypeScript by itself, and a short validator covers one file format. The repo has four runtime dependencies and this does not need a fifth.
 5. **No linter.** The repo has none. Strict TypeScript and the gate stay as the check.
 6. **Reasoning stays off.** The default model, Qwen3 4B Instruct 2507, does not reason. For models that can, `chatBody` already sends `enable_thinking: false`, so `/no_think` is not needed.
-7. **The Spanish exception in the gate covers `evals/cases/es-MX*` and `evals/results/`,** plus the two files that hold Spanish word lists today, `evals/check.ts` and `tests/evals.test.ts`.
+7. **The Spanish exception in the gate covers `evals/cases/es-MX*` and `evals/results/`,** plus the files whose code needs Spanish words: `evals/check.ts`, `evals/review.ts` and `tests/evals.test.ts`.
+8. **No system prompt in the cases.** Decided in phase 1: the chat sends none, so a case with one would score something the app does not do. A case can start in the middle of a conversation instead.
 
 ## The cases: 43 in Mexican Spanish
 
@@ -66,8 +67,8 @@ One branch and one pull request each. Nothing is pushed without the owner's yes,
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| **0. Plan** | This file | The owner approves it |
-| **1. Cases** | 23 cases with `rubric` and `notes`, a validator, `npm run eval:validate`, and a readable table of all 43 | Every case has a reply that passes and one that fails, and **the owner has reviewed the table as a native speaker** |
+| **0. Plan**, done | This file | The owner approves it |
+| **1. Cases**, in review | 23 cases with `rubric` and `notes`, a validator, `npm run eval:validate`, and a readable table of all 43 | Every case has a reply that passes and one that fails, and **the owner has reviewed the table as a native speaker** |
 | **2. Runner** | Streaming, times, tokens, errors and the machine's details. Tests against a fake server | A run saves everything in the table above, and a server that is down gives the command that starts it |
 | **3. Scoring** | The checks that are missing, the optional judge, and a sheet of 10 cases for the owner to score | Each kind of check has been seen passing and failing. Without a judge, the report says so |
 | **4. Compare** | Three models, the summary, the three worst cases of each, and a chart of quality against speed | Every number comes from a file in `evals/results/` |

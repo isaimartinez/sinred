@@ -66,7 +66,7 @@ Nothing on the browser's side imports `mlx.ts` or `mac.ts`. The two sides talk o
 | A new detail of the Mac | `lib/mac.ts`, `Mac` in `types.ts` and a row in `mac-status.tsx` |
 | A new metric per reply | `replyMetrics` in `lib/metrics.ts`, with its test |
 | A model parameter | `chatBody` in `lib/mlx.ts`. The chat and the evals share it, so run the evals again |
-| A new eval case | Both files in `evals/cases/`, with a good and a bad reply |
+| A new eval case | Both files in `evals/cases/`, with a good and a bad reply. The tasks that are only about Spanish go in `es-MX.json` alone. Then `npm run eval:review` |
 | A personal setting | `.env`, with its line in `.env.example` |
 | A state of the conversation | `Turn` in `lib/use-chat.ts` |
 
