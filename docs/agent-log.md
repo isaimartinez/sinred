@@ -64,3 +64,10 @@ Each case is asked three times in a row. The first text took 370 ms on the first
 
 **Noticed** by saving how many tokens of the prompt came from the cache, and reading the first three cases before a full run.
 **Rule:** the wait is taken from the first try only. The cached tokens are saved with each reply, so anyone can check it.
+
+## A test that depended on how fast the machine was
+
+A test of the runner expected at least 55 ms between the first text and the end. On the Mac it always passed. On GitHub's Linux machine the first piece arrived late, 54 ms were left, and the check failed.
+
+**Noticed** by the check on the pull request, the first time it ran there.
+**Rule:** a test about time only asserts what a slow machine cannot break.

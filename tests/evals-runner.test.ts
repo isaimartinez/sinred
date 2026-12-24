@@ -71,8 +71,9 @@ test("a reply comes with its times, its tokens and the versions", async () => {
       assert.equal(cut, false);
       assert.equal(runtime, "0.32.2-0.33.0-macOS");
       assert.ok(timing.firstTextMs !== null && timing.firstTextMs >= 55, `first text at ${timing.firstTextMs}`);
-      assert.ok(timing.totalMs >= timing.firstTextMs + 55, `total ${timing.totalMs}`);
-      assert.ok(timing.tokensPerSecond !== null && timing.tokensPerSecond > 0 && timing.tokensPerSecond < 4 / 0.055);
+      // A slow machine can deliver the first piece late, so the gap between the two has no safe minimum.
+      assert.ok(timing.totalMs >= 110 && timing.totalMs > timing.firstTextMs, `total ${timing.totalMs}`);
+      assert.ok(timing.tokensPerSecond !== null && timing.tokensPerSecond > 0);
       assert.deepEqual([timing.tokens, timing.promptTokens, timing.cachedTokens], [5, 20, 12]);
     },
   );
