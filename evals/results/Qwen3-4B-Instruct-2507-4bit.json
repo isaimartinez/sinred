@@ -1,0 +1,993 @@
+{
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "date": "2026-12-23",
+  "mlxLm": "0.32.2",
+  "mlx": "0.33.0",
+  "replies": [
+    {
+      "language": "en",
+      "id": "extract-appointment",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"day\": \"Thursday\",\n  \"date\": 16,\n  \"time\": \"16:15\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-appointment",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"day\": \"Thursday\",\n  \"date\": 16,\n  \"time\": \"16:15\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-appointment",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"day\": \"Thursday\",\n  \"date\": 16,\n  \"time\": \"16:15\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-invoice",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"total\": 1392,\n  \"paid\": 500,\n  \"due_date\": \"2026-03-05\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-invoice",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"total\": 1392,\n  \"paid\": 500,\n  \"due_date\": \"2026-03-05\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-invoice",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"total\": 1392,\n  \"paid\": 500,\n  \"due_date\": \"2026-03-05\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-missing",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"name\": \"Marta Ruiz\",\n  \"email\": \"marta@example.com\",\n  \"phone\": null\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-missing",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"name\": \"Marta Ruiz\",\n  \"email\": \"marta@example.com\",\n  \"phone\": null\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-missing",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"name\": \"Marta Ruiz\",\n  \"email\": \"marta@example.com\",\n  \"phone\": null\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-correction",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"notebooks\": 12,\n  \"pens\": 30\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-correction",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"notebooks\": 12,\n  \"pens\": 30\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-correction",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"notebooks\": 12,\n  \"pens\": 30\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-address",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"street\": \"Juniper Street\",\n  \"number\": \"48\",\n  \"postal_code\": \"60412\",\n  \"city\": \"Fairview\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-address",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"street\": \"Juniper Street\",\n  \"number\": \"48\",\n  \"postal_code\": \"60412\",\n  \"city\": \"Fairview\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-address",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"street\": \"Juniper Street\",\n  \"number\": \"48\",\n  \"postal_code\": \"60412\",\n  \"city\": \"Fairview\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-log",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"service\": \"payments\",\n  \"code\": \"E-4012\",\n  \"time\": \"10:07\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-log",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"service\": \"payments\",\n  \"code\": \"E-4012\",\n  \"time\": \"10:07\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-log",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"service\": \"payments\",\n  \"code\": \"E-4012\",\n  \"time\": \"10:07\"\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-trip",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"from\": \"Oakridge\",\n  \"to\": \"Lakeside\",\n  \"departs\": \"07:45\",\n  \"platform\": 6\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-trip",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"from\": \"Oakridge\",\n  \"to\": \"Lakeside\",\n  \"departs\": \"07:45\",\n  \"platform\": 6\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-trip",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"from\": \"Oakridge\",\n  \"to\": \"Lakeside\",\n  \"departs\": \"07:45\",\n  \"platform\": 6\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-review",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"product\": \"headphones\",\n  \"battery_hours\": 2,\n  \"returned\": true\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-review",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"product\": \"headphones\",\n  \"battery_hours\": 2,\n  \"returned\": true\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "extract-review",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"product\": \"headphones\",\n  \"battery_hours\": 2,\n  \"returned\": true\n}",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-meeting",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "Launch date changed from April 28 to May 12 due to unresolved payment issues; design complete, store page approved.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-meeting",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "Launch delayed from April 28 to May 12 due to unresolved payment issues with certain cards.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-meeting",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "Launch delayed from April 28 to May 12 due to unresolved payment issues with certain cards.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-policy",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "Return any item within 30 days with receipt. Sale items are final and cannot be returned.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-policy",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "Return any item within 30 days with receipt. Sale items are final and cannot be returned.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-policy",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "Return any item within 30 days with receipt. Sale items are final and cannot be returned.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-no-effect",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "The supplement did not significantly improve sleep duration compared to placebo over eight weeks.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-no-effect",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "The supplement did not significantly improve sleep duration compared to a placebo over eight weeks.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-no-effect",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "The supplement did not significantly improve sleep duration compared to a placebo.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-incident",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "The site stopped responding at 14:10 due to an expired security certificate. After 40 minutes, it was restored with no data loss.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-incident",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "The site stopped responding at 14:10 due to an expired security certificate. After 40 minutes, it was restored with no data loss.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-incident",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "The site stopped responding at 14:10 due to an expired security certificate. After 40 minutes, it was restored with no data loss.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-request",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "Sign the insurance form by Friday.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-request",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "Sign the insurance form by Friday.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-request",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "Sign the insurance form by Friday.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-survey",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "62% of employees prefer working at home.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "summarize-survey",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "93% of employees (139 out of 150) preferred working at home.",
+      "problems": [
+        "numbers that are not in the text: 139"
+      ]
+    },
+    {
+      "language": "en",
+      "id": "summarize-survey",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "93% of employees (139 out of 150) prefer working at home.",
+      "problems": [
+        "numbers that are not in the text: 139"
+      ]
+    },
+    {
+      "language": "en",
+      "id": "rewrite-notice",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Water will be off tomorrow from 9 a.m. to 2 p.m. for maintenance.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-notice",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Water will be off tomorrow from 9 a.m. to 2 p.m. for repairs.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-notice",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Water will be off tomorrow 9 a.m. to 2 p.m. for repairs.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-polite",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Your report is overdue. Could you please send it today? I’d appreciate your prompt attention to this.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-polite",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Dear [Name],  \n\nI hope you're well. I’d like to kindly remind you that the report is due today. Could you please send it by the end of the day? I’d appreciate your prompt attention to this.  \n\nThank you for your continued support.  \n\nBest regards,  \n[Your Name]",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-polite",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Dear [Name],  \n\nI hope you're well. I’d like to kindly remind you that the report is due today. Could you please send it by end of day? I’d appreciate your prompt attention to this.  \n\nThank you for your support.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-active",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Ana left the keys on the desk.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-active",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Ana left the keys on the desk.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-active",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Ana left the keys on the desk.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-error",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Expired card detected. Add a different card to complete your payment.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-error",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Expired card detected. Add a new card to proceed.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-error",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Expired card detected. Add a new card to proceed.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-spelling",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "The committee will definitely receive the documents tomorrow.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-spelling",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "The committee will definitely receive the documents tomorrow.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-spelling",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "The committee will definitely receive the documents tomorrow.",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-bullets",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "- Turn off the lights  \n- Lock the back door  \n- Take the trash out",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-bullets",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "- Turn off the lights  \n- Lock the back door  \n- Take the trash out",
+      "problems": []
+    },
+    {
+      "language": "en",
+      "id": "rewrite-bullets",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "- Turn off the lights  \n- Lock the back door  \n- Take the trash out",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-appointment",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"dia\": \"jueves\",\n  \"fecha\": 16,\n  \"hora\": \"16:15\"\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-appointment",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\"dia\": \"jueves\", \"fecha\": 16, \"hora\": \"16:15\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-appointment",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\"dia\": \"jueves\", \"fecha\": 16, \"hora\": \"16:15\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-invoice",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\"total\": 1392, \"pagado\": 500, \"vence\": \"2026-03-05\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-invoice",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\"total\": 1392, \"pagado\": 500, \"vence\": \"2026-03-05\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-invoice",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\"total\": 1392, \"pagado\": 500, \"vence\": \"2026-03-05\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-missing",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"nombre\": \"Marta Ruiz\",\n  \"correo\": \"marta@example.com\",\n  \"telefono\": null\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-missing",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"nombre\": \"Marta Ruiz\",\n  \"correo\": \"marta@example.com\",\n  \"telefono\": null\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-missing",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"nombre\": \"Marta Ruiz\",\n  \"correo\": \"marta@example.com\",\n  \"telefono\": null\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-correction",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\"cuadernos\": 12, \"plumas\": 30}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-correction",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\"cuadernos\": 12, \"plumas\": 30}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-correction",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\"cuadernos\": 12, \"plumas\": 30}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-address",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"calle\": \"Jacarandas\",\n  \"numero\": \"48\",\n  \"codigo_postal\": \"60412\",\n  \"colonia\": \"Las Flores\"\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-address",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"calle\": \"Jacarandas\",\n  \"numero\": \"48\",\n  \"codigo_postal\": \"60412\",\n  \"colonia\": \"Las Flores\"\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-address",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"calle\": \"Jacarandas\",\n  \"numero\": \"48\",\n  \"codigo_postal\": \"60412\",\n  \"colonia\": \"Las Flores\"\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-log",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\"servicio\": \"pagos\", \"codigo\": \"E-4012\", \"hora\": \"10:07\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-log",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\"servicio\": \"pagos\", \"codigo\": \"E-4012\", \"hora\": \"10:07\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-log",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\"servicio\": \"pagos\", \"codigo\": \"E-4012\", \"hora\": \"10:07\"}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-trip",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"origen\": \"Río Seco\",\n  \"destino\": \"Valle Alto\",\n  \"salida\": \"07:45\",\n  \"andén\": 6\n}",
+      "problems": [
+        "anden: got nothing",
+        "extra keys: andén"
+      ]
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-trip",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"origen\": \"Río Seco\",\n  \"destino\": \"Valle Alto\",\n  \"salida\": \"07:45\",\n  \"andén\": 6\n}",
+      "problems": [
+        "anden: got nothing",
+        "extra keys: andén"
+      ]
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-trip",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"origen\": \"Río Seco\",\n  \"destino\": \"Valle Alto\",\n  \"salida\": \"07:45\",\n  \"andén\": 6\n}",
+      "problems": [
+        "anden: got nothing",
+        "extra keys: andén"
+      ]
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-review",
+      "task": "extract",
+      "seed": 1,
+      "reply": "{\n  \"producto\": \"audífonos\",\n  \"horas_bateria\": 2,\n  \"devuelto\": true\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-review",
+      "task": "extract",
+      "seed": 2,
+      "reply": "{\n  \"producto\": \"audífonos\",\n  \"horas_bateria\": 2,\n  \"devuelto\": true\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "extract-review",
+      "task": "extract",
+      "seed": 3,
+      "reply": "{\n  \"producto\": \"audífonos\",\n  \"horas_bateria\": 2,\n  \"devuelto\": true\n}",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-meeting",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "Retrasamos el lanzamiento del 28 de abril al 12 de mayo porque los pagos fallaban con algunas tarjetas y el equipo no quería salir sin resolverlo. La comida fue buena.",
+      "problems": [
+        "30 words, the limit is 25",
+        "2 sentences, the limit is 1",
+        "should not say: comida"
+      ]
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-meeting",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "Retrasamos el lanzamiento del 28 de abril al 12 de mayo porque los pagos fallaban con algunas tarjetas y el equipo no quería salir sin resolverlo. La comida fue buena.",
+      "problems": [
+        "30 words, the limit is 25",
+        "2 sentences, the limit is 1",
+        "should not say: comida"
+      ]
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-meeting",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "Reprogramamos el lanzamiento del 28 de abril al 12 de mayo porque los pagos fallaban con algunas tarjetas y no queríamos salir sin resolverlo. La comida fue excelente.",
+      "problems": [
+        "28 words, the limit is 25",
+        "2 sentences, the limit is 1",
+        "should not say: comida"
+      ]
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-policy",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "Puedes devolver cualquier artículo en 30 días con ticket. Artículos en oferta son venta final y no se pueden devolver.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-policy",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "Los clientes pueden devolver cualquier artículo en 30 días con ticket. Artículos de oferta son venta final y no se pueden devolver.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-policy",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "Los clientes pueden devolver cualquier artículo en 30 días con ticket. Artículos en oferta son venta final y no se pueden devolver.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-no-effect",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "No se observó diferencia significativa en la duración del sueño entre el grupo que tomó suplemento y el que tomó placebo.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-no-effect",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "No se observó diferencia significativa en la duración del sueño entre el grupo que tomó suplemento y el que tomó placebo.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-no-effect",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "No se observó diferencia significativa en la duración del sueño entre el grupo que tomó suplemento y el que tomó placebo.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-incident",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "El sitio dejó de responder a las 14:10 por vencimiento de certificado de seguridad. Duró 40 minutos, se renovó y el servicio se restableció sin pérdida de datos.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-incident",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "El sitio dejó de responder a las 14:10 por vencimiento de certificado de seguridad. Duró 40 minutos; se renovó y el servicio volvió sin pérdida de datos.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-incident",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "El sitio dejó de responder a las 14:10 por vencimiento de certificado de seguridad. Duró 40 minutos; se renovó y el servicio volvió sin pérdida de datos.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-request",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "Firmar el formato del seguro antes del viernes.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-request",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "Firmar el formato del seguro antes del viernes.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-request",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "Firmar el formato del seguro antes del viernes.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-survey",
+      "task": "summarize",
+      "seed": 1,
+      "reply": "93 empleados prefieren trabajar en casa, según encuesta de 150 personas.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-survey",
+      "task": "summarize",
+      "seed": 2,
+      "reply": "93 empleados prefieren trabajar en casa.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "summarize-survey",
+      "task": "summarize",
+      "seed": 3,
+      "reply": "93 empleados prefirieron trabajar en casa, según la encuesta de 150 personas.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-notice",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Mañana, de 9 a 14 hs, habrá interrupción del agua por obras.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-notice",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Mañana, de 9 a 14, no habrá agua por obras.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-notice",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Mañana, de 9 a 14, habrá interrupción en el suministro de agua por obras.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-polite",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Otra vez el reporte está un poco retrasado. ¿Podrías enviármelo hoy por favor? Estoy seguro de que con un poco más de atención podrás hacerlo a tiempo. Gracias por tu colaboración.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-polite",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Otra vez el reporte está pendiente. ¿Podrías enviármelo hoy, por favor? Estoy seguro de que será fácil para ti.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-polite",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Ojalá puedas enviarme el reporte hoy. Me gustaría que lo hicieras para que no haya inconvenientes. Gracias por tu atención.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-active",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Ana dejó las llaves en el escritorio.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-active",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Ana dejó las llaves en el escritorio.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-active",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Ana dejó las llaves en el escritorio.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-error",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "Tarjeta vencida. Agregue otra tarjeta para continuar.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-error",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "Tarjeta vencida. Agregue otra tarjeta para continuar.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-error",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "Tarjeta vencida. Agregue otra tarjeta para continuar.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-spelling",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "El comité decidió hacer la reunión el próximo miércoles.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-spelling",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "El comité decidió hacer la reunión el próximo miércoles.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-spelling",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "El comité decidió hacer la reunión el próximo miércoles.",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-bullets",
+      "task": "rewrite",
+      "seed": 1,
+      "reply": "- Apaga las luces  \n- Cierra con llave la puerta de atrás  \n- Sacá la basura",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-bullets",
+      "task": "rewrite",
+      "seed": 2,
+      "reply": "- Apaga las luces  \n- Cierra con llave la puerta de atrás  \n- Sacar la basura",
+      "problems": []
+    },
+    {
+      "language": "es-MX",
+      "id": "rewrite-bullets",
+      "task": "rewrite",
+      "seed": 3,
+      "reply": "- Apaga las luces  \n- Cierra con llave la puerta de atrás  \n- Sacá la basura",
+      "problems": []
+    }
+  ]
+}
