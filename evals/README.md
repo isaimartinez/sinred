@@ -10,11 +10,23 @@ With `./scripts/serve.sh` running:
 npm run eval
 ```
 
-To score another model that is already on this Mac, add its name:
+To score another model that is already on this Mac, start the server with it, and then add its name:
+
+```bash
+MODEL_ID=mlx-community/Qwen3-8B-4bit ./scripts/serve.sh
+```
 
 ```bash
 npm run eval -- mlx-community/Qwen3-8B-4bit
 ```
+
+## What a run saves
+
+Each reply, its verdict and its times: first text, total, tokens and tokens per second, measured like the chat does. Also the model's revision, the settings, the versions, the Mac and the memory of the server's process. The two runs in `results/` are from before this and only have the replies.
+
+- **The first text only counts on the first try.** The server remembers the prompt, so the other two start about ten times sooner: 37 ms against 370 in the first case tried.
+- **The memory peak is the highest since the server started.** That is why each model gets its own.
+- A request that fails is saved with its reason and does not pass. If the server goes down, the run stops and saves nothing.
 
 ## The cases on their way
 

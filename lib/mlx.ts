@@ -1,7 +1,7 @@
 // The only door to mlx_lm.server. It runs on the Next.js server only.
 import { readFile, readdir, access } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import type { ChatMessage, Health } from "./types.ts";
 
 export const DEFAULT_MODEL = process.env.MODEL_ID || "mlx-community/Qwen3-4B-Instruct-2507-4bit";
@@ -73,14 +73,20 @@ export function chatBody(model: string, messages: ChatMessage[]) {
   };
 }
 
-/** Asks for a streamed reply. The caller forwards the body as it is. */
-export function streamChat(model: string, messages: ChatMessage[], signal: AbortSignal): Promise<Response> {
+/** Asks for a streamed reply. The chat forwards the body as it is. Only the evals fix the seed. */
+export function streamChat(
+  model: string,
+  messages: ChatMessage[],
+  signal: AbortSignal,
+  seed?: number,
+): Promise<Response> {
   return fetch(new URL("/v1/chat/completions", mlxBaseUrl()), {
     method: "POST",
     redirect: "error",
     signal,
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ ...chatBody(model, messages), stream: true, stream_options: { include_usage: true } }),
+    // JSON leaves the seed out when there is none.
+    body: JSON.stringify({ ...chatBody(model, messages), seed, stream: true, stream_options: { include_usage: true } }),
   });
 }
 
@@ -103,6 +109,12 @@ async function snapshotDir(model: string): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+/** The exact revision on disk: the name of its folder in the cache. */
+export async function modelRevision(model: string): Promise<string | null> {
+  const dir = await snapshotDir(model);
+  return dir && basename(dir);
 }
 
 async function quantizationOf(model: string): Promise<string | null> {

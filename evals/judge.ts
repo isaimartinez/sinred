@@ -1,8 +1,8 @@
 // Judges the saved replies again with the cases as they are now, without a model.
 // For when a check was wrong: the replies stay the same, only the verdict changes.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { check, loadCases } from "./check.ts";
-import { solidCases, writeReport, type Run } from "./report.ts";
+import { loadCases } from "./check.ts";
+import { judgeAgain, solidCases, writeReport, type Run } from "./report.ts";
 
 const results = new URL("./results/", import.meta.url);
 const cases = { en: loadCases("en"), "es-MX": loadCases("es-MX") };
@@ -13,8 +13,7 @@ for (const file of readdirSync(results).filter((name) => name.endsWith(".json"))
   for (const reply of run.replies) {
     const item = cases[reply.language].find(({ id }) => id === reply.id);
     if (!item) throw new Error(`There is no case ${reply.language} ${reply.id} any more. Run the evals again.`);
-    const cut = reply.problems.filter((problem) => problem === "cut at the token limit");
-    reply.problems = [...check(item, reply.language, reply.reply), ...cut];
+    reply.problems = judgeAgain(reply, item);
   }
   writeFileSync(new URL(file, results), `${JSON.stringify(run, null, 2)}\n`);
   const after = solidCases(run.replies);

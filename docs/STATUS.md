@@ -2,9 +2,9 @@
 
 **The question:** how well does a local model of about 4B answer real tasks in Mexican Spanish?
 
-**Now:** phase 2, the runner. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). No model has run on them.
+**Now:** phase 2, the runner, is done. Next is phase 3, scoring, which needs the owner's yes to download the judge. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). No model has run on them.
 
-## What already exists
+## What existed at the start
 
 The brief for this work was written before the first evals reached `main`. A good part of it is done, in [`evals/`](../evals/README.md):
 
@@ -69,7 +69,7 @@ One branch and one pull request each. Nothing is pushed without the owner's yes,
 | --- | --- | --- |
 | **0. Plan**, done | This file | The owner approves it |
 | **1. Cases**, done | 23 cases with `rubric` and `notes`, a validator, `npm run eval:validate`, and a readable table of all 43 | Every case has a reply that passes and one that fails, and **the owner has reviewed the table as a native speaker** |
-| **2. Runner** | Streaming, times, tokens, errors and the machine's details. Tests against a fake server | A run saves everything in the table above, and a server that is down gives the command that starts it |
+| **2. Runner**, done | Streaming, times, tokens, errors and the machine's details. Tests against a fake server | A run saves everything in the table above, and a server that is down gives the command that starts it |
 | **3. Scoring** | The checks that are missing, the optional judge, and a sheet of 10 cases for the owner to score | Each kind of check has been seen passing and failing. Without a judge, the report says so |
 | **4. Compare** | Three models, the summary, the three worst cases of each, and a chart of quality against speed | Every number comes from a file in `evals/results/` |
 | **5. Publish** | Method, README section, how-to, and `eval:validate` in the gate | Someone else with an Apple Silicon Mac can repeat it in three commands |
