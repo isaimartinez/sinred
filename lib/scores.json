@@ -1,10 +1,18 @@
 {
+  "mlx-community/gemma-3-4b-it-qat-4bit": {
+    "passed": 46,
+    "total": 63
+  },
+  "mlx-community/Llama-3.2-3B-Instruct-4bit": {
+    "passed": 29,
+    "total": 63
+  },
   "mlx-community/Qwen3-4B-Instruct-2507-4bit": {
-    "passed": 37,
-    "total": 40
+    "passed": 50,
+    "total": 63
   },
   "mlx-community/Qwen3-8B-4bit": {
-    "passed": 39,
-    "total": 40
+    "passed": 51,
+    "total": 63
   }
 }
