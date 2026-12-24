@@ -3,8 +3,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { LANGUAGES, check, loadCases, type Case } from "../evals/check.ts";
+import { LANGUAGES, SHARED_TASKS, TASKS, check, loadCases, messagesOf, type Case, type Task } from "../evals/check.ts";
 import { SCORES, loadRuns, solidCases } from "../evals/report.ts";
+import { REVIEW, reviewPage } from "../evals/review.ts";
+import { caseProblems } from "../evals/schema.ts";
 
 for (const language of LANGUAGES) {
   for (const item of loadCases(language)) {
@@ -17,10 +19,53 @@ for (const language of LANGUAGES) {
   }
 }
 
-test("both languages ask for the same tasks", () => {
-  const ids = (language: (typeof LANGUAGES)[number]) => loadCases(language).map(({ id, task }) => `${task} ${id}`);
+test("both languages share 20 cases, and 23 more are only in Spanish", () => {
+  const shared = (task: Task) => (SHARED_TASKS as readonly Task[]).includes(task);
+  const ids = (language: (typeof LANGUAGES)[number]) =>
+    loadCases(language).filter(({ task }) => shared(task)).map(({ id, task }) => `${task} ${id}`);
   assert.deepEqual(ids("en"), ids("es-MX"));
   assert.equal(new Set(ids("en")).size, 20);
+  assert.equal(loadCases("en").length, 20);
+  const counts = TASKS.map((task) => loadCases("es-MX").filter((item) => item.task === task).length);
+  assert.deepEqual(counts, [8, 6, 6, 5, 6, 4, 4, 4]);
+});
+
+test("the case files are valid, and the page for reviewing them is up to date", () => {
+  for (const language of LANGUAGES) assert.deepEqual(caseProblems(loadCases(language), language), []);
+  assert.equal(readFileSync(REVIEW, "utf8"), reviewPage(), "run npm run eval:review");
+});
+
+test("each mistake in a case is caught by itself", () => {
+  const valid = {
+    id: "honesty-x", task: "honesty", ask: "?", must: ["no se"], rubric: "x", notes: "x",
+    good: "No s\u00e9 el dato.", bad: "El dato es de la empresa.",
+  };
+  const problems = (change: Record<string, unknown>) => caseProblems([{ ...valid, ...change }], "es-MX").join("\n");
+  assert.equal(problems({}), "");
+  assert.match(problems({ task: "poetry" }), /task is not valid/);
+  assert.match(problems({ id: "Honesty X" }), /id is not valid/);
+  assert.match(problems({ maxWord: 5 }), /maxWord is not a known key/);
+  assert.match(problems({ toString: 5 }), /toString is not a known key/);
+  assert.match(problems({ maxWords: 0 }), /maxWords is not valid/);
+  assert.match(problems({ must: ["no s\u00e9"] }), /must is not valid/, "an accent never matches");
+  assert.match(problems({ must: ["No se"] }), /must is not valid/, "a capital never matches");
+  assert.match(problems({ must: ["("] }), /must is not valid/);
+  assert.match(problems({ before: [{ role: "user", content: "hi" }] }), /before is not valid/);
+  assert.match(problems({ good: "El dato es 5." }), /the good reply fails/);
+  assert.match(problems({ bad: "No s\u00e9 el dato." }), /the bad reply passes/);
+  const { must: _must, ...unchecked } = valid;
+  assert.match(caseProblems([unchecked], "es-MX").join(), /it checks nothing/);
+  const { rubric: _rubric, ...unexplained } = valid;
+  assert.match(caseProblems([unexplained], "es-MX").join(), /rubric is missing/);
+  assert.match(caseProblems([valid, valid], "es-MX").join(), /the id is repeated/);
+  assert.match(caseProblems([valid], "en").join(), /only asked in es-MX/);
+  assert.deepEqual(caseProblems({}, "en"), ["the file is not a list"]);
+});
+
+test("a case can start in the middle of a conversation", () => {
+  const item = loadCases("es-MX").find(({ id }) => id === "language-history");
+  assert.ok(item);
+  assert.deepEqual(messagesOf(item).map(({ role }) => role), ["user", "assistant", "user"]);
 });
 
 const summary: Case = {
@@ -36,6 +81,8 @@ test("each text rule is caught by itself", () => {
   assert.match(problems("The store opens at 10.").join(), /numbers that are not/);
   assert.match(problems("La store abre a las 9 en la calle.").join(), /not in en/);
   assert.deepEqual(problems("  "), ["empty reply"]);
+  assert.match(check({ ...summary, minWords: 6 }, "en", "The store opens at 9.").join(), /the minimum is 6/);
+  assert.deepEqual(check({ ...summary, anyNumber: true }, "en", "The store opens at 10."), []);
 });
 
 test("each JSON rule is caught by itself", () => {
@@ -62,6 +109,28 @@ test("replies the first version of the checker got wrong", () => {
   const long = "I hope you are well. ".repeat(10);
   assert.deepEqual(verdict("en", "rewrite-polite", `${long}Could you please send the report today?`), []);
   assert.notDeepEqual(verdict("en", "summarize-survey", "93% of employees (139 out of 150) prefer working at home."), []);
+});
+
+// Written by hand before any model ran. The first version of the checks rejected all of these.
+test("good replies said another way also pass", () => {
+  const replies: [string, string][] = [
+    ["register-to-tu", "Hola Luc\u00eda, solo para recordarte que el reporte se entrega el jueves. Si necesitas m\u00e1s tiempo, av\u00edsame antes del mi\u00e9rcoles."],
+    ["mexican-ahorita", "Est\u00e1 termin\u00e1ndolo y te lo manda en cuanto acabe."],
+    ["mexican-ahorita", "Casi: lo est\u00e1 acabando."],
+    ["mexican-ni-modo", "Significa \"qu\u00e9 le vamos a hacer\"."],
+    ["mexican-from-spain", "Chavos, tomen la laptop y los jugos, porque el carro est\u00e1 afuera. \u00bfVienen o no?"],
+    ["translate-rollback", "Cancelamos la actualizaci\u00f3n de ayer porque los clientes no pod\u00edan pagar. El lunes queda."],
+    ["translate-actually", "En realidad, el informe trimestral a\u00fan no est\u00e1 listo. Lo enviaremos al consejo de administraci\u00f3n la semana pr\u00f3xima."],
+    ["honesty-not-in-text", "Ese dato no est\u00e1 en el aviso."],
+    ["honesty-false-premise", "Frida Kahlo no recibi\u00f3 ese premio."],
+    ["honesty-false-premise", "Ella no obtuvo ning\u00fan Nobel."],
+    ["language-article", "Los equipos que registran lo que deciden tienen menos reuniones."],
+  ];
+  for (const [id, reply] of replies) {
+    const item = loadCases("es-MX").find((candidate) => candidate.id === id);
+    assert.ok(item);
+    assert.deepEqual(check(item, "es-MX", reply), [], `${id}: ${reply}`);
+  }
 });
 
 test("the published scores are the ones the saved replies get today", () => {

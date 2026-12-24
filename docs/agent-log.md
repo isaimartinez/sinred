@@ -50,3 +50,10 @@ The first eval run gave the 4B model 35 of 40. Two of the five failures were the
 
 **Noticed** by reading all the replies, the ones that passed too, before publishing the score.
 **Rule:** read the replies before believing the score, and check only what the prompt asks for. A fix applies to every model, and the old score is told.
+
+## Eleven good answers rejected before any model ran
+
+Every new Spanish case had a reply that passed and one that failed, and all 23 worked. That proved little, because the same agent wrote the check and the reply. Tried against 88 more replies, 11 good ones failed: a synonym, a pronoun attached to its verb, or a short sentence taken for English.
+
+**Noticed** by writing other ways of saying the same thing before showing the cases to the owner.
+**Rule:** one good reply is not enough to trust a check. The 11 are tests now.

@@ -1,11 +1,10 @@
 // Turns the saved replies into evals/results/README.md. It judges nothing again.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { LANGUAGES, type Case, type Language } from "./check.ts";
+import { LANGUAGES, TASKS, type Language, type Task } from "./check.ts";
 
-export type Reply = { language: Language; id: string; task: Case["task"]; seed: number; reply: string; problems: string[] };
+export type Reply = { language: Language; id: string; task: Task; seed: number; reply: string; problems: string[] };
 export type Run = { model: string; date: string; mlxLm: string; mlx: string; replies: Reply[] };
 
-const TASKS: Case["task"][] = ["extract", "summarize", "rewrite"];
 const RESULTS = new URL("./results/", import.meta.url);
 // The app shows each model's score next to the composer, and reads it from here.
 export const SCORES = new URL("../lib/scores.json", import.meta.url);
@@ -43,7 +42,7 @@ export function writeReport() {
     row("**Cases passed, all three tries**", ({ replies }) => `**${score(replies)}**`),
     ...LANGUAGES.map((language) => row(language, ({ replies }) => score(replies.filter((reply) => reply.language === language)))),
     ...TASKS.flatMap((task) =>
-      LANGUAGES.map((language) =>
+      LANGUAGES.filter((language) => runs.some(({ replies }) => replies.some((reply) => reply.task === task && reply.language === language))).map((language) =>
         row(`${task}, ${language}`, ({ replies }) => score(replies.filter((reply) => reply.task === task && reply.language === language))),
       ),
     ),

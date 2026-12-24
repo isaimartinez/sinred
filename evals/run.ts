@@ -2,7 +2,8 @@
 // Usage, with ./scripts/serve.sh running: npm run eval -- [model id]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { DEFAULT_MODEL, SERVE_COMMAND, chatBody, listModels, mlxBaseUrl } from "../lib/mlx.ts";
-import { LANGUAGES, check, loadCases, promptOf } from "./check.ts";
+import { LANGUAGES, check, loadCases, messagesOf } from "./check.ts";
+import type { ChatMessage } from "../lib/types.ts";
 import { writeReport, type Reply, type Run } from "./report.ts";
 
 // The chat answers with some randomness, so one try says little. The seeds are fixed
@@ -14,12 +15,12 @@ type Completion = {
   choices: { message: { content?: string }; finish_reason: string }[];
 };
 
-async function ask(model: string, prompt: string, seed: number): Promise<Completion> {
+async function ask(model: string, messages: ChatMessage[], seed: number): Promise<Completion> {
   const response = await fetch(new URL("/v1/chat/completions", mlxBaseUrl()), {
     method: "POST",
     redirect: "error",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ ...chatBody(model, [{ role: "user", content: prompt }]), seed }),
+    body: JSON.stringify({ ...chatBody(model, messages), seed }),
   });
   if (!response.ok) throw new Error(`The model server answered ${response.status}: ${await response.text()}`);
   return (await response.json()) as Completion;
@@ -36,7 +37,7 @@ for (const language of LANGUAGES) {
   for (const item of loadCases(language)) {
     const verdicts: string[] = [];
     for (const seed of SEEDS) {
-      const { choices, system_fingerprint } = await ask(model, promptOf(item), seed);
+      const { choices, system_fingerprint } = await ask(model, messagesOf(item), seed);
       const text = choices[0]?.message.content ?? "";
       const problems = check(item, language, text);
       if (choices[0]?.finish_reason === "length") problems.push("cut at the token limit");
