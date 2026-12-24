@@ -4,7 +4,9 @@
 
 A Next.js chat that talks only to a language model running on your Mac, with [MLX](https://github.com/ml-explore/mlx). Every reply shows its speed, its wait and its memory. There is no cloud API and there are no keys. The name is Spanish for "no network".
 
-<img src="docs/howto/img/screen.jpg" alt="The app with two replies. Under each one, a bar separates waiting time from writing time. On the right: speed, time to first text and memory." width="820">
+<img src="docs/howto/img/demo.gif" alt="The app answers two messages. Under each reply, a bar separates waiting time from writing time, next to its speed, its wait and its total. The memory in use is in the top bar." width="820">
+
+<sub>Recorded in real time on the MacBook Pro M2 Pro described below.</sub>
 
 The bar under each reply is its time: the striped part is the wait until the first text, the solid part is how long it took to write. All bars share one scale, so you can compare them at a glance.
 
@@ -55,7 +57,7 @@ The model goes to the Hugging Face cache (`~/.cache/huggingface`) and the GGUF t
 2. Turn off the Mac's Wi-Fi.
 3. Send a message. It should answer just the same.
 
-The **Offline** button in the app shows the path of a message, and whether the Mac is online at that moment. It does not turn off Wi-Fi.
+The **On this Mac** button in the app shows the path of a message, the memory in use, and whether the Mac is online at that moment.
 
 **What was checked:** on 2026-12-23 both processes ran in a macOS sandbox that denied every connection except to localhost, and the chat gave a full answer. It has not been tried with Wi-Fi actually off.
 
@@ -74,7 +76,7 @@ On a MacBook Pro with an Apple M2 Pro, 32 GB and macOS 27.2.1, plugged in. It ha
 
 Here MLX writes faster and llama.cpp reads faster. These are two different quantizations of the same model, so the table compares each whole package, not only the engines. **Do not compare the two footprints:** llama.cpp's leaves out the weights, which it reads as a mapped file.
 
-In the chat, nine short replies that day ran at 52.3 to 57.2 tokens/s, with 183 to 322 ms to the first text. That is slower than the benchmark, and the cause was not investigated.
+In the chat, the short replies written down that day ran at 52 to 58 tokens/s, with 183 to 322 ms to the first text once the model was loaded. That is slower than the benchmark, and the cause was not investigated.
 
 ### Run the benchmarks
 
@@ -168,4 +170,4 @@ The evals also use [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-co
 
 ## Licenses
 
-The code is [MIT](LICENSE). The model is not in the repo and has its own license, Apache 2.0. The typeface is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), under the SIL Open Font License 1.1.
+The code is [MIT](LICENSE). The model is not in the repo and has its own license, Apache 2.0. The typeface is [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License 1.1.

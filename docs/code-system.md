@@ -21,9 +21,10 @@ app/
   api/health/         whether there is a server, which models and which version
   api/metrics/        the process's memory and the Mac's details
 components/
-  chat-panel.tsx      conversation, trace, notices and composer
-  metrics-panel.tsx   the numbers of the selected reply
-  model-status.tsx    wordmark, model picker and "Offline"
+  chat-panel.tsx      conversation, notices, model picker and composer
+  reply-metrics.tsx   the trace, its numbers and the details of a reply
+  mac-status.tsx      top bar: memory, the path of a message and the Mac
+  facts.tsx           a list of names and values
 lib/
   mlx.ts              server: the only door to mlx_lm.server
   mac.ts              server: chip, macOS and the process's memory
@@ -62,7 +63,7 @@ Nothing on the browser's side imports `mlx.ts` or `mac.ts`. The two sides talk o
 | --- | --- |
 | A color, or a size used more than once | `:root` in `app/globals.css`, and its row in `identity.md` |
 | A new pair of colors | Also `tests/contrast.test.ts` |
-| A new detail of the Mac | `lib/mac.ts`, `Mac` in `types.ts` and a row in `metrics-panel.tsx` |
+| A new detail of the Mac | `lib/mac.ts`, `Mac` in `types.ts` and a row in `mac-status.tsx` |
 | A new metric per reply | `replyMetrics` in `lib/metrics.ts`, with its test |
 | A model parameter | `chatBody` in `lib/mlx.ts`. The chat and the evals share it, so run the evals again |
 | A new eval case | Both files in `evals/cases/`, with a good and a bad reply |
