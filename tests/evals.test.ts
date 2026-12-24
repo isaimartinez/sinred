@@ -1,0 +1,47 @@
+// The evals are code, so they have tests: each case has a reply that must pass and
+// one that must fail. A checker that stops catching a bad reply fails here.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { LANGUAGES, check, loadCases, type Case } from "../evals/check.ts";
+
+for (const language of LANGUAGES) {
+  for (const item of loadCases(language)) {
+    test(`${language} ${item.id}`, (t) => {
+      assert.deepEqual(check(item, language, item.good), [], "the good reply has to pass");
+      const problems = check(item, language, item.bad);
+      assert.notDeepEqual(problems, [], "the bad reply has to fail");
+      t.diagnostic(problems.join("; "));
+    });
+  }
+}
+
+test("both languages ask for the same tasks", () => {
+  const ids = (language: (typeof LANGUAGES)[number]) => loadCases(language).map(({ id, task }) => `${task} ${id}`);
+  assert.deepEqual(ids("en"), ids("es-MX"));
+  assert.equal(new Set(ids("en")).size, 20);
+});
+
+const summary: Case = {
+  id: "x", task: "summarize", ask: "Summarize.", source: "The store opens at 9:00 with 12 people.",
+  maxWords: 8, maxSentences: 1, must: ["store"], good: "", bad: "",
+};
+
+test("each text rule is caught by itself", () => {
+  const problems = (reply: string) => check(summary, "en", reply);
+  assert.deepEqual(problems("The store opens at 9."), []);
+  assert.match(problems("The store opens at 9 in the morning with 12 people.").join(), /words/);
+  assert.match(problems("The store opens. It is 9.").join(), /sentences/);
+  assert.match(problems("The store opens at 10.").join(), /numbers that are not/);
+  assert.match(problems("La store abre a las 9 en la calle.").join(), /not in en/);
+  assert.deepEqual(problems("  "), ["empty reply"]);
+});
+
+test("each JSON rule is caught by itself", () => {
+  const item: Case = { ...summary, task: "extract", fields: { total: 1392, phone: null } };
+  const problems = (reply: string) => check(item, "en", reply);
+  assert.deepEqual(problems('{"total": "1392", "phone": null}'), []);
+  assert.deepEqual(problems('Here it is: {"total": 1392, "phone": null}'), ["not JSON only"]);
+  assert.match(problems('{"total": 1392}').join(), /phone: got nothing/);
+  assert.match(problems('{"total": 1392, "phone": null, "tax": 1}').join(), /extra keys: tax/);
+  assert.match(problems('{"total": "1,392.00", "phone": null}').join(), /total/);
+});
