@@ -76,7 +76,7 @@ On a MacBook Pro with an Apple M2 Pro, 32 GB and macOS 27.2.1, plugged in. It ha
 
 Here MLX writes faster and llama.cpp reads faster. These are two different quantizations of the same model, so the table compares each whole package, not only the engines. **Do not compare the two footprints:** llama.cpp's leaves out the weights, which it reads as a mapped file.
 
-In the chat, the short replies written down that day ran at 52 to 58 tokens/s, with 183 to 322 ms to the first text once the model was loaded. That is slower than the benchmark, and the cause was not investigated.
+In the chat, the short replies written down that day ran at 52 to 58 tokens/s, with 120 to 322 ms to the first text once the model was loaded. The shortest waits are for prompts the server had already read in part. That is slower than the benchmark, and the cause was not investigated.
 
 ### Run the benchmarks
 
