@@ -57,3 +57,10 @@ Every new Spanish case had a reply that passed and one that failed, and all 23 w
 
 **Noticed** by writing other ways of saying the same thing before showing the cases to the owner.
 **Rule:** one good reply is not enough to trust a check. The 11 are tests now.
+
+## The second try was ten times faster
+
+Each case is asked three times in a row. The first text took 370 ms on the first try, and 36 and 37 on the others: `mlx_lm.server` keeps the prompt it has just read. A median of the three would have published a wait that nobody gets in the chat with a new question.
+
+**Noticed** by saving how many tokens of the prompt came from the cache, and reading the first three cases before a full run.
+**Rule:** the wait is taken from the first try only. The cached tokens are saved with each reply, so anyone can check it.
