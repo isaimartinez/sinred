@@ -2,7 +2,7 @@
 
 **The question:** how well does a local model of about 4B answer real tasks in Mexican Spanish?
 
-**Now:** phase 2, the runner, is done. Next is phase 3, scoring, which needs the owner's yes to download the judge. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). No model has run on them.
+**Now:** phase 3, scoring, is done. Next is phase 4, the comparison, which needs the owner's yes to download two models. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). No model has run on them.
 
 ## What existed at the start
 
@@ -29,8 +29,9 @@ Where the brief and the repo disagreed, this is what was approved.
 4. **No zod and no tsx.** Node 24 runs TypeScript by itself, and a short validator covers one file format. The repo has four runtime dependencies and this does not need a fifth.
 5. **No linter.** The repo has none. Strict TypeScript and the gate stay as the check.
 6. **Reasoning stays off.** The default model, Qwen3 4B Instruct 2507, does not reason. For models that can, `chatBody` already sends `enable_thinking: false`, so `/no_think` is not needed.
-7. **The Spanish exception in the gate covers `evals/cases/es-MX*` and `evals/results/`,** plus the files whose code needs Spanish words: `evals/check.ts`, `evals/review.ts` and `tests/evals.test.ts`.
-8. **No system prompt in the cases.** Decided in phase 1: the chat sends none, so a case with one would score something the app does not do. A case can start in the middle of a conversation instead.
+7. **The Spanish exception in the gate covers `evals/cases/es-MX*` and `evals/results/`,** plus the files whose code needs Spanish words: `check.ts`, `review.ts`, `judge.ts` and `human.ts` in `evals/`, and the tests of the evals.
+8. **The judge only publishes how natural the Spanish is.** Decided in phase 3: on "correct" and "follows" it invented flaws. The numbers are in the [evals' README](../evals/README.md#how-far-to-trust-it).
+9. **No system prompt in the cases.** Decided in phase 1: the chat sends none, so a case with one would score something the app does not do. A case can start in the middle of a conversation instead.
 
 ## The cases: 43 in Mexican Spanish
 
@@ -50,7 +51,7 @@ The 20 that exist stay as they are, so their scores can still be compared. 23 ar
 
 ## Models
 
-Repositories and sizes were read from Hugging Face on 2026-12-23. mlx-lm 0.32.2 has code for the four architectures, but **the three new ones have not been downloaded or loaded.** Nothing over 1 GB is downloaded without the owner's yes.
+Repositories and sizes were read from Hugging Face on 2026-12-23. The judge was downloaded and loads in mlx-lm 0.32.2. **The other two new ones have not been downloaded or loaded,** though mlx-lm has code for them. Nothing over 1 GB is downloaded without the owner's yes.
 
 | Role | Repository | Size | License |
 | --- | --- | --- | --- |
@@ -70,7 +71,7 @@ One branch and one pull request each. Nothing is pushed without the owner's yes,
 | **0. Plan**, done | This file | The owner approves it |
 | **1. Cases**, done | 23 cases with `rubric` and `notes`, a validator, `npm run eval:validate`, and a readable table of all 43 | Every case has a reply that passes and one that fails, and **the owner has reviewed the table as a native speaker** |
 | **2. Runner**, done | Streaming, times, tokens, errors and the machine's details. Tests against a fake server | A run saves everything in the table above, and a server that is down gives the command that starts it |
-| **3. Scoring** | The checks that are missing, the optional judge, and a sheet of 10 cases for the owner to score | Each kind of check has been seen passing and failing. Without a judge, the report says so |
+| **3. Scoring**, done | The checks that are missing, the optional judge, and a sheet of 10 cases for the owner to score. The sheet is written in phase 4, when there are new replies | Each kind of check has been seen passing and failing. Without a judge, the report says so |
 | **4. Compare** | Three models, the summary, the three worst cases of each, and a chart of quality against speed | Every number comes from a file in `evals/results/` |
 | **5. Publish** | Method, README section, how-to, and `eval:validate` in the gate | Someone else with an Apple Silicon Mac can repeat it in three commands |
 

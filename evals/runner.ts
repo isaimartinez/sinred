@@ -16,9 +16,9 @@ const TIMEOUT_MS = 180_000;
 type Answer = { text: string; cut: boolean; runtime: string; timing: Timing };
 
 /** One reply. It throws if the server does not finish it: half an answer is not scored. */
-export async function ask(model: string, messages: ChatMessage[], seed: number): Promise<Answer> {
+export async function ask(model: string, messages: ChatMessage[], changes: Parameters<typeof streamChat>[3]): Promise<Answer> {
   const sentAt = performance.now();
-  const response = await streamChat(model, messages, AbortSignal.timeout(TIMEOUT_MS), seed);
+  const response = await streamChat(model, messages, AbortSignal.timeout(TIMEOUT_MS), changes);
   if (!response.ok || !response.body) throw new Error(`the server answered ${response.status}: ${await response.text()}`);
 
   const parse = createSseParser();
@@ -65,7 +65,7 @@ export async function runCases(
   log: (line: string) => void,
 ): Promise<{ replies: Reply[]; runtime: string }> {
   // The first request loads the model. It is not a case, so its time is not in any score.
-  await ask(model, [{ role: "user", content: "Say hi." }], 1);
+  await ask(model, [{ role: "user", content: "Say hi." }], {});
 
   const replies: Reply[] = [];
   let runtime = "";
@@ -74,7 +74,7 @@ export async function runCases(
     for (const seed of SEEDS) {
       const base = { language, id: item.id, task: item.task, seed };
       try {
-        const answer = await ask(model, messagesOf(item), seed);
+        const answer = await ask(model, messagesOf(item), { seed });
         const problems = [...check(item, language, answer.text), ...(answer.cut ? [CUT] : [])];
         runtime = answer.runtime;
         replies.push({ ...base, reply: answer.text, problems, timing: answer.timing });

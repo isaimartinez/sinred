@@ -1,5 +1,5 @@
 // Turns the saved replies into evals/results/README.md. It judges nothing again.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import type { Mac, ProcessMemory } from "../lib/types.ts";
 import { LANGUAGES, TASKS, check, type Case, type Language, type Task } from "./check.ts";
 
@@ -37,6 +37,22 @@ export type Run = {
   replies: Reply[];
 };
 
+export const AXES = ["correct", "natural", "follows"] as const;
+export type Axis = (typeof AXES)[number];
+/** What the judge thinks of one reply, from 1 to 5 on each axis. */
+export type Opinion = { why: string } & Record<Axis, number>;
+/** opinion is null if the judge did not answer what it was asked. */
+export type Verdict = { id: string; seed: number; replyHash: string; opinion: Opinion | null };
+export type Judgement = {
+  model: string;
+  judge: string;
+  revision: string | null;
+  date: string;
+  mlxLm: string;
+  mlx: string;
+  verdicts: Verdict[];
+};
+
 /** The two problems that come from the run and not from the text. */
 export const CUT = "cut at the token limit";
 export const FAILED = "the request failed: ";
@@ -48,6 +64,7 @@ export function judgeAgain(reply: Reply, item: Case): string[] {
 }
 
 const RESULTS = new URL("./results/", import.meta.url);
+export const JUDGEMENTS = new URL("./judge/", RESULTS);
 // The app shows each model's score next to the composer, and reads it from here.
 export const SCORES = new URL("../lib/scores.json", import.meta.url);
 
@@ -71,8 +88,25 @@ export function loadRuns(): Run[] {
     .sort((a, b) => a.model.localeCompare(b.model));
 }
 
+/** What the judge said of each run. Empty if it has not been used. */
+export function loadJudgements(): Judgement[] {
+  if (!existsSync(JUDGEMENTS)) return [];
+  return readdirSync(JUDGEMENTS)
+    .filter((file) => file.endsWith(".json") && file !== "calibration.json")
+    .map((file) => JSON.parse(readFileSync(new URL(file, JUDGEMENTS), "utf8")) as Judgement);
+}
+
+/** The mean on one axis, or "no judge" instead of a number. */
+export function judgeCell(judgements: Judgement[], model: string, axis: Axis): string {
+  const opinions = judgements.find((judgement) => judgement.model === model)?.verdicts.flatMap(({ opinion }) => opinion ?? []) ?? [];
+  if (opinions.length === 0) return "no judge";
+  const mean = opinions.reduce((sum, opinion) => sum + opinion[axis], 0) / opinions.length;
+  return `${mean.toFixed(1)} of 5, ${opinions.length} replies`;
+}
+
 export function writeReport() {
   const runs = loadRuns();
+  const judgements = loadJudgements();
   const scores = Object.fromEntries(runs.map(({ model, replies }) => [model, solidCases(replies)]));
   writeFileSync(SCORES, `${JSON.stringify(scores, null, 2)}\n`);
   const name = ({ model }: Run) => model.split("/").at(-1);
@@ -89,6 +123,8 @@ export function writeReport() {
       ),
     ),
     row("Replies passed", ({ replies }) => `${replies.filter(passes).length} of ${replies.length}`),
+    // Only this one: in the calibration the judge invented flaws on the other two, and code already checks them.
+    row("Natural Spanish, by the judge", ({ model }) => judgeCell(judgements, model, "natural")),
     row("Date", ({ date }) => date),
     row("mlx-lm, mlx", ({ mlxLm, mlx }) => `${mlxLm}, ${mlx}`),
   ];

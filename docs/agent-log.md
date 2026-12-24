@@ -71,3 +71,17 @@ A test of the runner expected at least 55 ms between the first text and the end.
 
 **Noticed** by the check on the pull request, the first time it ran there.
 **Rule:** a test about time only asserts what a slow machine cannot break.
+
+## A judge that looked right for the wrong reason
+
+The first calibration of the judge gave the better reply more points in 30 of 32 cases. Split by axis, "natural", the only thing it was there for, was almost the same for good and bad replies: 3.9 and 3.7. It even gave a 5 for natural Spanish to a reply in English. The total was right because of the other two axes.
+
+**Noticed** by averaging each axis before using any score.
+**Rule:** calibrate a judge on the exact thing it will be quoted for.
+
+## The answers were in the question
+
+The second prompt for the judge gave examples of words from Spain and Argentina. They were the same words as in the pairs that were going to test it.
+
+**Noticed** right after starting the run, which was stopped before it saved anything.
+**Rule:** what tunes a prompt cannot be what tests it. A test compares the two lists of words.

@@ -143,6 +143,6 @@ test("the published scores are the ones the saved replies get today", () => {
       assert.ok(item, `${reply.id} is not a case any more: run the evals again`);
       return { ...reply, problems: judgeAgain(reply, item) };
     });
-    assert.deepEqual(solidCases(judged), scores[model], `${model}: run npm run eval:judge`);
+    assert.deepEqual(solidCases(judged), scores[model], `${model}: run npm run eval:score`);
   }
 });

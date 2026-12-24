@@ -66,7 +66,7 @@ test("a reply comes with its times, its tokens and the versions", async () => {
       response.end(text("is open.") + finish("stop") + usage);
     },
     async () => {
-      const { text: reply, cut, runtime, timing } = await ask("a/b", [{ role: "user", content: "x" }], 1);
+      const { text: reply, cut, runtime, timing } = await ask("a/b", [{ role: "user", content: "x" }], { seed: 1 });
       assert.equal(reply, "The store is open.");
       assert.equal(cut, false);
       assert.equal(runtime, "0.32.2-0.33.0-macOS");

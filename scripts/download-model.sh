@@ -6,6 +6,7 @@
 # Usage: ./scripts/download-model.sh            (both)
 #        ./scripts/download-model.sh mlx        (only the chat's)
 #        ./scripts/download-model.sh 8b         (only Qwen3 8B in MLX, for comparing the evals)
+#        ./scripts/download-model.sh judge      (only Ministral 3 14B in MLX, the evals' judge)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -13,6 +14,8 @@ MLX_REPO="mlx-community/Qwen3-4B-Instruct-2507-4bit"
 MLX_REVISION="50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
 MLX_8B_REPO="mlx-community/Qwen3-8B-4bit"
 MLX_8B_REVISION="545dc4251c05440727734bcd94334791f6ab0192"
+JUDGE_REPO="mlx-community/Ministral-3-14B-Instruct-2512-4bit"
+JUDGE_REVISION="95b6f345475c8c8c92b7959d02f4ad86d3ba8384"
 GGUF_REPO="unsloth/Qwen3-4B-Instruct-2507-GGUF"
 GGUF_REVISION="a06e946bb6b655725eafa393f4a9745d460374c9"
 GGUF_FILE="Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
@@ -25,11 +28,11 @@ if [[ ! -x "$HF" ]]; then
 fi
 
 what="${1:-all}"
-case "$what" in all | mlx | 8b) ;; *) echo "Unknown option: $what. Use mlx, 8b or nothing." >&2; exit 1 ;; esac
+case "$what" in all | mlx | 8b | judge) ;; *) echo "Unknown option: $what. Use mlx, 8b, judge or nothing." >&2; exit 1 ;; esac
 
 # download_mlx <repo> <revision>
 download_mlx() {
-  local repo="$1" revision="$2" dir main_ref
+  local repo="$1" revision="$2" dir main_ref file
   echo "repo:     $repo"
   echo "revision: $revision"
   dir="$("$HF" download "$repo" --revision "$revision" --quiet)"
@@ -45,14 +48,23 @@ download_mlx() {
   fi
 
   echo "folder:   $dir"
-  echo "file:     model.safetensors"
-  echo "sha256:   $(shasum -a 256 "$dir/model.safetensors" | cut -d' ' -f1)"
+  # The larger models come in several files.
+  for file in "$dir"/*.safetensors; do
+    echo "file:     $(basename "$file")"
+    echo "sha256:   $(shasum -a 256 "$file" | cut -d' ' -f1)"
+  done
   echo "size:     $(du -shL "$dir" | cut -f1)"
 }
 
 if [[ "$what" == "8b" ]]; then
   echo "== MLX 8B, for comparing the evals"
   download_mlx "$MLX_8B_REPO" "$MLX_8B_REVISION"
+  exit 0
+fi
+
+if [[ "$what" == "judge" ]]; then
+  echo "== Ministral 3 14B, the evals' judge"
+  download_mlx "$JUDGE_REPO" "$JUDGE_REVISION"
   exit 0
 fi
 
