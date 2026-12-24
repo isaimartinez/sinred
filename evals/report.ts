@@ -1,6 +1,8 @@
 // Turns the saved replies into evals/results/README.md. It judges nothing again.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { formatBytes } from "../lib/metrics.ts";
 import type { Mac, ProcessMemory } from "../lib/types.ts";
+import { chart } from "./chart.ts";
 import { LANGUAGES, TASKS, check, type Case, type Language, type Task } from "./check.ts";
 
 export type Timing = {
@@ -88,6 +90,21 @@ export function loadRuns(): Run[] {
     .sort((a, b) => a.model.localeCompare(b.model));
 }
 
+export function median(values: number[]): number | null {
+  const sorted = values.toSorted((a, b) => a - b);
+  const [low, high] = [sorted[Math.floor((sorted.length - 1) / 2)], sorted[Math.ceil((sorted.length - 1) / 2)]];
+  return low === undefined || high === undefined ? null : (low + high) / 2;
+}
+
+/** The speed of every reply, and the wait of the first tries: on the others the prompt was already read. */
+export function speedOf(replies: Reply[]): { tokensPerSecond: number | null; firstTextMs: number | null } {
+  const first = replies.filter(({ seed }) => seed === 1);
+  return {
+    tokensPerSecond: median(replies.flatMap(({ timing }) => timing?.tokensPerSecond ?? [])),
+    firstTextMs: median(first.flatMap(({ timing }) => timing?.firstTextMs ?? [])),
+  };
+}
+
 /** What the judge said of each run. Empty if it has not been used. */
 export function loadJudgements(): Judgement[] {
   if (!existsSync(JUDGEMENTS)) return [];
@@ -125,19 +142,36 @@ export function writeReport() {
     row("Replies passed", ({ replies }) => `${replies.filter(passes).length} of ${replies.length}`),
     // Only this one: in the calibration the judge invented flaws on the other two, and code already checks them.
     row("Natural Spanish, by the judge", ({ model }) => judgeCell(judgements, model, "natural")),
+    row("Tokens per second, median", ({ replies }) => speedOf(replies).tokensPerSecond?.toFixed(1) ?? "not measured"),
+    row("First text, median of the first tries", ({ replies }) => {
+      const { firstTextMs } = speedOf(replies);
+      return firstTextMs === null ? "not measured" : `${Math.round(firstTextMs)} ms`;
+    }),
+    row("Peak footprint", ({ memory }) => (memory?.footprintPeakBytes ? formatBytes(memory.footprintPeakBytes) : "not measured")),
     row("Date", ({ date }) => date),
     row("mlx-lm, mlx", ({ mlxLm, mlx }) => `${mlxLm}, ${mlx}`),
   ];
 
+  const points = runs.flatMap((run) => {
+    const { passed, total } = solidCases(run.replies.filter(({ language }) => language === "es-MX"));
+    const { tokensPerSecond } = speedOf(run.replies);
+    return tokensPerSecond === null ? [] : [{ name: name(run) ?? run.model, passed, total, tokensPerSecond }];
+  });
+  if (points.length > 0) writeFileSync(new URL("quality-speed.svg", RESULTS), chart(points));
+
+  const cell = (text: string) => text.replaceAll("|", "\\|").replaceAll("\n", " ");
+  const short = (text: string) => (text.length > 140 ? `${text.slice(0, 140).trimEnd()}...` : text);
   const failures = runs.map((run) => {
-    const failed = Object.values(Object.groupBy(run.replies.filter((reply) => !passes(reply)), ({ language, id }) => `${language} ${id}`));
+    const failed = Object.values(Object.groupBy(run.replies.filter((reply) => !passes(reply)), ({ language, id }) => `${language} ${id}`))
+      // The worst first: the cases that failed every time.
+      .toSorted((a, b) => (b?.length ?? 0) - (a?.length ?? 0));
     const lines = failed.map((group) => {
       const [first] = group ?? [];
       if (!first) return "";
-      const reasons = [...new Set((group ?? []).flatMap(({ problems }) => problems))].join("; ").replaceAll("|", "\\|");
-      return `| ${first.language} | ${first.id} | ${group?.length} of 3 | ${reasons} |`;
+      const reasons = [...new Set((group ?? []).flatMap(({ problems }) => problems))].join("; ");
+      return `| ${[first.language, first.id, `${group?.length} of 3`, reasons, short(first.reply)].map(cell).join(" | ")} |`;
     });
-    return `### ${name(run)}\n\n| Language | Case | Failed | Why |\n| --- | --- | --- | --- |\n${lines.join("\n")}`;
+    return `### ${name(run)}\n\n| Language | Case | Failed | Why | One of the replies |\n| --- | --- | --- | --- | --- |\n${lines.join("\n")}`;
   });
 
   writeFileSync(

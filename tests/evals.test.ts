@@ -3,8 +3,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { chart, placeLabels } from "../evals/chart.ts";
 import { LANGUAGES, SHARED_TASKS, TASKS, check, loadCases, messagesOf, type Case, type Task } from "../evals/check.ts";
-import { SCORES, judgeAgain, loadRuns, solidCases } from "../evals/report.ts";
+import { SCORES, judgeAgain, median, speedOf, type Reply, loadRuns, solidCases } from "../evals/report.ts";
 import { REVIEW, reviewPage } from "../evals/review.ts";
 import { caseProblems } from "../evals/schema.ts";
 
@@ -145,4 +146,41 @@ test("the published scores are the ones the saved replies get today", () => {
     });
     assert.deepEqual(solidCases(judged), scores[model], `${model}: run npm run eval:score`);
   }
+});
+
+test("the wait only counts the first try, and a failed request counts for nothing", () => {
+  const timing = (firstTextMs: number, tokensPerSecond: number) => ({
+    firstTextMs, tokensPerSecond, totalMs: 0, tokens: 9, promptTokens: 9, cachedTokens: 0,
+  });
+  const base = { language: "es-MX", id: "x", task: "honesty", reply: "", problems: [] } as const;
+  const replies: Reply[] = [
+    { ...base, problems: [], seed: 1, timing: timing(300, 50) },
+    { ...base, problems: [], seed: 2, timing: timing(30, 60) },
+    { ...base, problems: [], seed: 3, timing: null },
+  ];
+  assert.deepEqual(speedOf(replies), { tokensPerSecond: 55, firstTextMs: 300 });
+  assert.equal(median([]), null);
+  assert.equal(median([3, 1, 2]), 2);
+});
+
+test("the chart names every model with its numbers, and keeps every point inside", () => {
+  const svg = chart([
+    { name: "slow & good", passed: 41, total: 43, tokensPerSecond: 36.2 },
+    { name: "fast", passed: 22, total: 43, tokensPerSecond: 78.9 },
+  ]);
+  for (const part of ["slow &amp; good", "41 of 43, 36.2 tokens/s", "22 of 43, 78.9 tokens/s"]) assert.ok(svg.includes(part), part);
+  for (const [, cx, cy] of svg.matchAll(/cx="(\d+)" cy="(\d+)"/g)) {
+    assert.ok(Number(cx) > 64 && Number(cx) < 736 && Number(cy) >= 64 && Number(cy) <= 360, `${cx} ${cy}`);
+  }
+});
+
+test("two models with nearly the same numbers do not write over each other", () => {
+  const point = (name: string) => ({ name, passed: 36, total: 43, tokensPerSecond: 58 });
+  const placed = placeLabels([
+    { point: point("Qwen3-4B-Instruct-2507-4bit"), cx: 551, cy: 154 },
+    { point: point("gemma-3-4b-it-qat-4bit"), cx: 526, cy: 167 },
+  ]);
+  const [a, b] = placed.map(({ box }) => box);
+  assert.ok(a && b);
+  assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y);
 });
