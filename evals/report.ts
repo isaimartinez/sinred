@@ -7,6 +7,8 @@ export type Run = { model: string; date: string; mlxLm: string; mlx: string; rep
 
 const TASKS: Case["task"][] = ["extract", "summarize", "rewrite"];
 const RESULTS = new URL("./results/", import.meta.url);
+// The app shows each model's score next to the composer, and reads it from here.
+export const SCORES = new URL("../lib/scores.json", import.meta.url);
 
 const passes = ({ problems }: Reply) => problems.length === 0;
 
@@ -21,11 +23,17 @@ const score = (replies: Reply[]) => {
   return `${passed} of ${total}`;
 };
 
-export function writeReport() {
-  const runs = readdirSync(RESULTS)
+export function loadRuns(): Run[] {
+  return readdirSync(RESULTS)
     .filter((file) => file.endsWith(".json"))
     .map((file) => JSON.parse(readFileSync(new URL(file, RESULTS), "utf8")) as Run)
     .sort((a, b) => a.model.localeCompare(b.model));
+}
+
+export function writeReport() {
+  const runs = loadRuns();
+  const scores = Object.fromEntries(runs.map(({ model, replies }) => [model, solidCases(replies)]));
+  writeFileSync(SCORES, `${JSON.stringify(scores, null, 2)}\n`);
   const name = ({ model }: Run) => model.split("/").at(-1);
   const row = (label: string, cell: (run: Run) => string) => `| ${[label, ...runs.map(cell)].join(" | ")} |`;
 

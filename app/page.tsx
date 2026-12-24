@@ -55,6 +55,7 @@ export default function Page() {
         turns={turns}
         busy={busy}
         health={health}
+        model={model}
         healthError={healthError}
         selected={shown?.id ?? null}
         onSelect={setSelected}

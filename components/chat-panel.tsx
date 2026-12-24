@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
 import { formatMs, formatRate, formatSeconds } from "@/lib/metrics";
+import scores from "@/lib/scores.json";
 import { toBlocks, toSpans } from "@/lib/text";
 import type { ApiError, Health } from "@/lib/types";
 import type { Turn } from "@/lib/use-chat";
@@ -9,6 +10,7 @@ type Props = {
   turns: Turn[];
   busy: boolean;
   health: Health | null;
+  model: string;
   healthError: ApiError | null;
   selected: number | null;
   onSelect: (id: number) => void;
@@ -18,7 +20,7 @@ type Props = {
 };
 
 export function ChatPanel(props: Props) {
-  const { turns, busy, health, healthError, selected, onSelect, onSend, onStop, onRetry } = props;
+  const { turns, busy, health, model, healthError, selected, onSelect, onSend, onStop, onRetry } = props;
   const [draft, setDraft] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
@@ -105,10 +107,17 @@ export function ChatPanel(props: Props) {
         ) : (
           <button type="submit" className="main" disabled={!ready || draft.trim() === ""}>Send</button>
         )}
-        <p className="small">This model's answers have not been scored in this repo, in English or in Mexican Spanish.</p>
+        <p className="small">{scoreNote(model)}</p>
       </form>
     </main>
   );
+}
+
+function scoreNote(model: string): string {
+  const score = (scores as Record<string, { passed: number; total: number }>)[model];
+  return score
+    ? `This model passed ${score.passed} of ${score.total} short tasks, in English and Mexican Spanish. Check what matters.`
+    : "This model's answers have not been scored in this repo.";
 }
 
 /** The clock of the trace being drawn. Stopped, it causes no renders. */

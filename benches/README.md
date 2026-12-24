@@ -13,4 +13,4 @@ The two files in the repo are an example, measured on 2026-12-23 on a MacBook Pr
 
 **Memory.** Each table names its counter. RSS is in both. llama.cpp's footprint leaves out the weights, because it reads them as a mapped file, so it is not comparable with MLX's.
 
-**What these tables do not say.** Anything about quality, or about what happens after several minutes of work.
+**What these tables do not say.** Anything about quality, which is in [`evals/`](../evals/README.md), or about what happens after several minutes of work.

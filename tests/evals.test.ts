@@ -1,8 +1,10 @@
 // The evals are code, so they have tests: each case has a reply that must pass and
 // one that must fail. A checker that stops catching a bad reply fails here.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LANGUAGES, check, loadCases, type Case } from "../evals/check.ts";
+import { SCORES, loadRuns, solidCases } from "../evals/report.ts";
 
 for (const language of LANGUAGES) {
   for (const item of loadCases(language)) {
@@ -59,4 +61,19 @@ test("replies the first version of the checker got wrong", () => {
   const long = "I hope you are well. ".repeat(10);
   assert.deepEqual(verdict("en", "rewrite-polite", `${long}Could you please send the report today?`), []);
   assert.notDeepEqual(verdict("en", "summarize-survey", "93% of employees (139 out of 150) prefer working at home."), []);
+});
+
+test("the published scores are the ones the saved replies get today", () => {
+  const scores = JSON.parse(readFileSync(SCORES, "utf8")) as Record<string, unknown>;
+  const runs = loadRuns();
+  assert.deepEqual(Object.keys(scores).sort(), runs.map(({ model }) => model).sort());
+  for (const { model, replies } of runs) {
+    const judged = replies.map((reply) => {
+      const item = loadCases(reply.language).find(({ id }) => id === reply.id);
+      assert.ok(item, `${reply.id} is not a case any more: run the evals again`);
+      const cut = reply.problems.filter((problem) => problem === "cut at the token limit");
+      return { ...reply, problems: [...check(item, reply.language, reply.reply), ...cut] };
+    });
+    assert.deepEqual(solidCases(judged), scores[model], `${model}: run npm run eval:judge`);
+  }
 });
