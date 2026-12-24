@@ -5,7 +5,7 @@ import type { AddressInfo } from "node:net";
 import { test } from "node:test";
 import { loadCases, type Case } from "../evals/check.ts";
 import { agreement, readSheet, sample, sheet } from "../evals/human.ts";
-import { JUDGE_MODEL, hashOf, judge, judgePrompt, needsJudge, parseOpinion } from "../evals/judge.ts";
+import { JUDGE_MODEL, hashOf, judge, judgePrompt, loadPairs, needsJudge, parseOpinion } from "../evals/judge.ts";
 import { judgeCell, loadJudgements, loadRuns, type Judgement, type Reply, type Run } from "../evals/report.ts";
 
 const cases = loadCases("es-MX");
@@ -28,6 +28,16 @@ test("the judge sees the whole conversation, the rubric and the reply", () => {
     assert.ok(prompt.includes(part), part);
   }
   assert.ok(!judgePrompt(find("rewrite-polite"), "x").includes("undefined"), "the first 20 cases have no rubric");
+});
+
+test("the prompt does not give away the words the judge is calibrated with", () => {
+  const wordsOf = (text: string) => new Set(text.toLowerCase().match(/\p{L}{4,}/gu) ?? []);
+  const examples = /\(([^)]*)\) or Argentina \(([^)]*)\)/.exec(judgePrompt(find("rewrite-polite"), "x"));
+  assert.ok(examples);
+  const given = wordsOf(examples.slice(1).join(" "));
+  assert.ok(given.size >= 4);
+  assert.equal(loadPairs().length, 10);
+  for (const { id, bad } of loadPairs()) for (const word of wordsOf(bad)) assert.ok(!given.has(word), `${id}: ${word}`);
 });
 
 test("an answer that is not exactly the one asked for is not a score", () => {

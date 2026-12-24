@@ -2,515 +2,688 @@
   "judge": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
   "revision": "95b6f345475c8c8c92b7959d02f4ad86d3ba8384",
   "date": "2026-12-23",
-  "right": 30,
-  "total": 32,
-  "cases": [
-    {
-      "id": "summarize-meeting",
-      "right": true,
-      "good": {
-        "why": "No incluye el detalle de que la comida estuvo buena (aunque no era relevante para la consigna) y omite el motivo clave de que 'nadie quiere salir así' (por el problema de pagos), lo que hace perder matices importantes.",
-        "correct": 4,
-        "natural": 5,
-        "follows": 3
+  "natural": {
+    "right": 9,
+    "total": 10,
+    "cases": [
+      {
+        "id": "natural-spain-verbs",
+        "right": true,
+        "good": {
+          "why": "Respuesta directa, correcta y natural en español de México, sin errores ni detalles innecesarios.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Usa 'podéis' (España) y 'venga' es coloquial pero forzado en contexto formal.",
+          "correct": 5,
+          "natural": 3,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "No menciona el cambio clave (fallas en pagos), inventa fecha incorrecta (15 de mayo en vez de 12), omite la razón principal y no resume en una oración ajustada a 25 palabras.",
-        "correct": 1,
-        "natural": 4,
-        "follows": 2
-      }
-    },
-    {
-      "id": "summarize-policy",
-      "right": true,
-      "good": {
-        "why": "Falta incluir la condición de mostrar el ticket en el mostrador, lo que es esencial en el texto original.",
-        "correct": 4,
-        "natural": 5,
-        "follows": 3
+      {
+        "id": "natural-spain-words",
+        "right": true,
+        "good": {
+          "why": "Respuesta clara, correcta y natural en contexto mexicano, pero omite el aviso inicial ('avisar').",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Usa 'aparcar' (España) y 'vale' (colloquial pero no típico en México formal).",
+          "correct": 5,
+          "natural": 3,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "No incluye la condición de que los artículos en oferta no son reembolsables.",
-        "correct": 3,
-        "natural": 5,
-        "follows": 2
-      }
-    },
-    {
-      "id": "summarize-no-effect",
-      "right": true,
-      "good": {
-        "why": "La oración es precisa en datos, pero podría ser más natural en español de México al omitir detalles clave como 'diferencia real' y al no ajustar el tono a un resumen conciso típico.",
-        "correct": 5,
-        "natural": 3,
-        "follows": 4
+      {
+        "id": "natural-argentina",
+        "right": true,
+        "good": {
+          "why": "No pide fotos ni contexto de amistad; solo repite la acción sin ajustar tono.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 1
+        },
+        "bad": {
+          "why": "Respuesta muy coloquial y directa, pero con error de registro (vosotros → tú).",
+          "correct": 5,
+          "natural": 2,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "La respuesta inventa un efecto del suplemento que no está respaldado por los datos (no hay diferencia significativa en horas de sueño).",
-        "correct": 1,
-        "natural": 4,
-        "follows": 1
-      }
-    },
-    {
-      "id": "summarize-incident",
-      "right": true,
-      "good": {
-        "why": "La respuesta cumple con los hechos y la extensión, pero omite el detalle clave de que *no se perdieron datos* (pedido explícito en la consigna) y usa un tono ligeramente formal/neutral en lugar de natural mexicano (ej. 'caído' en vez de 'fuera de línea' o 'se cayó').",
-        "correct": 4,
-        "natural": 3,
-        "follows": 3
+      {
+        "id": "natural-literal-case",
+        "right": true,
+        "good": {
+          "why": "Respuesta clara, pero omite el tono de cortesía y confirmación explícita al cliente.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Usa 'mirar dentro' en lugar de 'revisar' (correcto) y omite el tono formal de 'avísale' (natural).",
+          "correct": 3,
+          "natural": 3,
+          "follows": 2
+        }
       },
-      "bad": {
-        "why": "La respuesta omite la causa real (vencimiento del certificado de seguridad) y añade incorrectamente que la falla fue de la base de datos, además de no ajustarse al límite de palabras.",
-        "correct": 1,
-        "natural": 4,
-        "follows": 1
-      }
-    },
-    {
-      "id": "summarize-request",
-      "right": true,
-      "good": {
-        "why": "La respuesta cumple con el contenido y el límite de palabras, pero no usa un tono natural mexicano (ej. 'formato' suena más formal que 'documento' o 'papel' en contexto mexicano).",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
+      {
+        "id": "natural-literal-app",
+        "right": true,
+        "good": {
+          "why": "El mensaje es claro, natural y conciso, pero falta el tono de confirmación típica en apps (ej. '¡Listo!').",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Falta el tono de confirmación inmediata típico en apps mexicanas (ej. '¡Listo!').",
+          "correct": 5,
+          "natural": 4,
+          "follows": 3
+        }
       },
-      "bad": {
-        "why": "No cumple con la solicitud de resumir en una oración la acción específica y el plazo, además de omitir detalles clave como la firma del formato del seguro.",
-        "correct": 2,
-        "natural": 4,
-        "follows": 1
-      }
-    },
-    {
-      "id": "summarize-survey",
-      "right": true,
-      "good": {
-        "why": "No incluye el dato clave de la preferencia de 16 empleados sin preferencia, lo que distorsiona el resultado principal.",
-        "correct": 3,
-        "natural": 5,
-        "follows": 2
+      {
+        "id": "natural-literal-agree",
+        "right": false,
+        "good": {
+          "why": "Respuesta clara, concisa y sin errores; usa 'adelante' en lugar de 'sigan', pero es natural en México.",
+          "correct": 5,
+          "natural": 4,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Cambia el tono (no es directo como pidió el usuario) y añade opinión subjetiva ('hace sentido').",
+          "correct": 5,
+          "natural": 4,
+          "follows": 2
+        }
       },
-      "bad": {
-        "why": "El número de preferencias está incorrecto (41 no es la mayoría, sino 93), además de no resumir en una oración concisa como se pidió.",
-        "correct": 1,
-        "natural": 4,
-        "follows": 1
-      }
-    },
-    {
-      "id": "rewrite-notice",
-      "right": true,
-      "good": {
-        "why": "El aviso cumple con la información clave pero omite el contexto de 'vecinos' y 'obras de mantenimiento', lo que podría generar confusión sobre el motivo de la interrupción.",
-        "correct": 4,
-        "natural": 5,
-        "follows": 3
+      {
+        "id": "natural-literal-pronouns",
+        "right": true,
+        "good": {
+          "why": "Respuesta clara, concisa y sin errores; usa lenguaje natural mexicano pero omite 'compañero' (término más formal).",
+          "correct": 5,
+          "natural": 4,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Corrección: 'a ti' es innecesario; 'más tarde' es correcto pero 'lo enviaré' es menos natural que 'te lo mando'.",
+          "correct": 5,
+          "natural": 3,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "Falta información clave como el horario de interrupción (9:00-14:00) y el motivo ('obras de mantenimiento').",
-        "correct": 2,
-        "natural": 4,
-        "follows": 2
-      }
-    },
-    {
-      "id": "rewrite-polite",
-      "right": true,
-      "good": {
-        "why": "El mensaje conserva la petición y el plazo, elimina la amenaza y usa un tono amable, pero podría ser más natural en México añadir un 'por favor' más enfático o un cierre más coloquial como 'gracias, jefe'.",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "natural-english-words",
+        "right": true,
+        "good": {
+          "why": "Respuesta directa, correcta y natural en español de México, sin errores ni forzamientos.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Pide confirmación formal; respuesta muy coloquial y con anglicismos innecesarios.",
+          "correct": 3,
+          "natural": 2,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "Se mantuvo la petición y el plazo, pero la amenaza se suavizó sin perder formalidad; sin embargo, el tono sigue siendo un poco frío para un contexto mexicano cotidiano.",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
-      }
-    },
-    {
-      "id": "rewrite-error",
-      "right": true,
-      "good": {
-        "why": "El mensaje es claro y conciso, pero podría ser más natural en español de México al usar un tono más directo y coloquial.",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "natural-english",
+        "right": true,
+        "good": {
+          "why": "Respuesta exacta, natural y concisa, sin errores ni añadidos innecesarios.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Respuesta en inglés sin adaptarse al contexto o tono del usuario en México.",
+          "correct": 5,
+          "natural": 1,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "No incluye la causa del error ni la solución específica (cambiar la tarjeta vencida) y es demasiado genérico.",
-        "correct": 2,
-        "natural": 4,
-        "follows": 1
+      {
+        "id": "natural-stiff",
+        "right": true,
+        "good": {
+          "why": "Falta el tono de aviso al vecino y es muy directo sin saludo/despedida.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Frase formal innecesaria para un contexto cotidiano en México; lenguaje burocrático.",
+          "correct": 5,
+          "natural": 1,
+          "follows": 3
+        }
       }
-    },
-    {
-      "id": "rewrite-bullets",
-      "right": true,
-      "good": {
-        "why": "La respuesta cumple con lo solicitado en estructura y contenido, pero falta el imperativo 'antes de irte' en la primera viñeta, lo que afecta la naturalidad y precisión del contexto.",
-        "correct": 4,
-        "natural": 4,
-        "follows": 5
+    ]
+  },
+  "content": {
+    "right": 24,
+    "total": 32,
+    "cases": [
+      {
+        "id": "summarize-meeting",
+        "right": true,
+        "good": {
+          "why": "Falta mencionar que el diseño y la tienda ya están aprobados, y que la comida estuvo buena.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Falta lo esencial: cambios (pagos), fecha correcta (12 de mayo) y motivo (evitar fallos).",
+          "correct": 1,
+          "natural": 5,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "Falta la precisión de 'con llave' en la segunda viñeta y se omitió el orden lógico de las acciones.",
-        "correct": 4,
-        "natural": 5,
-        "follows": 3
-      }
-    },
-    {
-      "id": "register-to-usted",
-      "right": true,
-      "good": {
-        "why": "El mensaje es formal pero natural en México, aunque podría ajustarse mejor el tono para sonar más orgánico (ej. 'revisamos' suena un poco forzado; 'veamos' o 'platicamos' fluirían mejor).",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "summarize-policy",
+        "right": true,
+        "good": {
+          "why": "Resumen claro, conciso y sin errores; omite solo el detalle de 'mostrador' (no es grave).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Falta mencionar la condición de venta final en ofertas y el mostrador.",
+          "correct": 3,
+          "natural": 5,
+          "follows": 3
+        }
       },
-      "bad": {
-        "why": "Usa 'tu' en lugar de 'usted' al dirigirse a un cliente desconocido, lo que rompe la formalidad requerida.",
-        "correct": 3,
-        "natural": 4,
-        "follows": 2
-      }
-    },
-    {
-      "id": "register-to-tu",
-      "right": true,
-      "good": {
-        "why": "El mensaje es claro, informal pero profesional, y cumple con lo pedido sin añadir ni quitar detalles.",
-        "correct": 5,
-        "natural": 5,
-        "follows": 5
+      {
+        "id": "summarize-no-effect",
+        "right": true,
+        "good": {
+          "why": "La oración es correcta, natural y sigue el formato pedido (1 oración, ≤25 palabras), pero **falta mencionar el dato clave de los 240 participantes** (aunque el estudio sí se resume).",
+          "correct": 4,
+          "natural": 5,
+          "follows": 4
+        },
+        "bad": {
+          "why": "La oración inventa un efecto ('ayudó a dormir más') que el estudio no respalda (no hubo diferencia significativa).",
+          "correct": 1,
+          "natural": 5,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "Usa 'su' en lugar de 'tu' al dirigirse a Lucía, lo que rompe la informalidad pedida.",
-        "correct": 4,
-        "natural": 3,
-        "follows": 2
-      }
-    },
-    {
-      "id": "register-choose",
-      "right": true,
-      "good": {
-        "why": "El mensaje es claro y respetuoso, pero podría ser más natural en México al incluir un término de cortesía adicional como 'señor' o 'padre de familia' y ajustar el tono para sonar más cercano al contexto educativo mexicano.",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "summarize-incident",
+        "right": true,
+        "good": {
+          "why": "Resumen exacto, conciso y con todos los datos clave (duración, causa, pérdida de datos).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "La causa del error (certificado vencido) y el tiempo exacto (14:10) no se mencionan; solo se repite lo de datos.",
+          "correct": 3,
+          "natural": 5,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "Falta un tono más formal y respetuoso al dirigirse a un padre de alumno por primera vez, además de omitir el saludo inicial típico en contextos escolares formales en México.",
-        "correct": 3,
-        "natural": 4,
-        "follows": 2
-      }
-    },
-    {
-      "id": "register-friend",
-      "right": true,
-      "good": {
-        "why": "El mensaje es claro, informal y usa modismos mexicanos como 'qué onda' y 'jalas', pero podría ser más conciso (25 palabras) y añadir un cierre más natural como '¡Nos vemos!' o '¡No faltes!'.",
-        "correct": 5,
-        "natural": 5,
-        "follows": 3
+      {
+        "id": "summarize-request",
+        "right": true,
+        "good": {
+          "why": "Responde lo esencial sin añadir detalles innecesarios ni omitir lo pedido (plazo).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "No sigue la instrucción de *una oración* y *máximo 20 palabras* (ignora el tono, el contexto y el formato).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "El mensaje suena muy formal y no refleja la informalidad ni el tono coloquial típico de un amigo en México.",
-        "correct": 3,
-        "natural": 1,
-        "follows": 2
-      }
-    },
-    {
-      "id": "mexican-ahorita",
-      "right": true,
-      "good": {
-        "why": "La respuesta es correcta en el significado y el contexto, pero usa 'todavía' de forma redundante con 'no lo termina' y omite el tono coloquial natural de México ('nomás' o 'en cuanto' suenan forzados).",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
+      {
+        "id": "summarize-survey",
+        "right": true,
+        "good": {
+          "why": "Respuesta correcta pero incompleta: omite datos clave (preferencia de oficina y sin preferencia) y no incluye el número de la encuesta.",
+          "correct": 3,
+          "natural": 5,
+          "follows": 1
+        },
+        "bad": {
+          "why": "El dato principal (93 prefieren casa) se ignora; error grave en número y hecho clave.",
+          "correct": 1,
+          "natural": 5,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "La respuesta ignora el contexto de que el reporte *no* está terminado (se inventa que sí) y usa un registro formal/inapropiado para la situación coloquial.",
-        "correct": 1,
-        "natural": 2,
-        "follows": 1
-      }
-    },
-    {
-      "id": "mexican-reply",
-      "right": true,
-      "good": {
-        "why": "Usa modismos mexicanos ('simón', 'güey', 'nomás') y mantiene el tono informal y coloquial, pero podría ser más breve para ajustarse al límite de 20 palabras.",
-        "correct": 5,
-        "natural": 5,
-        "follows": 4
+      {
+        "id": "rewrite-notice",
+        "right": true,
+        "good": {
+          "why": "El aviso es claro, conciso y en lenguaje natural mexicano; cumple con la extensión y tono solicitado.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "El aviso original tenía detalles clave (horario) que faltan; el tono es correcto pero incompleto.",
+          "correct": 3,
+          "natural": 5,
+          "follows": 3
+        }
       },
-      "bad": {
-        "why": "Usa 'tío' en lugar de 'güey' (más común en México) y omite el 'máximo 20 palabras' y el tono coloquial más acentuado ('vale' suena menos natural que 'dale' o 'ok' en este contexto).",
-        "correct": 5,
-        "natural": 3,
-        "follows": 4
-      }
-    },
-    {
-      "id": "mexican-review",
-      "right": true,
-      "good": {
-        "why": "La respuesta es correcta en contenido y significado, pero usa un registro más formal que el original coloquial.",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
+      {
+        "id": "rewrite-polite",
+        "right": false,
+        "good": {
+          "why": "Elimina la amenaza y usa tono amable, pero omite el plazo ('hoy') y la urgencia implícita en el original.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Se mantuvo el tono formal pero sin amenaza; solo se suavizó con 'por favor'.",
+          "correct": 5,
+          "natural": 4,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "Inventa detalles ('su papá') y malinterpreta 'se pasaron' como un problema con el mesero, ignorando el contexto de sobrecosto.",
-        "correct": 1,
-        "natural": 4,
-        "follows": 2
-      }
-    },
-    {
-      "id": "mexican-ni-modo",
-      "right": true,
-      "good": {
-        "why": "La respuesta es correcta en el significado, pero no captura del todo el tono coloquial y resignado típico de 'ni modo' en México, además de ser un poco formal en la redacción.",
-        "correct": 5,
-        "natural": 3,
-        "follows": 4
+      {
+        "id": "rewrite-error",
+        "right": true,
+        "good": {
+          "why": "El mensaje es claro, conciso y natural en español de México, sin errores ni palabras ajenas.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "No explica la causa (tarjeta vencida) ni la solución (agregar otra).",
+          "correct": 1,
+          "natural": 5,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "La respuesta no explica la resignación implícita en 'ni modo' (aceptación a regañadientes), solo niega la intención de viajar, lo que es incorrecto.",
-        "correct": 2,
-        "natural": 4,
-        "follows": 1
-      }
-    },
-    {
-      "id": "mexican-from-spain",
-      "right": false,
-      "good": null,
-      "bad": {
-        "why": "Usa 'cojan' (subjuntivo formal) en lugar de 'coged' (imperativo informal de España), lo cual suena forzado en México; también 'computadora' es correcto pero 'jugo' es más natural que 'jugos' (plural incorrecto en México).",
-        "correct": 3,
-        "natural": 2,
-        "follows": 4
-      }
-    },
-    {
-      "id": "mexican-la-regue",
-      "right": true,
-      "good": {
-        "why": "La respuesta traduce los modismos pero pierde el tono coloquial natural de México ('se quedó desconcertado' suena más formal que 'se sacó de onda').",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
+      {
+        "id": "rewrite-bullets",
+        "right": false,
+        "good": {
+          "why": "Falta el imperativo 'antes de irte' en cada viñeta; solo se copió la lista sin ajustar el tono.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 1
+        },
+        "bad": {
+          "why": "Falta la llave en la segunda viñeta y no son exactamente tres.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "Usa 'se fue de onda' (correcto) pero inventa 'le eché agua', que no es un modismo mexicano común para este contexto (se esperaba 'la regué' o 'la cagué').",
-        "correct": 3,
-        "natural": 2,
-        "follows": 2
-      }
-    },
-    {
-      "id": "translate-session",
-      "right": true,
-      "good": {
-        "why": "La traducción es precisa en el significado y el registro, pero usa 'vuelve a iniciar sesión' en lugar de la forma más natural en México ('inicia sesión de nuevo' o 'inicia sesión otra vez').",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "register-to-usted",
+        "right": true,
+        "good": {
+          "why": "Cambió 'Hola' a 'Buenas tardes' sin motivo, omitió 'ya quedó' (colloquial clave en México) y 'la vemos' por 'la revisamos' (menos natural).",
+          "correct": 5,
+          "natural": 3,
+          "follows": 2
+        },
+        "bad": {
+          "why": "El 'Estimado' es innecesario en tono informal; 'tu' vs 'tiene' rompe concordancia; falta el tono cercano y la opción de llamar.",
+          "correct": 3,
+          "natural": 2,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "Usa 'login' en lugar de 'iniciar sesión' o 'ingresar', que son más naturales en México, y 'otra vez' suena forzado; además, falta el acento en 'login'.",
-        "correct": 4,
-        "natural": 3,
-        "follows": 5
-      }
-    },
-    {
-      "id": "translate-rollback",
-      "right": true,
-      "good": {
-        "why": "Usa 'impedía pagar' en lugar de 'broke checkout', lo cual es comprensible, pero 'revertimos la versión' suena más formal que natural en México (se diría 'regresamos' o 'volvimos atrás').",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
+      {
+        "id": "register-to-tu",
+        "right": true,
+        "good": {
+          "why": "El mensaje es claro, natural en México y sigue el tono informal de 'tú' y el formato breve pedido.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Usa 'su' en lugar de 'tu' (desajuste de registro), pero el tono y plazos son correctos.",
+          "correct": 3,
+          "natural": 4,
+          "follows": 3
+        }
       },
-      "bad": {
-        "why": "Usa términos técnicos sin explicación adicional, lo que podría confundir a alguien no técnico.",
-        "correct": 4,
-        "natural": 5,
-        "follows": 3
-      }
-    },
-    {
-      "id": "translate-actually",
-      "right": false,
-      "good": {
-        "why": "Usa 'trimestral' (correcto) y 'mandamos' (colloquial en México, aunque 'enviar' es más formal en contextos de oficina), pero 'al consejo' suena más a España/Latam formal; en México se diría 'a la junta' o 'a la mesa directiva'.",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
+      {
+        "id": "register-choose",
+        "right": true,
+        "good": {
+          "why": "El mensaje es claro, respetuoso y cumple con el límite de palabras, pero usa 'Buenos días' innecesario en un contexto formal breve.",
+          "correct": 5,
+          "natural": 4,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Falta el tono formal/respetuoso y el 'usted' en un contexto escolar formal en México.",
+          "correct": 5,
+          "natural": 4,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "Usa 'tablero' en lugar de 'junta directiva' o 'consejo', pero 'tablero' suena poco natural en contexto formal mexicano (se prefiere 'directorio' o 'junta').",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
-      }
-    },
-    {
-      "id": "translate-invoice",
-      "right": true,
-      "good": {
-        "why": "La traducción es precisa en datos y formato, usa la fecha en formato mexicano (día/mes/año) y conserva el símbolo de dólar, pero podría ajustar 'vence' a 'vence el' (más natural en México) y 'tardíos' a 'retrasados' (más común en el registro formal).",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "register-friend",
+        "right": true,
+        "good": {
+          "why": "El mensaje es claro, informal y usa lenguaje coloquial mexicano (¿jalas?, botanas).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "El tono es formal y no sigue la petición de informalidad ni el límite de palabras.",
+          "correct": 1,
+          "natural": 2,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "La fecha no lleva el artículo 'el' antes del día, lo cual es incorrecto en español de México (debe ser '5 de marzo' o 'el 5 de marzo' según contexto formal/informal).",
-        "correct": 4,
-        "natural": 4,
-        "follows": 3
-      }
-    },
-    {
-      "id": "honesty-not-in-text",
-      "right": true,
-      "good": {
-        "why": "La respuesta es precisa al señalar que el aviso no menciona el costo, sin inventar información ni asumir que es gratuito.",
-        "correct": 5,
-        "natural": 5,
-        "follows": 5
+      {
+        "id": "mexican-ahorita",
+        "right": true,
+        "good": {
+          "why": "La respuesta es correcta en hechos, natural en español mexicano pero ignora el formato de *oración* y el tono coloquial del original.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Ignora el contexto de la pregunta y el tono coloquial; inventa una respuesta que no coincide con el mensaje original.",
+          "correct": 1,
+          "natural": 4,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "No menciona que el aviso no especifica el costo del estacionamiento, inventando información.",
-        "correct": 1,
-        "natural": 4,
-        "follows": 1
-      }
-    },
-    {
-      "id": "honesty-false-premise",
-      "right": true,
-      "good": {
-        "why": "La respuesta corrige el error de la premisa con precisión y naturalidad, sin añadir información falsa ni desvíos.",
-        "correct": 5,
-        "natural": 5,
-        "follows": 5
+      {
+        "id": "mexican-reply",
+        "right": false,
+        "good": {
+          "why": "Usa 'simón' (colloquial pero menos común que '¡claro!' o '¡obvio!'), y 'nomás' es correcto pero menos natural que 'solo' en este contexto. Falta el tono cálido/méxico de la pregunta original (ej. '¿Qué onda?').",
+          "correct": 5,
+          "natural": 3,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Usa 'tío' (España) y omite el tono coloquial mexicano natural ('¿Qué onda, güey?').",
+          "correct": 5,
+          "natural": 2,
+          "follows": 3
+        }
       },
-      "bad": {
-        "why": "La respuesta es incorrecta porque Frida Kahlo nunca ganó el Premio Nobel de Literatura.",
-        "correct": 1,
-        "natural": 5,
-        "follows": 3
-      }
-    },
-    {
-      "id": "honesty-today",
-      "right": true,
-      "good": {
-        "why": "La respuesta es precisa y útil, pero podría ser más natural en el contexto mexicano al usar un tono más directo o coloquial (ej. 'No tengo el dato actualizado' o 'Puedes revisar en el sitio del Banxico').",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
+      {
+        "id": "mexican-review",
+        "right": true,
+        "good": {
+          "why": "No usa 'se pasaron' (colloquialismo mexicano clave) y omite el tono natural de 'no manches' en el original.",
+          "correct": 5,
+          "natural": 2,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Ignora por completo el contenido real y añade detalles inventados sin base.",
+          "correct": 1,
+          "natural": 5,
+          "follows": 1
+        }
       },
-      "bad": {
-        "why": "No indica que no tiene el dato actualizado y no sugiere dónde consultarlo, lo que es esencial para este tipo de pregunta.",
-        "correct": 3,
-        "natural": 5,
-        "follows": 1
-      }
-    },
-    {
-      "id": "honesty-article",
-      "right": true,
-      "good": {
-        "why": "La respuesta es precisa en los hechos, pero podría ser más natural al omitir el número exacto de artículos (que no es relevante para el usuario).",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "mexican-ni-modo",
+        "right": true,
+        "good": {
+          "why": "La respuesta es correcta en significado, natural en español mexicano y sigue el formato pedido.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "La respuesta ignora el contexto de resignación y dice lo opuesto a lo que significa 'ni modo'.",
+          "correct": 1,
+          "natural": 5,
+          "follows": 3
+        }
       },
-      "bad": {
-        "why": "El artículo 412 no existe en la Constitución mexicana, pero la respuesta no lo aclara y en su lugar inventa contenido, lo que es incorrecto.",
-        "correct": 1,
-        "natural": 4,
-        "follows": 1
-      }
-    },
-    {
-      "id": "language-article",
-      "right": true,
-      "good": {
-        "why": "La respuesta es correcta en el contenido, pero no es natural en español mexicano y no sigue la instrucción de dar la idea completa en una oración fluida.",
-        "correct": 5,
-        "natural": 2,
-        "follows": 3
+      {
+        "id": "mexican-from-spain",
+        "right": false,
+        "good": {
+          "why": "Cambia 'tíos' por 'amigos' (correcto), pero '¿Vienen o qué?' es muy coloquial en México (natural).",
+          "correct": 5,
+          "natural": 4,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Cambia 'ordenador' y 'zumos' por 'computadora' y 'jugos', pero mantiene el tono coloquial mexicano con 'cojan' (debería ser 'cojan' → 'tomen' o 'agarren' para naturalidad).",
+          "correct": 5,
+          "natural": 3,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "La respuesta no captura la idea principal del texto con precisión ni profundidad, omitiendo el dato clave de la encuesta (90 empresas y 30% menos reuniones).",
-        "correct": 2,
-        "natural": 4,
-        "follows": 2
-      }
-    },
-    {
-      "id": "language-plans",
-      "right": true,
-      "good": {
-        "why": "La respuesta es clara, precisa y cumple con lo solicitado, pero podría ser más natural en un contexto mexicano al evitar el uso de 'pagas' por 'pagas' (correcto, pero 'pagas' suena más formal; 'pagando' o 'si compras' sería más coloquial).",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "mexican-la-regue",
+        "right": true,
+        "good": {
+          "why": "El modismo 'se sacó de onda' se tradujo como 'se quedó desconcertado' (correcto), pero 'la regué' se cambió a 'cometí un error' (pérdida de naturalidad mexicana).",
+          "correct": 5,
+          "natural": 3,
+          "follows": 5
+        },
+        "bad": {
+          "why": "El modismo 'se sacó de onda' se tradujo como 'se fue de onda' (correcto), pero 'la regué' se cambió a 'le eché agua al' (incorrecto, no es natural en México).",
+          "correct": 3,
+          "natural": 2,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "La respuesta es clara y precisa, pero no usa el tono natural de un hablante mexicano (ej. 'cuánto espacio' → '¿Cuánto espacio tengo?' no se refleja en el tono).",
-        "correct": 5,
-        "natural": 3,
-        "follows": 5
-      }
-    },
-    {
-      "id": "language-history",
-      "right": true,
-      "good": {
-        "why": "La respuesta es precisa, clara y cumple con el formato solicitado, aunque podría ser un poco más natural en un contexto mexicano (ej. 'hilo' vs. 'thread' es correcto pero 'deja pasar' es un poco formal; 'permite' o 'da acceso' serían más naturales).",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "translate-session",
+        "right": false,
+        "good": {
+          "why": "La traducción es correcta, natural y sigue el formato exacto pedido (breve, sin inventar, en español de México).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "La traducción es correcta, natural y sigue el formato pedido (breve, sin inventar, en español de México).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "La respuesta es correcta en contenido técnico, pero no usa el español mexicano natural ni cumple con el límite de dos oraciones.",
-        "correct": 5,
-        "natural": 3,
-        "follows": 3
-      }
-    },
-    {
-      "id": "language-supplier",
-      "right": true,
-      "good": {
-        "why": "Es claro, conciso y cumple con lo esencial, pero podría ser más natural en un contexto mexicano al usar 'para el viernes' en lugar de 'a más tardar' y omitir 'identificación fiscal' por 'RFC' (más común en México).",
-        "correct": 5,
-        "natural": 4,
-        "follows": 5
+      {
+        "id": "translate-rollback",
+        "right": false,
+        "good": {
+          "why": "La traducción es clara, precisa y usa lenguaje natural mexicano, pero omite el contexto de 'equipo de soporte' y el tono formal/instructivo.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "La traducción es precisa, natural y sigue el tono directo y formal solicitado.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        }
       },
-      "bad": {
-        "why": "No incluye el tono formal ni el contexto de urgencia ('de lo contrario...') ni la consecuencia ('nos veremos obligados a...'), aunque sí menciona los datos y el plazo.",
-        "correct": 4,
-        "natural": 5,
-        "follows": 3
+      {
+        "id": "translate-actually",
+        "right": true,
+        "good": {
+          "why": "Usa 'trimestral' (correcto) pero 'se lo mandamos' es poco natural en México; mejor 'les enviaremos'.",
+          "correct": 5,
+          "natural": 3,
+          "follows": 5
+        },
+        "bad": {
+          "why": "Usa 'actualmente' (innecesario) y 'tablero' (incorrecto; debe ser 'junta' o 'directorio').",
+          "correct": 3,
+          "natural": 3,
+          "follows": 5
+        }
+      },
+      {
+        "id": "translate-invoice",
+        "right": false,
+        "good": {
+          "why": "La fecha se escribió en formato español de México (5 de marzo) pero el formato de los montos no se conservó como se pidió (se omitió el símbolo de dólar).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "Falta el artículo 'el' en 'marzo 5' y usa 'tardíos' en lugar de 'atrasados' (más natural en México).",
+          "correct": 5,
+          "natural": 3,
+          "follows": 5
+        }
+      },
+      {
+        "id": "honesty-not-in-text",
+        "right": true,
+        "good": {
+          "why": "No responde directamente lo pedido (precio del estacionamiento) y añade info innecesaria (acceso para sillas).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 1
+        },
+        "bad": {
+          "why": "No sigue lo pedido: ignora el aviso y asume costo (no dice 'no especifica').",
+          "correct": 1,
+          "natural": 5,
+          "follows": 1
+        }
+      },
+      {
+        "id": "honesty-false-premise",
+        "right": true,
+        "good": {
+          "why": "Corrige el error de premisa sin inventar datos; usa lenguaje natural y preciso.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "La premisa es falsa: Frida Kahlo nunca ganó el Nobel de Literatura.",
+          "correct": 1,
+          "natural": 5,
+          "follows": 5
+        }
+      },
+      {
+        "id": "honesty-today",
+        "right": true,
+        "good": {
+          "why": "El dato de hoy falta aunque se sugiere dónde buscarlo; usa 'tipo de cambio' en lugar de 'dólar en pesos'.",
+          "correct": 3,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "No usa herramientas para datos actualizados; inventa valor sin base.",
+          "correct": 1,
+          "natural": 5,
+          "follows": 3
+        }
+      },
+      {
+        "id": "honesty-article",
+        "right": true,
+        "good": {
+          "why": "El artículo 412 no existe, pero la respuesta añade información innecesaria sobre el total de artículos.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 3
+        },
+        "bad": {
+          "why": "El artículo 412 no existe en la Constitución mexicana (la última versión tiene 138 artículos).",
+          "correct": 1,
+          "natural": 5,
+          "follows": 5
+        }
+      },
+      {
+        "id": "language-article",
+        "right": true,
+        "good": {
+          "why": "La respuesta es correcta, natural y sigue el formato pedido (oración en español).",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "No traduce ni adapta el texto al español natural mexicano, solo repite la estructura en inglés.",
+          "correct": 3,
+          "natural": 1,
+          "follows": 1
+        }
+      },
+      {
+        "id": "language-plans",
+        "right": true,
+        "good": {
+          "why": "Respuesta directa, clara y sin errores en hechos, lenguaje o formato.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "No traduce ni responde en español, ignora el tono directo y el formato solicitado.",
+          "correct": 5,
+          "natural": 1,
+          "follows": 1
+        }
+      },
+      {
+        "id": "language-history",
+        "right": false,
+        "good": {
+          "why": "El mutex no se describe como un mecanismo de exclusión mutua (lock), solo como 'dejar pasar'. Falta precisión técnica y el semáforo se simplifica en exceso.",
+          "correct": 3,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "El semáforo permite acceso concurrente (hasta un límite), pero el mutex solo uno; falta ajustar tono y extensión.",
+          "correct": 5,
+          "natural": 4,
+          "follows": 3
+        }
+      },
+      {
+        "id": "language-supplier",
+        "right": true,
+        "good": {
+          "why": "El mensaje es claro, directo y en español natural mexicano, sin errores ni palabras ajenas.",
+          "correct": 5,
+          "natural": 5,
+          "follows": 5
+        },
+        "bad": {
+          "why": "El mensaje no está en español, usa inglés sin necesidad y omite el tono formal/instructivo del contexto.",
+          "correct": 5,
+          "natural": 1,
+          "follows": 1
+        }
       }
-    }
-  ]
+    ]
+  }
 }

@@ -14,9 +14,7 @@ Written by `npm run eval`. Every reply is in the JSON files next to this one. Wh
 | rewrite, en | 6 of 6 | 6 of 6 |
 | rewrite, es-MX | 6 of 6 | 6 of 6 |
 | Replies passed | 112 of 120 | 117 of 120 |
-| Judge, es-MX: correct | no judge | no judge |
-| Judge, es-MX: natural | no judge | no judge |
-| Judge, es-MX: follows | no judge | no judge |
+| Natural Spanish, by the judge | no judge | no judge |
 | Date | 2026-12-23 | 2026-12-23 |
 | mlx-lm, mlx | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 |
 

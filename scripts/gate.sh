@@ -24,7 +24,7 @@ no_weights() {
 # The repository is in English. Accents and a few very common Spanish words give it away.
 # The evals' Spanish cases, the code that reads them and the replies are the exception.
 english_only() {
-  ! files -z ':!package-lock.json' ':!docs/howto/font' ':!scripts/gate.sh' ':!evals/cases/es-MX*' ':!evals/review.ts' ':!evals/human.ts' ':!tests/evals-judge.test.ts' ':!evals/results' ':!evals/check.ts' ':!tests/evals.test.ts' |
+  ! files -z ':!package-lock.json' ':!docs/howto/font' ':!scripts/gate.sh' ':!evals/cases/es-MX*' ':!evals/review.ts' ':!evals/human.ts' ':!evals/judge.ts' ':!tests/evals-judge.test.ts' ':!evals/results' ':!evals/check.ts' ':!tests/evals.test.ts' |
     xargs -0 grep -nIiE 'á|é|í|ó|ú|ñ|¿|¡|(^|[^[:alnum:]_])(el|los|las|del|una|para|que|con|este|esta|como|pero|sin|modelo|respuesta)([^[:alnum:]_]|$)'
 }
 

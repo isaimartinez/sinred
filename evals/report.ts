@@ -123,7 +123,8 @@ export function writeReport() {
       ),
     ),
     row("Replies passed", ({ replies }) => `${replies.filter(passes).length} of ${replies.length}`),
-    ...AXES.map((axis) => row(`Judge, es-MX: ${axis}`, ({ model }) => judgeCell(judgements, model, axis))),
+    // Only this one: in the calibration the judge invented flaws on the other two, and code already checks them.
+    row("Natural Spanish, by the judge", ({ model }) => judgeCell(judgements, model, "natural")),
     row("Date", ({ date }) => date),
     row("mlx-lm, mlx", ({ mlxLm, mlx }) => `${mlxLm}, ${mlx}`),
   ];
