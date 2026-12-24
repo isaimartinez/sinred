@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>How Sinred was built, a chat that runs entirely on a Mac</title>
-<meta name="description" content="The path of a message, how a reply is measured, MLX against llama.cpp on an M2 Pro, what went wrong, and seven exercises to practice.">
+<meta name="description" content="The path of a message, how a reply is measured, MLX against llama.cpp on an M2 Pro, how four models were scored in Mexican Spanish, what went wrong, and seven exercises to practice.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:Geist;src:url(font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -29,6 +29,7 @@ header p{margin-top:24px;font-size:clamp(19px,2vw,22px);line-height:1.5;color:va
 section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid var(--line);display:grid;gap:28px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;align-items:start}
 .stack{display:grid;gap:14px}
+.lessons{display:grid;gap:32px}
 /* The annotated trace */
 .trace{display:grid;gap:12px;margin-top:clamp(36px,6vw,64px)}
 .trace .strip{display:flex;gap:4px;height:26px}
@@ -52,6 +53,8 @@ section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid var(--line);display:
 .row.other i{background:none;border:1.5px solid var(--write)}
 .row span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .table{overflow-x:auto}
+/* On a phone the chart scrolls sideways, like the tables, so its text can be read */
+.chart{max-width:760px}.chart img{min-width:600px}
 table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.5}
 th,td{text-align:left;vertical-align:top;padding:12px 24px 12px 0;border-top:1px solid var(--line)}
 th{font-weight:600}
@@ -73,7 +76,7 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
 <div class="wrap">
 <header>
   <h1>A chat that runs entirely on a Mac</h1>
-  <p>Sinred is a Next.js app that talks to a 4-billion-parameter model on the same machine. This page covers how it works, how it was measured, what went wrong, and what you can change to practice.</p>
+  <p>Sinred is a Next.js app that talks to a 4-billion-parameter model on the same machine. This page covers how it works, how it was measured, how its answers were scored, what went wrong, and what you can change to practice.</p>
   <figure class="trace">
     <div class="strip" role="img" aria-label="Bar of a real reply: 257 milliseconds waiting and 253 writing"><span class="wait"></span><span class="write"></span></div>
     <div class="notes">
@@ -135,7 +138,20 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
       <tr><th>Peak footprint</th><td>3.65 GB</td><td>5.51 GB</td><td>3.80 GB</td><td>2.72 GB</td></tr>
     </tbody>
   </table></div>
-  <p>One case of 63 is chance, so the 4B model stays as the default. No model here is reliable in Mexican Spanish without a check. Some checks were fixed after reading the replies. The whole story is in the <a href="../../evals/README.md">evals</a>.</p>
+  <figure class="chart"><div class="table"><img src="../../evals/results/quality-speed.svg" width="760" height="420" alt="Mexican Spanish cases passed against tokens per second. Qwen3 8B: 32 of 43 at 34.7. Qwen3 4B: 31 at 55.9. Gemma 3 4B: 29 at 54.9. Llama 3.2 3B: 13 at 72.1."></div><figcaption>Up is better, and right is faster. The 8B model passed one more case, which can be chance, at a little over half the speed. The 4B one stays as the default.</figcaption></figure>
+  <div class="stack"><h3>What the default model can be trusted with</h3><p>In Mexican Spanish it passed 18 of 20 cases of extracting, summarizing and rewriting. With the formal register, idioms and facts it passed 7 of 15. It even made up the text of an article of the Constitution that does not exist.</p><p>No model here is reliable in Mexican Spanish without a check.</p></div>
+</section>
+
+<section>
+  <h2>Scoring a model without fooling yourself</h2>
+  <ol class="path">
+    <li><h3>Write the case before the model runs</h3><p>Each one has the question, a reply that must pass and one that must fail. The tests run both, so a check that stops catching errors is noticed. See <code>evals/cases/</code>.</p></li>
+    <li><h3>Ask three times</h3><p>With the settings of the chat and three fixed seeds. A case passes only if the three replies pass: a task that works two times out of three cannot be relied on.</p></li>
+    <li><h3>Let code decide</h3><p>It checks the JSON, the length, the facts that must be there and the ones that must not. The same reply always gets the same verdict, with its reason. See <code>evals/check.ts</code>.</p></li>
+    <li><h3>Read the replies, also the ones that passed</h3><p>Some checks failed good answers, and nine accepted wrong ones. Fixing them after the four runs moved Gemma from 42 to 46 and Llama from 32 to 29. The old scores are published too.</p></li>
+    <li><h3>Put a person next to the judge</h3><p>Code cannot hear a stiff sentence, so a larger local model scores how natural the Spanish is. It never changes whether a case passes. A native speaker scored 10 of the same replies, and the judge matched in 7. Always answering 5 would have matched in 7 too, so it is not proven.</p></li>
+  </ol>
+  <p>After the setup in the <a href="../../README.md#run-it-locally">README</a>, start <code>./scripts/serve.sh</code> and run <code>npm run eval</code> in another terminal. It takes about 3 minutes on this Mac. The method, every reply and the limits are in the <a href="../../evals/README.md">evals</a>.</p>
 </section>
 
 <section>
@@ -146,6 +162,7 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
       <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Next to nothing on these short cases. Long reasoning was not scored</td></tr>
       <tr><th>Next.js in the middle</th><td>The browser never touches the model, and limits have one place to live</td><td>One more hop, inside the same machine</td></tr>
       <tr><th>The stopwatch in the browser</th><td>It measures what the person waits for</td><td>It is not directly comparable with a benchmark</td></tr>
+      <tr><th>Code decides the score, and a model only comments</th><td>The same reply always gets the same verdict, with its reason</td><td>A stiff sentence can pass</td></tr>
       <tr><th>The model's revision pinned by hash</th><td>Two people measure the same bytes</td><td>It has to be updated by hand</td></tr>
       <tr><th>Minimal Markdown, no library</th><td>About fifty lines you can read in full</td><td>Lists and tables stay as text</td></tr>
       <tr><th>The typeface inside the package</th><td>Asking Google for it would break the offline demo</td><td>29 KB in the repo for this page</td></tr>
@@ -159,6 +176,11 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
     <div class="stack"><h3>The model was on disk and could not be found</h3><p>Downloading it by hash does not create the <code>main</code> reference, and offline nothing could find it. The rule it left: test the main promise first.</p></div>
     <div class="stack"><h3>One error blamed another</h3><p>A wrong address showed up as "server down", and the suggested command fixed nothing. A <code>catch</code> that was too broad swallowed the reason.</p></div>
     <div class="stack"><h3>Two benchmarks measured different things</h3><p>One generated from scratch and the other after reading 512 tokens. Before comparing two numbers, check that they measure the same thing.</p></div>
+    <div class="stack"><h3>The judge looked right for the wrong reason</h3><p>It told good replies from bad ones in 30 of 32 cases, but gave a 5 for natural Spanish to a reply in English. Test a judge on the exact thing you will quote it for.</p></div>
+    <div class="lessons">
+    <div class="stack"><h3>The same seed gave another score</h3><p>A second run of the same 40 cases took Qwen3 8B from 39 to 37, with nothing changed. Do not rank two models by one or two cases.</p></div>
+    <div class="stack"><h3>The answers were in the question</h3><p>The judge's new prompt used the same words as the replies that were going to test it. What tunes a prompt cannot be what tests it.</p></div>
+    </div>
     <figure><img src="img/no-server.jpg" width="1024" height="768" loading="lazy" alt="The app, in its dark theme, says the server is not running and gives the command to start it"><figcaption>With no server, the screen gives the exact command and recovers by itself once you run it.</figcaption></figure>
   </div>
   <p>The full list is in the <a href="../agent-log.md">agent log</a>.</p>
@@ -180,14 +202,14 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
       <details><summary>Hint</summary><p>Always send the same message with no history, so that only the temperature changes. Note whether the Mac is plugged in.</p></details></li>
     <li><h3>6. Let a model think first</h3><p>Qwen3 8B can reason before it answers, and here that is turned off. Turn it on: you will see a long silence. Make the screen explain it, and see if the score changes.</p>
       <details><summary>Hint</summary><p>The switch is <code>enable_thinking</code> in <code>lib/mlx.ts</code>. The reasoning arrives in another field of the <code>delta</code>, which <code>lib/sse.ts</code> ignores today.</p></details></li>
-    <li><h3>7. Make the evals harder</h3><p>Both models pass almost everything, so these cases hardly tell them apart. Write five that the 4B model fails and that a person would find fair.</p>
-      <details><summary>Hint</summary><p>Try longer texts, or two facts that have to be combined. Write the good and the bad reply first, and check only what the prompt asks for.</p></details></li>
+    <li><h3>7. Teach it the formal register</h3><p>The default model passed 2 of the 5 cases about formal and informal Spanish. The chat sends no system prompt. Write a short one, and find out whether it helps without breaking the other cases.</p>
+      <details><summary>Hint</summary><p>The chat and the evals share <code>chatBody</code> in <code>lib/mlx.ts</code>. Run each version several times, because the same seeds do not always give the same replies.</p></details></li>
   </ol>
 </section>
 
 <section>
   <h2>What is still open</h2>
-  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried in Safari or Firefox either, or with a model other than Qwen3 4B and 8B.</p>
+  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried in Safari or Firefox either, and the app has only been used with Qwen3 4B and 8B. The evals ran once per model, so how much the scores move from one run to another is not measured, apart from the case above.</p>
 </section>
 
 <footer class="small"><p>Built by Isai Martinez with Claude Code: I wrote the brief, set the rules and made the design decisions. Continue with the <a href="../../README.md">README</a>, the <a href="../design/identity.md">design system</a> or the <a href="../code-system.md">code system</a>.</p></footer>

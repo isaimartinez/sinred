@@ -257,4 +257,10 @@ test("the README and the walkthrough say what the saved results say", () => {
   const howto = readFileSync(new URL("../docs/howto/index.html", import.meta.url), "utf8");
   const totals = runs.map((run) => run && solidCases(run.replies)).map((score) => `<td>${score?.passed} of ${score?.total}</td>`);
   assert.ok(howto.includes(`<tr><th>Cases passed</th>${totals.join("")}</tr>`));
+  const byDefault = (names: string[]) => {
+    const { passed, total } = solidCases((runs[0]?.replies ?? []).filter(({ language, task }) => language === "es-MX" && names.includes(task)));
+    return `${passed} of ${total}`;
+  };
+  assert.ok(howto.includes(`it passed ${byDefault(["extract", "summarize", "rewrite"])} cases of extracting`));
+  assert.ok(howto.includes(`idioms and facts it passed ${byDefault(["register", "mexican", "honesty"])}.`));
 });
