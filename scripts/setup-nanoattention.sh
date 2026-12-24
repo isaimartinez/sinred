@@ -24,6 +24,14 @@ BF16_REPO="Nanbeige/Nanbeige4.3-3B"
 BF16_REVISION="1839e48bbb22c1991b1b7ff53122a26d981fc82d"
 GGUF_REPO="Nanbeige/Nanbeige4.3-3B-GGUF"
 GGUF_REVISION="fe50591c889c2beeb957f0bc39a9bec23783846f"
+# The sha256 that Hugging Face publishes for each file at those revisions.
+WEIGHTS_SHA256="
+32da42edef653818658ad467bc916c675c33f0f6a78b57a8970ef51fe89babaa  models/nanbeige-4bit/model.safetensors
+13e6af49c47760a4f05cb438ca6d0828ff351f937e9f3fd78ae87a54b23c67d8  models/nanbeige-q4-gguf/Nanbeige4.3-3B-Q4_K_M.gguf
+77c7bb12fccd97c6a8df862029a2433519b4d183222450f8f0627dcd7420fe5f  models/nanbeige-bf16/model-00001-of-00002.safetensors
+eb7d0fdba95d4491c6da9473099b5143964d398a0c68510def3ac0c3027b2405  models/nanbeige-bf16/model-00002-of-00002.safetensors
+dabbb25b4fb947d991e4a2071fe89216ac7784f0bd6f4058ea75ca8874db350b  models/nanbeige-bf16-gguf/Nanbeige4.3-3B-BF16.gguf
+"
 
 build() {
   mkdir -p "$NANO_HOME"
@@ -57,15 +65,13 @@ download() {
     echo "There is no $VENV. See step 1 of the README." >&2
     exit 1
   fi
-  local repo="$1" revision="$2" folder="$3" file
+  local repo="$1" revision="$2" folder="$3"
   shift 3
   echo "repo:     $repo"
   echo "revision: $revision"
-  "$VENV/bin/hf" download "$repo" "$@" --revision "$revision" --local-dir "$folder" --quiet > /dev/null
-  for file in "$folder"/*.safetensors "$folder"/*.gguf; do
-    [[ -f "$file" ]] && echo "sha256:   $(shasum -a 256 "$file" | cut -d' ' -f1)  $file"
-  done
-  return 0
+  # Over Hugging Face's own protocol, Xet, two downloads stopped for minutes without an error.
+  HF_HUB_DISABLE_XET=1 "$VENV/bin/hf" download "$repo" "$@" --revision "$revision" --local-dir "$folder" --quiet > /dev/null
+  grep -F "  $folder/" <<< "$WEIGHTS_SHA256" | shasum -a 256 -c -
 }
 
 case "${1:-}" in
