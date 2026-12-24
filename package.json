@@ -15,7 +15,9 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test 'tests/*.test.ts'",
     "eval": "node evals/run.ts",
+    "eval:score": "node evals/score.ts",
     "eval:judge": "node evals/judge.ts",
+    "eval:human": "node evals/human.ts",
     "eval:validate": "node evals/schema.ts",
     "eval:review": "node evals/review.ts"
   },

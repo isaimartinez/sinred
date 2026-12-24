@@ -73,20 +73,19 @@ export function chatBody(model: string, messages: ChatMessage[]) {
   };
 }
 
-/** Asks for a streamed reply. The chat forwards the body as it is. Only the evals fix the seed. */
+/** Asks for a streamed reply. The chat forwards the body as it is. Only the evals change what it sends. */
 export function streamChat(
   model: string,
   messages: ChatMessage[],
   signal: AbortSignal,
-  seed?: number,
+  changes: { seed?: number; temperature?: number; max_tokens?: number } = {},
 ): Promise<Response> {
   return fetch(new URL("/v1/chat/completions", mlxBaseUrl()), {
     method: "POST",
     redirect: "error",
     signal,
     headers: { "content-type": "application/json" },
-    // JSON leaves the seed out when there is none.
-    body: JSON.stringify({ ...chatBody(model, messages), seed, stream: true, stream_options: { include_usage: true } }),
+    body: JSON.stringify({ ...chatBody(model, messages), ...changes, stream: true, stream_options: { include_usage: true } }),
   });
 }
 
