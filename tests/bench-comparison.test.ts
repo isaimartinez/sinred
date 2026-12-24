@@ -1,6 +1,6 @@
 // The arithmetic of the comparison, and the engines against fakes. No model and no network.
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -22,6 +22,18 @@ function result(engine: EngineName, tokens: number[], change: Partial<Result> = 
     ...change,
   };
 }
+
+test("the walkthrough says what the saved runs say", async () => {
+  const read = (path: string) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
+  const howto = await read("docs/howto/index.html");
+  for (const [format, label] of [["bf16", "BF16"], ["4bit", "4 bits"]] as const) {
+    const results = await Promise.all((["nano", "mlx", "llama"] as const).map(async (engine): Promise<Result> => JSON.parse(await read(`benches/results/nanoattention/${format}-${engine}.json`))));
+    const runs = results.map(({ timed }) => timed.find(({ promptTokens }) => promptTokens === 549)?.runs ?? []);
+    const row = (name: string, cells: string[]) => assert.ok(howto.includes(`<tr><th>${name}, ${label}</th>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`), `${name}, ${label}: ${cells.join(", ")}`);
+    row("Writing", runs.map((each) => `${median(each.map(({ tokensPerSecond }) => tokensPerSecond)).toFixed(1)} tokens/s`));
+    row("First token", runs.map((each) => `${(median(each.map(({ firstTokenMs }) => firstTokenMs)) / 1000).toFixed(1)} s`));
+  }
+});
 
 test("a tie with MLX's first choice is not a token that was behind it", () => {
   const reply = { tokens: [1, 5, 3], choices: [1, 2, 4], gaps: [0, 0, 0.25], tied: [1, 2, 1] };
