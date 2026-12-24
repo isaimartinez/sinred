@@ -166,7 +166,9 @@ The evals also use [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-co
 | What went wrong, and the rule each mistake left | [docs/agent-log.md](docs/agent-log.md) |
 | The rules for working here with agents | [CLAUDE.md](CLAUDE.md) |
 
-`./scripts/gate.sh` runs every check, and GitHub runs it on each pull request. The code was written with Claude Code from a brief by Isai Martinez.
+`./scripts/gate.sh` runs every check, and GitHub runs it on each pull request.
+
+Built by Isai Martinez with Claude Code: I wrote the brief, set the rules and made the design decisions.
 
 ## Licenses
 
