@@ -120,3 +120,24 @@ The judge gave the same score as the owner in 7 of 10 replies for "natural". It 
 
 **Noticed** by comparing the judge with the dumbest possible judge.
 **Rule:** an agreement is published next to what a constant answer would get.
+
+## An engine that outlived its test
+
+A test made an engine fail before the line that stops it. The engine stayed alive and the test hung for two minutes. In a real run it would have kept several gigabytes of memory while the next engine was measured.
+
+**Noticed** when a run of deliberately broken copies did not come back.
+**Rule:** what starts a process stops it on every path, also when it fails. `using()` does it in `benches/engines.ts`, and a test checks it.
+
+## The download that looked slow and was stuck
+
+The weights for the comparison stopped at the same byte count, and the agent reported it as a slow network. Hugging Face's Xet transfer had stalled. Without it the files grew again.
+
+**Noticed** by another session, which had the same problem.
+**Rule:** compare two sizes a minute apart before calling a download slow. `setup-nanoattention.sh` does not use Xet, and it accepts a file only if its sha256 is the published one.
+
+## The control that did not match itself
+
+To see whether two engines really disagreed, MLX was made to write the other engine's reply. The first version also gave MLX its own reply, and 5 of its 1024 tokens came back as different. It read the prompt in one piece and MLX reads it in two, which rounds differently.
+
+**Noticed** because the control had to be perfect and was not.
+**Rule:** a comparison includes something compared with itself. If that is not perfect, no other row counts.

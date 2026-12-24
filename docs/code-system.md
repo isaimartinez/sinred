@@ -4,7 +4,7 @@ Where each kind of file goes, and why. It is the counterpart of [`design/identit
 
 ## The rules
 
-1. **One door per thing.** Only `lib/mlx.ts` talks to the model. Only `lib/mac.ts` reads the Mac's processes.
+1. **One door per thing.** Only `lib/mlx.ts` talks to the model. Only `lib/mac.ts` reads the Mac's processes. The benchmarks start their own engines, and the app never imports from `benches/`.
 2. **Routes are thin.** They check who is asking and what was sent, call `lib` and answer.
 3. **What computes does not read the clock.** `lib/metrics.ts` is given the times, so it can be tested without waiting.
 4. **What draws does not fetch.** Components get everything through props. `app/page.tsx` and `lib/use-chat.ts` do the fetching.
@@ -36,7 +36,11 @@ lib/
   types.ts            what crosses between server and browser
 scripts/              download, serve, measure and check
 tests/                one file per subject, with node --test
-benches/              the tables the scripts write
+benches/              the tables the scripts write, and the comparison with nanoattention
+  engines.ts          starts MLX, llama.cpp or nanoattention and times each token
+  mlx-worker.py       mlx-lm behind the same line protocol as nanoattention
+  comparison.ts       pure: medians, the first different token and the page
+  run.ts              measures one engine and saves its raw result
 evals/                the cases, the checker and every reply that was scored
 ```
 
