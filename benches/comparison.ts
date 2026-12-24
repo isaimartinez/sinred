@@ -1,0 +1,116 @@
+// Pure: the arithmetic of the comparison and the page it writes. It runs nothing.
+import type { Generation, Memory } from "./engines.ts";
+
+export const FORMATS = ["bf16", "4bit"] as const;
+export const ENGINES = ["mlx", "llama", "nano"] as const;
+export type Format = (typeof FORMATS)[number];
+export type EngineName = (typeof ENGINES)[number];
+
+export type TimedRun = { firstTokenMs: number; tokensPerSecond: number; count: number; tokens: number[] | null };
+export type Result = {
+  engine: EngineName;
+  format: Format;
+  version: string;
+  weights: string;
+  date: string;
+  mac: string;
+  memory: Memory;
+  timed: { prompt: string; promptTokens: number; runs: TimedRun[] }[];
+  greedy: { prompt: string; promptTokens: number; tokens: number[]; eos: boolean; margins: number[] }[];
+};
+
+export function median(values: number[]): number {
+  const sorted = values.toSorted((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  const high = sorted[middle];
+  if (high === undefined) throw new Error("there is no median of nothing");
+  return sorted.length % 2 === 1 ? high : (high + (sorted[middle - 1] ?? high)) / 2;
+}
+
+/** The first token has its own number, so the speed counts the others: the same rule as the chat. */
+export function timing({ arrivals, count, tokens }: Generation): TimedRun {
+  const first = arrivals[0];
+  const last = arrivals.at(-1);
+  if (first === undefined || last === undefined || last <= first) throw new Error("a timed run needs at least two tokens");
+  return {
+    firstTokenMs: Math.round(first * 10) / 10,
+    // Tokens can share an arrival, so the count is the engine's and not the number of arrivals.
+    tokensPerSecond: Math.round(((count - 1) / ((last - first) / 1000)) * 100) / 100,
+    count,
+    tokens,
+  };
+}
+
+/** Where two replies stop being the same, counting from 0. Null if they are the same to the end. */
+export function firstDifference(a: number[], b: number[]): number | null {
+  const shared = Math.min(a.length, b.length);
+  for (let i = 0; i < shared; i++) if (a[i] !== b[i]) return i;
+  return a.length === b.length ? null : shared;
+}
+
+const NAMES: Record<EngineName, string> = { mlx: "MLX", llama: "llama.cpp", nano: "nanoattention" };
+const PAIRS: [EngineName, EngineName][] = [["nano", "mlx"], ["nano", "llama"], ["llama", "mlx"]];
+const gigabytes = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(2)} GB`;
+
+/** One cell per pair of engines and prompt: "256, all the same" or "first at 41 of 256". */
+export function agreement(a: Result, b: Result, prompt: string): { at: number | null; length: number } {
+  const [one, other] = [a, b].map(({ greedy }) => greedy.find((reply) => reply.prompt === prompt));
+  if (!one || !other) throw new Error(`"${prompt}" was not run with both ${a.engine} and ${b.engine}`);
+  if (one.promptTokens !== other.promptTokens) throw new Error(`"${prompt}" was not the same prompt for ${a.engine} and ${b.engine}`);
+  return { at: firstDifference(one.tokens, other.tokens), length: Math.max(one.tokens.length, other.tokens.length) };
+}
+
+/** Whether an engine gave the same tokens in every timed run whose ids are all known. */
+export function repeats(result: Result): { same: number; known: number } {
+  let same = 0;
+  let known = 0;
+  for (const { runs } of result.timed) {
+    const replies = runs.flatMap(({ tokens }) => (tokens ? [tokens] : []));
+    const first = replies[0];
+    if (!first) continue;
+    known += replies.length;
+    same += replies.filter((tokens) => firstDifference(first, tokens) === null).length;
+  }
+  return { same, known };
+}
+
+export function report(results: Result[]): string {
+  const find = (format: Format, engine: EngineName) => results.find((result) => result.format === format && result.engine === engine);
+  const lines = ["# nanoattention against MLX and llama.cpp", "", "Written by `scripts/bench-nanoattention.sh`. The runs and the token ids are in [`results/nanoattention/`](results/nanoattention/)."];
+  for (const format of FORMATS) {
+    const present = ENGINES.flatMap((engine) => find(format, engine) ?? []);
+    const [sample] = present;
+    if (!sample) continue;
+    lines.push("", `## ${format === "bf16" ? "BF16: the same weights in all three" : "4 bits: llama.cpp has other weights"}`, "");
+    lines.push(`| | ${present.map(({ engine }) => NAMES[engine]).join(" | ")} |`, `| --- |${" --- |".repeat(present.length)}`);
+    for (const { prompt, promptTokens } of sample.timed) {
+      const row = (label: string, value: (runs: TimedRun[]) => string) =>
+        lines.push(`| ${label}, ${promptTokens}-token prompt | ${present.map(({ timed }) => value(timed.find((entry) => entry.prompt === prompt)?.runs ?? [])).join(" | ")} |`);
+      row("Generation", (runs) => `${median(runs.map(({ tokensPerSecond }) => tokensPerSecond)).toFixed(1)} tokens/s`);
+      row("First token", (runs) => `${Math.round(median(runs.map(({ firstTokenMs }) => firstTokenMs)))} ms`);
+    }
+    lines.push(
+      `| Peak footprint | ${present.map(({ memory }) => gigabytes(memory.footprintPeakBytes)).join(" | ")} |`,
+      `| Peak resident memory (RSS) | ${present.map(({ memory }) => gigabytes(memory.rssPeakBytes)).join(" | ")} |`,
+      `| Timed runs with the same tokens as the first | ${present.map((result) => { const { same, known } = repeats(result); return `${same} of ${known}`; }).join(" | ")} |`,
+      `| Weights | ${present.map(({ weights }) => `\`${weights}\``).join(" | ")} |`,
+      `| Version | ${present.map(({ version }) => version).join(" | ")} |`,
+      "", `${sample.mac}. ${[...new Set(present.map(({ date }) => date))].join(", ")}. Medians of ${sample.timed[0]?.runs.length ?? 0} runs.`,
+      "", "Greedy decoding, position of the first different token (0 is the first one generated):", "",
+      `| Prompt | ${PAIRS.map(([a, b]) => `${NAMES[a]} and ${NAMES[b]}`).join(" | ")} |`, `| --- |${" --- |".repeat(PAIRS.length)}`,
+    );
+    for (const { prompt } of sample.greedy) {
+      const cells = PAIRS.map(([a, b]) => {
+        const [one, other] = [find(format, a), find(format, b)];
+        if (!one || !other) return "not measured";
+        const { at, length } = agreement(one, other, prompt);
+        if (at === null) return `none in ${length}`;
+        const margin = [one, other].find(({ engine }) => engine === "mlx")?.greedy.find((reply) => reply.prompt === prompt)?.margins[at];
+        return `**${at}** of ${length}${margin === undefined ? "" : ` (margin ${margin.toFixed(3)})`}`;
+      });
+      lines.push(`| ${prompt} | ${cells.join(" | ")} |`);
+    }
+  }
+  lines.push("", "The margin is how far MLX's first choice was ahead of its second at that position, in log-probability. Close to 0, rounding is enough to change the token. After the first difference each engine is continuing a different text, so later tokens are not compared.", "");
+  return lines.join("\n");
+}
