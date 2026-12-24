@@ -18,7 +18,7 @@ npm run eval -- mlx-community/Qwen3-8B-4bit
 
 ## The cases on their way
 
-23 more cases, only in Mexican Spanish, are written and under review: register, Mexican usage, translation, honesty and the language of the reply. **No model has been scored on them yet,** so every score here is about the first 40. `npm run eval` already runs all 63. The plan is in [`docs/STATUS.md`](../docs/STATUS.md).
+23 more cases, only in Mexican Spanish, are written and were reviewed by a native speaker: register, Mexican usage, translation, honesty and the language of the reply. **No model has been scored on them yet,** so every score here is about the first 40. `npm run eval` already runs all 63. The plan is in [`docs/STATUS.md`](../docs/STATUS.md).
 
 `npm run eval:validate` finds mistakes in the case files, and `npm run eval:review` writes [the page for reviewing them](cases/es-MX.review.md).
 
