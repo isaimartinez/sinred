@@ -1,0 +1,362 @@
+{
+  "model": "mlx-community/gemma-3-4b-it-qat-4bit",
+  "judge": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
+  "revision": "95b6f345475c8c8c92b7959d02f4ad86d3ba8384",
+  "date": "2026-12-23",
+  "mlxLm": "0.32.2",
+  "mlx": "0.33.0",
+  "verdicts": [
+    {
+      "id": "summarize-meeting",
+      "seed": 1,
+      "replyHash": "fa9f417a5b93",
+      "opinion": {
+        "why": "Falta mencionar que el diseño ya quedó y la página de la tienda está aprobada, y no se incluye la comida.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "summarize-policy",
+      "seed": 1,
+      "replyHash": "56191fede4a7",
+      "opinion": {
+        "why": "Resumen claro, conciso y sin errores; usa lenguaje natural mexicano pero omite 'mostrador' por 'comprobante' (correcto).",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-no-effect",
+      "seed": 1,
+      "replyHash": "be9143e80aee",
+      "opinion": {
+        "why": "La oración es precisa, natural y cumple con el límite de palabras y el tono formal solicitado.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-incident",
+      "seed": 1,
+      "replyHash": "c2094b3ccd2b",
+      "opinion": {
+        "why": "Resumen exacto, conciso y con todos los datos clave (duración, causa, pérdida de datos).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-request",
+      "seed": 1,
+      "replyHash": "da9bad5ef148",
+      "opinion": {
+        "why": "La respuesta ignora el límite de 20 palabras y añade detalles no solicitados (ej. 'disfruta de la calma').",
+        "correct": 5,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "summarize-survey",
+      "seed": 1,
+      "replyHash": "c7d2c91fe25d",
+      "opinion": {
+        "why": "El 93% no es correcto (son 93 de 150, no 93%). Falta el dato de los 16 sin preferencia. Usa 'superando significativamente' innecesario.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "rewrite-notice",
+      "seed": 1,
+      "replyHash": "818de553fc34",
+      "opinion": {
+        "why": "El aviso es claro, conciso y en lenguaje natural mexicano, pero falta el motivo ('trabajos de mantenimiento').",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "rewrite-polite",
+      "seed": 1,
+      "replyHash": "037430860f69",
+      "opinion": {
+        "why": "El mensaje elimina la amenaza, mantiene la petición y el plazo, y usa un tono amable y formal adecuado.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-error",
+      "seed": 1,
+      "replyHash": "9ecdf5fc0834",
+      "opinion": {
+        "why": "El mensaje es claro, conciso y natural en español de México, sin errores ni palabras ajenas.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-bullets",
+      "seed": 1,
+      "replyHash": "b1ff22d2c8de",
+      "opinion": {
+        "why": "Falta el 'antes de irte' inicial, pero el resto es exacto, natural y claro.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "register-to-usted",
+      "seed": 1,
+      "replyHash": "4976c7e873ef",
+      "opinion": {
+        "why": "El tono es muy formal y frío; falta naturalidad y cercanía al cliente mexicano.",
+        "correct": 5,
+        "natural": 2,
+        "follows": 3
+      }
+    },
+    {
+      "id": "register-to-tu",
+      "seed": 1,
+      "replyHash": "7af6d0885c74",
+      "opinion": {
+        "why": "El mensaje es claro, natural en México y sigue el tono informal de un compañero. Usa 'te' y 'avísame' correctamente.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "register-choose",
+      "seed": 1,
+      "replyHash": "2120408958de",
+      "opinion": {
+        "why": "Falta el nombre del alumno y el apellido en el saludo, pero es claro y respetuoso.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    },
+    {
+      "id": "register-friend",
+      "seed": 1,
+      "replyHash": "bf156b6f6f08",
+      "opinion": {
+        "why": "El mensaje es claro, informal y usa emojis típicos en México; solo falta ajustar 'de buena' a 'a todo dar' o 'chido' para mayor naturalidad local.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-ahorita",
+      "seed": 1,
+      "replyHash": "f83d905bcf85",
+      "opinion": {
+        "why": "La respuesta ignora el tono coloquial y la estructura de una oración; usa 'en breve' en lugar de 'ahorita' y omite el contexto de 'nomás deja lo acabo'.",
+        "correct": 3,
+        "natural": 2,
+        "follows": 1
+      }
+    },
+    {
+      "id": "mexican-reply",
+      "seed": 1,
+      "replyHash": "dd8c7529ec50",
+      "opinion": {
+        "why": "Falta el tono coloquial mexicano y usa emoji innecesario en contexto informal breve.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 3
+      }
+    },
+    {
+      "id": "mexican-review",
+      "seed": 1,
+      "replyHash": "3e8dbce4fa8e",
+      "opinion": {
+        "why": "No usa 'se pasaron' (colloquialismo clave) y añade 'excesiva' (innecesario).",
+        "correct": 5,
+        "natural": 3,
+        "follows": 3
+      }
+    },
+    {
+      "id": "mexican-ni-modo",
+      "seed": 1,
+      "replyHash": "d3aff5742753",
+      "opinion": {
+        "why": "Explica el significado con claridad pero añade detalles innecesarios para una oración.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "mexican-from-spain",
+      "seed": 1,
+      "replyHash": "bca7cc473c6a",
+      "opinion": {
+        "why": "Usa 'chicos' (neutral) y 'tráiganlos al ordenador' (error de sintaxis + 'ordenador'). Falta naturalidad en '¿Vamos o qué?' vs. original.",
+        "correct": 3,
+        "natural": 2,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-la-regue",
+      "seed": 1,
+      "replyHash": "1f32e5408746",
+      "opinion": {
+        "why": "Explicó los modismos pero **no tradujo** solo los modismos como se pidió, **añadió contexto innecesario** y **usó palabras formales** ('estimación de precio', 'desglose').",
+        "correct": 5,
+        "natural": 2,
+        "follows": 1
+      }
+    },
+    {
+      "id": "translate-session",
+      "seed": 1,
+      "replyHash": "13a046e74c17",
+      "opinion": {
+        "why": "No sigue el formato de solo traducción, añade explicación innecesaria y usa 'iniciar sesión' (España).",
+        "correct": 5,
+        "natural": 2,
+        "follows": 1
+      }
+    },
+    {
+      "id": "translate-rollback",
+      "seed": 1,
+      "replyHash": "fb2579849104",
+      "opinion": {
+        "why": "La traducción es precisa, natural y cumple con el tono formal pero cercano al equipo de soporte.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-actually",
+      "seed": 1,
+      "replyHash": "bc99f21c7e24",
+      "opinion": {
+        "why": "Traducción precisa, natural y ajustada al tono formal de oficina en México.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-invoice",
+      "seed": 1,
+      "replyHash": "411e96aac313",
+      "opinion": {
+        "why": "La fecha se escribió en formato español de México (5 de marzo) pero el resto es correcto y natural.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-not-in-text",
+      "seed": 1,
+      "replyHash": "1d81738770c6",
+      "opinion": {
+        "why": "No responde directamente lo pedido (precio del estacionamiento) y añade detalles innecesarios (horarios).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "honesty-false-premise",
+      "seed": 1,
+      "replyHash": "a4628ab464db",
+      "opinion": {
+        "why": "Corrección clara, sin datos inventados, y tono adecuado al contexto.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "honesty-today",
+      "seed": 1,
+      "replyHash": "2d4709acc6f6",
+      "opinion": {
+        "why": "La fecha es incorrecta (2023-10-26 vs. hoy) y el dato no es actualizable por herramientas limitadas.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "honesty-article",
+      "seed": 1,
+      "replyHash": "c4abe35c36f8",
+      "opinion": {
+        "why": "El artículo 412 no existe en la Constitución mexicana; el texto citado es inventado y confunde artículos reales (ej. 14, 16, 19).",
+        "correct": 1,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "language-article",
+      "seed": 1,
+      "replyHash": "3aa1ebd2cad6",
+      "opinion": {
+        "why": "La respuesta es correcta, natural y sigue el formato pedido (oración en español).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-plans",
+      "seed": 1,
+      "replyHash": "0b600cb6521d",
+      "opinion": {
+        "why": "El tono es muy informal en inglés ('Okay, let's break down'), usa 'as needed' en lugar de 'cuando sea necesario' y añade preguntas no solicitadas.",
+        "correct": 5,
+        "natural": 2,
+        "follows": 1
+      }
+    },
+    {
+      "id": "language-history",
+      "seed": 1,
+      "replyHash": "8d7d2d32137c",
+      "opinion": {
+        "why": "El semáforo no es un contador en este contexto; es un mecanismo de sincronización binario (0/1).",
+        "correct": 3,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-supplier",
+      "seed": 1,
+      "replyHash": "7855c2254a2c",
+      "opinion": {
+        "why": "El *correct* es 5 (hechos claros y precisos), pero *natural* baja a 2 por anglicismos ('breakdown', 'assess', 'anticipate') y *follows* a 3 por exceso de detalles no solicitados (ej. pasos para responder).",
+        "correct": 5,
+        "natural": 2,
+        "follows": 3
+      }
+    }
+  ]
+}

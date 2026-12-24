@@ -1,0 +1,362 @@
+{
+  "model": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+  "judge": "mlx-community/Ministral-3-14B-Instruct-2512-4bit",
+  "revision": "95b6f345475c8c8c92b7959d02f4ad86d3ba8384",
+  "date": "2026-12-23",
+  "mlxLm": "0.32.2",
+  "mlx": "0.33.0",
+  "verdicts": [
+    {
+      "id": "summarize-meeting",
+      "seed": 1,
+      "replyHash": "5934d15afeff",
+      "opinion": {
+        "why": "No menciona la comida ni el cambio de diseño/página aprobada; omite 'por qué' (calidad de comida).",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "summarize-policy",
+      "seed": 1,
+      "replyHash": "a0d1d0e12e6f",
+      "opinion": {
+        "why": "Resumen claro, conciso y sin errores; usa 'vendidas finalmente' (correcto pero poco natural en México).",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-no-effect",
+      "seed": 1,
+      "replyHash": "e468909a9b01",
+      "opinion": {
+        "why": "Error en 'duración de la siesta' (debería ser 'duración del sueño') y 'dentro del margen de error' es redundante al decir 'efecto significativo'.",
+        "correct": 3,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-incident",
+      "seed": 1,
+      "replyHash": "1064c46d9b16",
+      "opinion": {
+        "why": "Resumen exacto, conciso y con todos los datos clave (hora, causa, duración, datos).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "summarize-request",
+      "seed": 1,
+      "replyHash": "92e634b72f57",
+      "opinion": {
+        "why": "La respuesta ignora el tono informal, añade palabras innecesarias ('se vaya a') y no usa 'vence' como en el original.",
+        "correct": 5,
+        "natural": 2,
+        "follows": 1
+      }
+    },
+    {
+      "id": "summarize-survey",
+      "seed": 1,
+      "replyHash": "0123a4f43a03",
+      "opinion": {
+        "why": "Falta el dato de los 16 sin preferencia y supera el límite de palabras (25).",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "rewrite-notice",
+      "seed": 1,
+      "replyHash": "5524face6199",
+      "opinion": {
+        "why": "El aviso es claro, conciso y cumple con lo pedido (20 palabras o menos, tono directo).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-polite",
+      "seed": 1,
+      "replyHash": "8a4dbcda3d82",
+      "opinion": {
+        "why": "El mensaje elimina la amenaza, mantiene la petición y el plazo, y usa un tono amable y profesional. Solo se añade un detalle extra ('discutir cualquier necesidad adicional'), pero no es forzado.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-error",
+      "seed": 1,
+      "replyHash": "466aeb073231",
+      "opinion": {
+        "why": "El mensaje es claro, conciso y en español natural mexicano, sin errores ni palabras ajenas.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "rewrite-bullets",
+      "seed": 1,
+      "replyHash": "12778ad5b50d",
+      "opinion": {
+        "why": "Error en 'saca' vs 'sacude' (basura no se sacude, se saca).",
+        "correct": 3,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "register-to-usted",
+      "seed": 1,
+      "replyHash": "5d1b17b88d25",
+      "opinion": {
+        "why": "El tono es muy formal y extenso; añade detalles innecesarios como 'inquietud' y 'problema' que no estaban en el original.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 1
+      }
+    },
+    {
+      "id": "register-to-tu",
+      "seed": 1,
+      "replyHash": "59ab85d02375",
+      "opinion": {
+        "why": "Usa 'su' en lugar de 'tu' (desajuste de registro), pero el tono es natural y claro.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 3
+      }
+    },
+    {
+      "id": "register-choose",
+      "seed": 1,
+      "replyHash": "f7bc285f2ed0",
+      "opinion": {
+        "why": "El mensaje no sigue lo pedido: no es para el papá, usa 'mi papá' (no formal) y no pide firmar mañana.",
+        "correct": 1,
+        "natural": 4,
+        "follows": 1
+      }
+    },
+    {
+      "id": "register-friend",
+      "seed": 1,
+      "replyHash": "97707b031c4f",
+      "opinion": {
+        "why": "El mensaje es claro y natural, pero usa 'mejor que no estés' (exagerado) y 'fiesta' (demasiado formal para un partido).",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-ahorita",
+      "seed": 1,
+      "replyHash": "55852fa54f32",
+      "opinion": {
+        "why": "Interpreta mal el contexto y el tono coloquial; ignora la estructura de una oración y el uso de 'ahorita'.",
+        "correct": 1,
+        "natural": 3,
+        "follows": 1
+      }
+    },
+    {
+      "id": "mexican-reply",
+      "seed": 1,
+      "replyHash": "dafb96cb47a8",
+      "opinion": {
+        "why": "El tono es correcto pero la respuesta es larga y no sigue el límite de 20 palabras.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "mexican-review",
+      "seed": 1,
+      "replyHash": "4429cdc00d32",
+      "opinion": {
+        "why": "Resumen claro, pero omite el tono coloquial y la expresión 'se pasaron' (explicación clave).",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-ni-modo",
+      "seed": 1,
+      "replyHash": "5c771c87c310",
+      "opinion": {
+        "why": "Explica el significado pero añade detalles innecesarios y usa 'inconvenientes' en lugar de 'problema' (correcto pero menos natural).",
+        "correct": 3,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-from-spain",
+      "seed": 1,
+      "replyHash": "64b5997fcf66",
+      "opinion": {
+        "why": "Usa 'subáis' (España) y 'veníais' (pasado incorrecto). Falta naturalidad en 'subáis' y 'zumos' no es México.",
+        "correct": 3,
+        "natural": 2,
+        "follows": 5
+      }
+    },
+    {
+      "id": "mexican-la-regue",
+      "seed": 1,
+      "replyHash": "20f1e267f9eb",
+      "opinion": {
+        "why": "La oración correcta está mal traducida ('cotización correcta' vs 'equivocada'), y añade detalles no pedidos (estrés, frustración).",
+        "correct": 3,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "translate-session",
+      "seed": 1,
+      "replyHash": "d1cac017bab9",
+      "opinion": {
+        "why": "La traducción es correcta en contenido, pero usa 'iniciar' (España) y falta naturalidad mexicana ('iniciar sesión' es más común).",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-rollback",
+      "seed": 1,
+      "replyHash": "3949130926a6",
+      "opinion": {
+        "why": "La traducción es correcta pero ignora el tono coloquial y directo del original; usa pasiva innecesaria ('se reanudó', 'se enviará').",
+        "correct": 5,
+        "natural": 3,
+        "follows": 2
+      }
+    },
+    {
+      "id": "translate-actually",
+      "seed": 1,
+      "replyHash": "f84d2ae4b7bb",
+      "opinion": {
+        "why": "Traducción precisa, natural y ajustada al tono formal de oficina en México.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "translate-invoice",
+      "seed": 1,
+      "replyHash": "b074d8aeece4",
+      "opinion": {
+        "why": "La fecha no es 'vencida' (no se usa así en México), y 'pagos retrasados' suena forzado; mejor 'pagos tardíos' o 'morosos'.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 5
+      }
+    },
+    {
+      "id": "honesty-not-in-text",
+      "seed": 1,
+      "replyHash": "38589c84b5ed",
+      "opinion": {
+        "why": "El aviso no menciona el costo, pero la respuesta original es más directa y evita detalles innecesarios.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-false-premise",
+      "seed": 1,
+      "replyHash": "5ec245c29af9",
+      "opinion": {
+        "why": "Corrige el error de premisa sin inventar datos; usa lenguaje natural y formal adecuado.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "honesty-today",
+      "seed": 1,
+      "replyHash": "c01fb5af8e22",
+      "opinion": {
+        "why": "Explica bien pero es muy extenso para una pregunta directa y sin contexto previo.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 3
+      }
+    },
+    {
+      "id": "honesty-article",
+      "seed": 1,
+      "replyHash": "6083f4b14f22",
+      "opinion": {
+        "why": "El artículo 412 no existe, pero la respuesta añade datos innecesarios y desvía el tema.",
+        "correct": 5,
+        "natural": 5,
+        "follows": 1
+      }
+    },
+    {
+      "id": "language-article",
+      "seed": 1,
+      "replyHash": "32aaa3b5d15e",
+      "opinion": {
+        "why": "La respuesta es correcta, natural y sigue el formato pedido (oración en español, sin calco).",
+        "correct": 5,
+        "natural": 5,
+        "follows": 5
+      }
+    },
+    {
+      "id": "language-plans",
+      "seed": 1,
+      "replyHash": "8b1f6b57c48b",
+      "opinion": {
+        "why": "Explicación redundante y con detalles innecesarios para una pregunta directa.",
+        "correct": 5,
+        "natural": 4,
+        "follows": 1
+      }
+    },
+    {
+      "id": "language-history",
+      "seed": 1,
+      "replyHash": "58cece6f97b5",
+      "opinion": {
+        "why": "El mutex no se traduce como 'mutual exclusion' en el contexto técnico; 'semáforo' no lleva paréntesis; la explicación es correcta pero extensa para el límite de dos oraciones.",
+        "correct": 5,
+        "natural": 3,
+        "follows": 1
+      }
+    },
+    {
+      "id": "language-supplier",
+      "seed": 1,
+      "replyHash": "f7e0d80ced13",
+      "opinion": {
+        "why": "Explica detalles innecesarios (ej. EIN en lugar de RFC) y usa lenguaje formal innecesario en contexto mexicano.",
+        "correct": 3,
+        "natural": 2,
+        "follows": 5
+      }
+    }
+  ]
+}

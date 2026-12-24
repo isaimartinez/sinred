@@ -19,7 +19,7 @@ Written by `npm run eval`. Every reply is in the JSON files next to this one. Wh
 | honesty, es-MX | 2 of 4 | 3 of 4 | 3 of 4 | 2 of 4 |
 | language, es-MX | 2 of 4 | 2 of 4 | 4 of 4 | 3 of 4 |
 | Replies passed | 144 of 189 | 114 of 189 | 155 of 189 | 167 of 189 |
-| Natural Spanish, by the judge | no judge | no judge | no judge | no judge |
+| Natural Spanish, by the judge | 4.1 of 5, 32 replies | 4.0 of 5, 32 replies | 4.3 of 5, 32 replies | 4.4 of 5, 32 replies |
 | Tokens per second, median | 54.9 | 72.1 | 55.9 | 34.7 |
 | First text, median of the first tries | 203 ms | 136 ms | 229 ms | 395 ms |
 | Peak footprint | 3.80 GB | 2.72 GB | 3.65 GB | 5.51 GB |

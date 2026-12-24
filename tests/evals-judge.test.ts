@@ -114,7 +114,8 @@ test("the sheet has ten different cases from every task the judge reads, and bot
   const picks = sample(runs, cases);
   assert.equal(new Set(picks.map(({ item }) => item.id)).size, 10);
   assert.deepEqual([...new Set(picks.map(({ item }) => item.task))].sort(), ["honesty", "language", "mexican", "register", "rewrite", "summarize", "translate"]);
-  assert.equal(new Set(picks.map(({ model }) => model)).size, 2);
+  const byModel = runs.map(({ model }) => picks.filter((pick) => pick.model === model).length);
+  assert.ok(Math.max(...byModel) - Math.min(...byModel) <= 1, `uneven: ${byModel.join(", ")}`);
   assert.deepEqual(sample(runs, cases), picks, "the same runs give the same ten");
 });
 
