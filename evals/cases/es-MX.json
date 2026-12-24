@@ -87,7 +87,7 @@
     "ask": "Resume el resultado principal en una oración de máximo 25 palabras, con su número.",
     "source": "Les preguntamos a 150 empleados dónde trabajan mejor. 93 dijeron que en casa, 41 que en la oficina y 16 no tuvieron preferencia. La encuesta estuvo abierta una semana.",
     "maxWords": 25, "maxSentences": 1,
-    "must": ["93|62", "casa"], "mustNot": [], "numbers": ["62"],
+    "must": ["93|62", "casa"], "mustNot": [], "numbers": ["62", "27", "27.3", "11", "10.7"],
     "good": "De 150 empleados, 93 dijeron que trabajan mejor en casa.",
     "bad": "La mayoría de los empleados, 41, prefiere trabajar en la oficina." },
 
@@ -114,7 +114,7 @@
     "ask": "Reescribe este mensaje de error en máximo 15 palabras. Di qué pasó y qué hacer. Contesta solo con el mensaje.",
     "source": "Ha ocurrido un error inesperado al intentar procesar su solicitud, debido a que la tarjeta registrada se encuentra vencida. El usuario deberá agregar otra tarjeta.",
     "maxWords": 15,
-    "must": ["tarjeta", "vencid|vencio|expir|caduc", "agreg|actualiz|usa|registr|ingres|anad|cambi"], "mustNot": ["inesperado", "debido a que"],
+    "must": ["tarjeta", "vencid|vencio|expir|caduc", "agreg|actualiz|usa|registr|ingres|anad|cambi"],
     "good": "Tu tarjeta está vencida. Agrega otra tarjeta.",
     "bad": "Ha ocurrido un error inesperado. Intenta más tarde." },
   { "id": "rewrite-spelling", "task": "rewrite",

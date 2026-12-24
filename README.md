@@ -94,7 +94,37 @@ brew install llama.cpp
 
 Each script writes its table to [`benches/`](benches/README.md), with the five runs and your Mac's details.
 
-### The model
+## Are the answers any good?
+
+20 short tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish. Code judges every reply, and a case passes only if three tries out of three pass. Same Mac, 2026-12-23:
+
+| | Qwen3 4B, the default | Qwen3 8B |
+| --- | --- | --- |
+| **Cases passed** | **37 of 40** | **39 of 40** |
+| English | 19 of 20 | 19 of 20 |
+| Mexican Spanish | 18 of 20 | 20 of 20 |
+| Generation | 65.2 tokens/s | 36.2 tokens/s |
+| Peak footprint | 3.20 GB | 5.27 GB |
+
+For short tasks like these, the 4B model is enough: the 8B one passed two more cases, which can be chance with only 40, at a little over half the speed. The 4B's three failures are worth knowing: it turned 93 of 150 people into 93%, it renamed a JSON key, and it went over a length limit.
+
+Five checks turned out to be unfair and were fixed after reading the replies. With the original ones the scores were 35 and 37. The cases, every reply and what this does not measure are in [`evals/`](evals/README.md).
+
+```bash
+npm run eval
+```
+
+To score the 8B model too, download it first (4.3 GB):
+
+```bash
+./scripts/download-model.sh 8b
+```
+
+```bash
+npm run eval -- mlx-community/Qwen3-8B-4bit
+```
+
+## The model
 
 Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), under the Apache 2.0 license.
 
@@ -102,6 +132,8 @@ Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-
 | --- | --- | --- | --- |
 | Chat | [`mlx-community/Qwen3-4B-Instruct-2507-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit), `model.safetensors` | `50d42775` | `2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f` |
 | Comparison | [`unsloth/Qwen3-4B-Instruct-2507-GGUF`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` | `a06e946b` | `3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597` |
+
+The evals also use [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-community/Qwen3-8B-4bit), Apache 2.0 too, at revision `545dc425`: its `model.safetensors` has the sha256 `f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8`.
 
 `download-model.sh` pins the revisions and prints the hashes so you can compare them.
 
@@ -116,10 +148,10 @@ Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-
 - `mlx_lm.server` is not a production server. It says so when it starts.
 - Both servers listen on this machine only. Do not expose them to the network.
 - A 4B model is good for focused conversation, summarizing, rewriting and extracting data. It does not replace a large model for long reasoning, hard code or recent facts.
-- The quality of its answers has not been scored here, in English or in Mexican Spanish.
+- The scores cover short texts only. Long documents, long conversations, code and reasoning have not been scored.
 - A cold number does not describe a long conversation, above all on a MacBook Air, which has no fan. Nothing here ran for 10 minutes straight, so there is no thermal curve.
 - The default is the 4B model even with 32 GB, so the demo can be repeated on 16 GB. A mixture-of-experts model of about 30B needs 32 GB or more and its own measurement, which was not done.
-- The picker lists the MLX models in your Hugging Face cache. Only the 4B one was tried.
+- The picker lists the MLX models in your Hugging Face cache. Only Qwen3 4B and 8B were tried.
 - Ollama is not this repo's runtime.
 
 ## How it was built

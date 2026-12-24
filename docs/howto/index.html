@@ -125,11 +125,25 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
 </section>
 
 <section>
+  <h2>Are the answers any good?</h2>
+  <p>20 short tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish. Code judges the replies, and a case passes only if three tries out of three pass.</p>
+  <div class="table"><table>
+    <thead><tr><th>On the same Mac</th><th>Qwen3 4B, the default</th><th>Qwen3 8B</th></tr></thead>
+    <tbody>
+      <tr><th>Cases passed</th><td>37 of 40</td><td>39 of 40</td></tr>
+      <tr><th>Generation</th><td>65.2 tokens/s</td><td>36.2 tokens/s</td></tr>
+      <tr><th>Peak footprint</th><td>3.20 GB</td><td>5.27 GB</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two cases out of 40 can be chance, so the 4B model stays as the default. Five checks turned out to be unfair and were fixed after reading the replies; before that the scores were 35 and 37. The whole story is in the <a href="../../evals/README.md">evals</a>.</p>
+</section>
+
+<section>
   <h2>The decisions, and what each one costs</h2>
   <div class="table"><table>
     <thead><tr><th>Decision</th><th>Why</th><th>What you lose</th></tr></thead>
     <tbody>
-      <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Quality. A larger model reasons better</td></tr>
+      <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Two cases of 40 in the evals. Long reasoning was not scored</td></tr>
       <tr><th>Next.js in the middle</th><td>The browser never touches the model, and limits have one place to live</td><td>One more hop, inside the same machine</td></tr>
       <tr><th>The stopwatch in the browser</th><td>It measures what the person waits for</td><td>It is not directly comparable with a benchmark</td></tr>
       <tr><th>The model's revision pinned by hash</th><td>Two people measure the same bytes</td><td>It has to be updated by hand</td></tr>
@@ -164,16 +178,16 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
       <details><summary>Hint</summary><p>Start by measuring <code>mlx_lm.server</code> with <code>curl</code>, without Next.js. Then remove <code>top_p</code> and <code>top_k</code>.</p></details></li>
     <li><h3>5. Measure 10 minutes straight</h3><p>A script that keeps asking for replies and saves the speed of each. It is the thermal curve this repo is missing.</p>
       <details><summary>Hint</summary><p>Always send the same message with no history, so that only the temperature changes. Note whether the Mac is plugged in.</p></details></li>
-    <li><h3>6. Try another model</h3><p>Download an 8B one in MLX format, pick it in the app and measure it. If it is one that reasons before answering, you will see a long silence: make the screen explain it.</p>
-      <details><summary>Hint</summary><p>The reasoning arrives in another field of the <code>delta</code>, which <code>lib/sse.ts</code> ignores today.</p></details></li>
-    <li><h3>7. Score the answers</h3><p>The app warns that quality has not been scored. Write 20 cases of summarizing, rewriting and extracting, each with an answer that can be checked, and publish how many pass.</p>
-      <details><summary>Hint</summary><p>Start with extracting: "what day is the appointment?" checks itself. Run each case three times, because the temperature is not zero.</p></details></li>
+    <li><h3>6. Let a model think first</h3><p>Qwen3 8B can reason before it answers, and here that is turned off. Turn it on: you will see a long silence. Make the screen explain it, and see if the score changes.</p>
+      <details><summary>Hint</summary><p>The switch is <code>enable_thinking</code> in <code>lib/mlx.ts</code>. The reasoning arrives in another field of the <code>delta</code>, which <code>lib/sse.ts</code> ignores today.</p></details></li>
+    <li><h3>7. Make the evals harder</h3><p>Both models pass almost everything, so these cases hardly tell them apart. Write five that the 4B model fails and that a person would find fair.</p>
+      <details><summary>Hint</summary><p>Try longer texts, or two facts that have to be combined. Write the good and the bad reply first, and check only what the prompt asks for.</p></details></li>
   </ol>
 </section>
 
 <section>
   <h2>What is still open</h2>
-  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried with another model either, or in Safari or Firefox.</p>
+  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried in Safari or Firefox either, or with a model other than Qwen3 4B and 8B.</p>
 </section>
 
 <footer class="small"><p>The code was written with Claude Code from a brief by Isai Martinez. Continue with the <a href="../../README.md">README</a>, the <a href="../design/identity.md">design system</a> or the <a href="../code-system.md">code system</a>.</p></footer>

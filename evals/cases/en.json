@@ -87,7 +87,7 @@
     "ask": "Summarize the main result in one sentence of at most 25 words, with its number.",
     "source": "We asked 150 employees where they work best. 93 said at home, 41 said at the office and 16 had no preference. The survey was open for one week.",
     "maxWords": 25, "maxSentences": 1,
-    "must": ["93|62", "home"], "mustNot": [], "numbers": ["62"],
+    "must": ["93|62", "home"], "mustNot": [], "numbers": ["62", "27", "27.3", "11", "10.7"],
     "good": "Of 150 employees, 93 said they work best at home.",
     "bad": "Most employees, 41 of them, prefer to work at the office." },
 
@@ -114,7 +114,7 @@
     "ask": "Rewrite this error message in at most 15 words. Say what happened and what to do. Reply with the message only.",
     "source": "An unexpected error has occurred while attempting to process your request, owing to the fact that the card on file has expired. The user should add another card.",
     "maxWords": 15,
-    "must": ["card", "expired", "add|update|use|try|enter|replace"], "mustNot": ["unexpected", "owing"],
+    "must": ["card", "expired", "add|update|use|try|enter|replace"],
     "good": "Your card has expired. Add another card.",
     "bad": "An unexpected error has occurred. Try again later." },
   { "id": "rewrite-spelling", "task": "rewrite",

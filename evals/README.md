@@ -30,13 +30,20 @@ Each case also carries a reply that must pass and one that must fail. `tests/eva
 
 ## What the score does not say
 
-- Whether a text reads well. A stiff or slightly rude rewrite can pass: in the first run, a message that still opened with "your report is late again", in Spanish, counted as polite.
+- Whether every detail is true. An invented number is caught, but an invented reason is not: one passing reply added "as the deadline is approaching", which the text never said.
+- Whether a text reads well. A stiff or slightly rude rewrite can pass: both models have a passing "polite" message that still opens with "your report is late again".
 - Whether the Spanish sounds Mexican. One reply used a verb form from Argentina and passed.
 - Anything about long documents, long conversations, code or reasoning. Every text here is a short paragraph.
 - Much about small differences. With 40 cases, one or two of them between two models can be chance.
 
 ## When a check is wrong
 
-The cases were committed before any model ran. Reading every reply of the first run then showed three checks that failed good answers: a correct percentage, a word for "interruption" that was missing from the list, and a word limit the prompt never mentioned. They were fixed for every model, the replies were kept, and the 4B model went from 35 to 37 cases.
+The cases were committed before any model ran. Reading every reply then showed five checks that failed good answers:
+
+- Two correct percentages, 62% and 27%, were called invented numbers.
+- A Spanish word for "interruption" was missing from the list.
+- A word limit, and a ban on the word "unexpected", were never mentioned in the prompt.
+
+Each fix applies to both models, and the replies were kept. **The 4B model went from 35 to 37 and the 8B one from 37 to 39.** The fixes were made after seeing the replies, so take the scores with that in mind.
 
 `npm run eval:judge` judges the saved replies again without running a model. The replies that changed are tests now.

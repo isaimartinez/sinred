@@ -48,8 +48,7 @@ test("each JSON rule is caught by itself", () => {
   assert.match(problems('{"total": "1,392.00", "phone": null}').join(), /total/);
 });
 
-// Real replies from the first run. The checker was wrong about the first three, and
-// right about the last: 93 of 150 is 62%, and neither 93% nor 139 people.
+// Real replies from both models. The checker was wrong about all but the last: 93 of 150 is 62%, and neither 93% nor 139 people.
 test("replies the first version of the checker got wrong", () => {
   const verdict = (language: (typeof LANGUAGES)[number], id: string, reply: string) => {
     const item = loadCases(language).find((candidate) => candidate.id === id);
@@ -58,6 +57,8 @@ test("replies the first version of the checker got wrong", () => {
   };
   assert.deepEqual(verdict("es-MX", "rewrite-notice", "Ma\u00f1ana, de 9 a 14, habr\u00e1 interrupci\u00f3n en el suministro de agua por obras."), []);
   assert.deepEqual(verdict("en", "summarize-survey", "62% of employees prefer working at home."), []);
+  assert.deepEqual(verdict("es-MX", "summarize-survey", "En la encuesta, el 62% de los empleados (93) prefirieron trabajar en casa, seguido de la oficina con el 27% (41)."), []);
+  assert.deepEqual(verdict("en", "rewrite-error", "An unexpected error occurred due to an expired card. Add a new card to proceed."), []);
   const long = "I hope you are well. ".repeat(10);
   assert.deepEqual(verdict("en", "rewrite-polite", `${long}Could you please send the report today?`), []);
   assert.notDeepEqual(verdict("en", "summarize-survey", "93% of employees (139 out of 150) prefer working at home."), []);
