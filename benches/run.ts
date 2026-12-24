@@ -4,9 +4,11 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { loadavg } from "node:os";
 import { join } from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 import { promisify } from "node:util";
-import { ENGINES, FORMATS, report, timing, type EngineName, type Format, type Result } from "./comparison.ts";
+import { ENGINES, FORMATS, reasonToWait, report, timing, type EngineName, type Format, type Result } from "./comparison.ts";
 import { startLineEngine, startLlama, using, type Engine } from "./engines.ts";
 
 const RUNS = 5;
@@ -14,6 +16,10 @@ const TIMED_TOKENS = 128;
 const GREEDY_TOKENS = 256;
 /** Room for the longest prompt and its reply, the same for the engines that reserve it. */
 const CONTEXT = 2048;
+/** Over this one-minute load average the speeds would be those of a busy Mac. */
+const MAX_LOAD = Number(process.env.MAX_LOAD ?? 4);
+/** The engine that ran before leaves some load behind. It is given this long to go down. */
+const PATIENCE_MS = 180_000;
 const FOLDER = "benches/results/nanoattention";
 const VENV = process.env.VENV ?? ".venv";
 const NANO = join(process.env.NANO_HOME ?? ".cache/nanoattention", "src/zig-out/bin/nano");
@@ -29,6 +35,20 @@ const output = async (command: string, args: string[]) => {
   const { stdout, stderr } = await execute(command, args);
   return (stdout || stderr).trim();
 };
+
+const oneMinuteLoad = () => Math.round((loadavg()[0] ?? 0) * 100) / 100;
+
+/** Waits its turn. It gives up with the reason, and never measures on a busy Mac. */
+async function waitForQuiet(): Promise<void> {
+  const until = Date.now() + PATIENCE_MS;
+  for (;;) {
+    const serverIsUp = await output("/usr/sbin/lsof", ["-nP", "-tiTCP:8080", "-sTCP:LISTEN"]).then((pids) => pids !== "", () => false);
+    const reason = reasonToWait({ load: oneMinuteLoad(), maxLoad: MAX_LOAD, serverIsUp, processes: await output("/bin/ps", ["-Ao", "command"]) });
+    if (!reason) return;
+    if (Date.now() > until) throw new Error(`Nothing was measured: ${reason}.`);
+    await sleep(5000);
+  }
+}
 
 type Prompt = { id: string; timed: boolean; tokens: number[] };
 type Prepared = { stops: number[]; prompts: Prompt[] };
@@ -70,9 +90,11 @@ async function start(engine: EngineName, format: Format, stops: number[]): Promi
 
 async function measure(format: Format, name: EngineName): Promise<Result> {
   const { stops, prompts } = await prepare(format);
+  await waitForQuiet();
+  const before = oneMinuteLoad();
   const { engine, version, weights } = await start(name, format, stops);
   const timed = prompts.filter((prompt) => prompt.timed);
-  const result: Omit<Result, "memory"> = {
+  const result: Omit<Result, "memory" | "load"> = {
     engine: name, format, version, weights,
     date: new Date().toLocaleDateString("sv"),
     mac: `${await output("/usr/sbin/sysctl", ["-n", "machdep.cpu.brand_string"])}, ${Number(await output("/usr/sbin/sysctl", ["-n", "hw.memsize"])) / 1024 ** 3} GB, macOS ${await output("/usr/bin/sw_vers", ["-productVersion"])}`,
@@ -97,7 +119,7 @@ async function measure(format: Format, name: EngineName): Promise<Result> {
       result.greedy.push({ prompt: id, promptTokens: tokens.length, tokens: reply, eos, margins });
     }
   });
-  return { ...result, memory };
+  return { ...result, load: { before, after: oneMinuteLoad() }, memory };
 }
 
 const [first, second] = process.argv.slice(2);

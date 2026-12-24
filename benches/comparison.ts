@@ -14,6 +14,8 @@ export type Result = {
   weights: string;
   date: string;
   mac: string;
+  /** The one-minute load average just before the first run and just after the last. */
+  load: { before: number; after: number };
   memory: Memory;
   timed: { prompt: string; promptTokens: number; runs: TimedRun[] }[];
   greedy: { prompt: string; promptTokens: number; tokens: number[]; eos: boolean; margins: number[] }[];
@@ -51,6 +53,15 @@ export function firstDifference(a: number[], b: number[]): number | null {
 const NAMES: Record<EngineName, string> = { mlx: "MLX", llama: "llama.cpp", nano: "nanoattention" };
 const PAIRS: [EngineName, EngineName][] = [["nano", "mlx"], ["nano", "llama"], ["llama", "mlx"]];
 const gigabytes = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(2)} GB`;
+
+/** What would spoil a run, or null: the chat's server, the evals, or a Mac busy with something else. */
+export function reasonToWait(state: { load: number; maxLoad: number; serverIsUp: boolean; processes: string }): string | null {
+  if (state.serverIsUp) return "a model server is listening on 127.0.0.1:8080";
+  const evals = /node .*evals\/(run|judge)\.ts/.exec(state.processes);
+  if (evals) return `${evals[0]} is running`;
+  if (state.load > state.maxLoad) return `the load average is ${state.load.toFixed(1)}, over ${state.maxLoad}`;
+  return null;
+}
 
 /** One cell per pair of engines and prompt: "256, all the same" or "first at 41 of 256". */
 export function agreement(a: Result, b: Result, prompt: string): { at: number | null; length: number } {
@@ -93,6 +104,7 @@ export function report(results: Result[]): string {
       `| Peak footprint | ${present.map(({ memory }) => gigabytes(memory.footprintPeakBytes)).join(" | ")} |`,
       `| Peak resident memory (RSS) | ${present.map(({ memory }) => gigabytes(memory.rssPeakBytes)).join(" | ")} |`,
       `| Timed runs with the same tokens as the first | ${present.map((result) => { const { same, known } = repeats(result); return `${same} of ${known}`; }).join(" | ")} |`,
+      `| Load average, before and after | ${present.map(({ load }) => `${load.before.toFixed(1)} and ${load.after.toFixed(1)}`).join(" | ")} |`,
       `| Weights | ${present.map(({ weights }) => `\`${weights}\``).join(" | ")} |`,
       `| Version | ${present.map(({ version }) => version).join(" | ")} |`,
       "", `${sample.mac}. ${[...new Set(present.map(({ date }) => date))].join(", ")}. Medians of ${sample.timed[0]?.runs.length ?? 0} runs.`,

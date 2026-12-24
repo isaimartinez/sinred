@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { agreement, firstDifference, median, repeats, report, timing, type EngineName, type Result } from "../benches/comparison.ts";
+import { agreement, firstDifference, median, reasonToWait, repeats, report, timing, type EngineName, type Result } from "../benches/comparison.ts";
 import { parseTime, startLineEngine, startLlama, using } from "../benches/engines.ts";
 
 const STOP = 9;
@@ -15,6 +15,7 @@ function result(engine: EngineName, tokens: number[], change: Partial<Result> = 
   const run = { firstTokenMs: 100, tokensPerSecond: 40, count: 3, tokens: [1, 2, 3] };
   return {
     engine, format: "bf16", version: "1", weights: `w-${engine}`, date: "2026-12-23", mac: "Apple M2 Pro",
+    load: { before: 1.5, after: 2.25 },
     memory: { footprintPeakBytes: 1024 ** 3, rssPeakBytes: 2 * 1024 ** 3 },
     timed: [{ prompt: "short", promptTokens: 20, runs: [run, run, { ...run, tokensPerSecond: 90 }] }],
     greedy: [{ prompt: "short", promptTokens: 20, tokens, eos: false, margins: engine === "mlx" ? [5, 0.01, 3] : [] }],
@@ -56,8 +57,17 @@ test("a run whose ids are not all known is left out, not counted as the same", (
 test("the page gives medians, the first difference with its margin, and what is missing", () => {
   const page = report([result("mlx", [1, 2, 3]), result("nano", [1, 5, 3])]);
   assert.match(page, /Generation, 20-token prompt \| 40\.0 tokens\/s \| 40\.0 tokens\/s/);
+  assert.match(page, /Load average, before and after \| 1\.5 and 2\.3 \|/);
   assert.match(page, /\| short \| \*\*1\*\* of 3 \(margin 0\.010\) \| not measured \| not measured \|/);
   assert.match(report([result("mlx", [1, 2]), result("nano", [1, 2])]), /none in 2/);
+});
+
+test("nothing is measured next to a server, the evals or other work", () => {
+  const quiet = { load: 2, maxLoad: 4, serverIsUp: false, processes: "node benches/run.ts bf16 mlx\nnode server.js" };
+  assert.equal(reasonToWait(quiet), null);
+  assert.match(reasonToWait({ ...quiet, serverIsUp: true }) ?? "", /8080/);
+  assert.match(reasonToWait({ ...quiet, processes: "/opt/node/bin/node evals/judge.ts a" }) ?? "", /judge\.ts is running/);
+  assert.match(reasonToWait({ ...quiet, load: 36.97 }) ?? "", /37\.0, over 4/);
 });
 
 test("the peaks are read from /usr/bin/time, and a report without them is an error", () => {
