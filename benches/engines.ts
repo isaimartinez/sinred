@@ -64,11 +64,15 @@ function launch(command: string[], env: Record<string, string> = {}) {
   return { child, ended, failed };
 }
 
-type Line = { ready?: true; delta?: number; tokens?: number[]; eos?: boolean; margins?: number[]; ids?: number[]; texts?: string[] };
+/** What MLX makes of a reply, step by step: its own first choice, how far behind it the reply's token was, and how many tokens shared the first place. */
+export type Followed = { choices: number[]; gaps: number[]; tied: number[] };
+
+type Line = Partial<Followed> & { ready?: true; delta?: number; tokens?: number[]; eos?: boolean; margins?: number[]; ids?: number[]; texts?: string[] };
 
 export type LineEngine = Engine & {
   encode(text: string): Promise<number[]>;
   decode(ids: number[][]): Promise<string[]>;
+  follow(tokens: number[], reply: number[]): Promise<Followed>;
 };
 
 /** nano and the MLX worker: a request per line in, a line per token out. */
@@ -108,6 +112,12 @@ export async function startLineEngine(command: string[], options: { stops: numbe
     async decode(ids) {
       send({ decode: ids });
       return (await next()).texts ?? [];
+    },
+    async follow(tokens, reply) {
+      send({ id: ++id, tokens, follow: reply });
+      const { choices, gaps, tied } = await next();
+      if (!choices || !gaps || !tied || choices.length !== reply.length) throw new Error("the reply was not followed to its end");
+      return { choices, gaps, tied };
     },
     async stop() {
       child.stdin.end();

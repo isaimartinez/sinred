@@ -96,6 +96,19 @@ brew install llama.cpp
 
 Each script writes its table to [`benches/`](benches/README.md), with the five runs and your Mac's details.
 
+### A third engine: nanoattention
+
+[nanoattention](https://github.com/justrach/nanoattention) is an engine written in Zig and Metal, under the MIT license. It cannot run the chat's model, so the three engines ran another one: Nanbeige4.3-3B in 4 bits. Same Mac, 2026-12-23, median of five runs with a 549-token prompt and 128 generated tokens:
+
+| | MLX | llama.cpp | nanoattention 0.3.91 |
+| --- | --- | --- | --- |
+| Generation | 33.3 tokens/s | 31.0 tokens/s | 15.4 tokens/s |
+| First token | 2488 ms | 2065 ms | 3206 ms |
+
+llama.cpp reads another quantization of the model. MLX and nanoattention read the same file, and with greedy decoding their replies were **not** identical: all four parted within the first 100 tokens. Each time, the two tokens were exactly tied in MLX. The short prompt, the memory and every difference are in [`benches/nanoattention.md`](benches/nanoattention.md).
+
+**It is only a benchmark, not a backend of the app.** The `nano` program has no HTTP server. Its repository has Python servers for three other models, and none of them runs the chat's model or this one. On this Mac it was also the slowest of the three.
+
 ## Are the answers any good?
 
 63 short cases: 20 tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish, and 23 more only in Spanish. Code judges every reply, and a case passes only if three tries out of three pass. MacBook Pro M2 Pro, 32 GB, 2026-12-23:

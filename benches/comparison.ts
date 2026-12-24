@@ -1,5 +1,5 @@
 // Pure: the arithmetic of the comparison and the page it writes. It runs nothing.
-import type { Generation, Memory } from "./engines.ts";
+import type { Followed, Generation, Memory } from "./engines.ts";
 
 export const FORMATS = ["bf16", "4bit"] as const;
 export const ENGINES = ["mlx", "llama", "nano"] as const;
@@ -20,6 +20,16 @@ export type Result = {
   timed: { prompt: string; promptTokens: number; runs: TimedRun[] }[];
   greedy: { prompt: string; promptTokens: number; tokens: number[]; eos: boolean; margins: number[] }[];
 };
+
+/** Each engine's greedy replies, written again by MLX. The reply is kept to check that it is still the published one. */
+export type Follow = { format: Format; replies: ({ engine: EngineName; prompt: string; tokens: number[] } & Followed)[] };
+
+/** How many tokens were MLX's first choice, how many had exactly the same score as it, and how many had less. */
+export function verdicts({ tokens, choices, gaps }: { tokens: number[] } & Followed): { first: number; tied: number; behind: number } {
+  const first = tokens.filter((token, i) => token === choices[i]).length;
+  const tied = tokens.filter((token, i) => token !== choices[i] && gaps[i] === 0).length;
+  return { first, tied, behind: tokens.length - first - tied };
+}
 
 export function median(values: number[]): number {
   const sorted = values.toSorted((a, b) => a - b);
@@ -85,7 +95,26 @@ export function repeats(result: Result): { same: number; known: number } {
   return { same, known };
 }
 
-export function report(results: Result[]): string {
+function followed(results: Result[], follow: Follow): string[] {
+  const lines = ["", "MLX was then made to write each reply, to see what it would have chosen at every step:", "", "| Reply of | MLX's first choice | Tied with it | Behind it |", "| --- | --- | --- | --- |"];
+  for (const engine of ENGINES) {
+    const total = { first: 0, tied: 0, behind: 0 };
+    const replies = follow.replies.filter((reply) => reply.engine === engine);
+    if (!replies.length) continue;
+    for (const reply of replies) {
+      const published = results.find((result) => result.engine === engine && result.format === follow.format)?.greedy.find(({ prompt }) => prompt === reply.prompt);
+      if (!published || firstDifference(published.tokens, reply.tokens) !== null) throw new Error(`"${reply.prompt}" of ${engine} was measured again and not followed again`);
+      const { first, tied, behind } = verdicts(reply);
+      total.first += first;
+      total.tied += tied;
+      total.behind += behind;
+    }
+    lines.push(`| ${NAMES[engine]}${engine === "mlx" ? ", as a control" : ""} | ${total.first} | ${total.tied} | ${total.behind} |`);
+  }
+  return lines;
+}
+
+export function report(results: Result[], follows: Follow[] = []): string {
   const find = (format: Format, engine: EngineName) => results.find((result) => result.format === format && result.engine === engine);
   const lines = ["# nanoattention against MLX and llama.cpp", "", "Written by `scripts/bench-nanoattention.sh`. The runs and the token ids are in [`results/nanoattention/`](results/nanoattention/)."];
   for (const format of FORMATS) {
@@ -122,6 +151,8 @@ export function report(results: Result[]): string {
       });
       lines.push(`| ${prompt} | ${cells.join(" | ")} |`);
     }
+    const follow = follows.find((entry) => entry.format === format);
+    if (follow) lines.push(...followed(results, follow));
   }
   lines.push("", "The margin is how far MLX's first choice was ahead of its second at that position, in log-probability. Close to 0, rounding is enough to change the token. After the first difference each engine is continuing a different text, so later tokens are not compared.", "");
   return lines.join("\n");

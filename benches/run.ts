@@ -1,14 +1,15 @@
 // Measures one engine with one format and saves the raw result.
 // Usage: node benches/run.ts <bf16|4bit> <mlx|llama|nano>
+//        node benches/run.ts <bf16|4bit> follow   (MLX goes over the replies of all)
 //        node benches/run.ts report
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { loadavg } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { promisify } from "node:util";
-import { ENGINES, FORMATS, reasonToWait, report, timing, type EngineName, type Format, type Result } from "./comparison.ts";
+import { ENGINES, FORMATS, reasonToWait, report, timing, type EngineName, type Follow, type Format, type Result } from "./comparison.ts";
 import { startLineEngine, startLlama, using, type Engine } from "./engines.ts";
 
 const RUNS = 5;
@@ -19,7 +20,7 @@ const CONTEXT = 2048;
 /** Over this one-minute load average the speeds would be those of a busy Mac. */
 const MAX_LOAD = Number(process.env.MAX_LOAD ?? 4);
 /** The engine that ran before leaves some load behind. It is given this long to go down. */
-const PATIENCE_MS = 180_000;
+const PATIENCE_MS = Number(process.env.PATIENCE_MINUTES ?? 3) * 60_000;
 const FOLDER = "benches/results/nanoattention";
 const VENV = process.env.VENV ?? ".venv";
 const NANO = join(process.env.NANO_HOME ?? ".cache/nanoattention", "src/zig-out/bin/nano");
@@ -39,11 +40,11 @@ const output = async (command: string, args: string[]) => {
 const oneMinuteLoad = () => Math.round((loadavg()[0] ?? 0) * 100) / 100;
 
 /** Waits its turn. It gives up with the reason, and never measures on a busy Mac. */
-async function waitForQuiet(): Promise<void> {
+async function waitForQuiet(maxLoad = MAX_LOAD): Promise<void> {
   const until = Date.now() + PATIENCE_MS;
   for (;;) {
     const serverIsUp = await output("/usr/sbin/lsof", ["-nP", "-tiTCP:8080", "-sTCP:LISTEN"]).then((pids) => pids !== "", () => false);
-    const reason = reasonToWait({ load: oneMinuteLoad(), maxLoad: MAX_LOAD, serverIsUp, processes: await output("/bin/ps", ["-Ao", "command"]) });
+    const reason = reasonToWait({ load: oneMinuteLoad(), maxLoad, serverIsUp, processes: await output("/bin/ps", ["-Ao", "command"]) });
     if (!reason) return;
     if (Date.now() > until) throw new Error(`Nothing was measured: ${reason}.`);
     await sleep(5000);
@@ -122,16 +123,39 @@ async function measure(format: Format, name: EngineName): Promise<Result> {
   return { ...result, load: { before, after: oneMinuteLoad() }, memory };
 }
 
+const readJson = async <T>(name: string) => JSON.parse(await readFile(join(FOLDER, name), "utf8")) as T;
+/** What has been saved so far, of every engine or of every follow-up. */
+async function saved<T>(names: readonly string[], formats: readonly Format[] = FORMATS): Promise<T[]> {
+  const files = formats.flatMap((format) => names.map((name) => `${format}-${name}.json`));
+  return Promise.all(files.filter((file) => existsSync(join(FOLDER, file))).map((file) => readJson<T>(file)));
+}
+
+/** Nothing is timed here, so a busy Mac does not matter. A second model in memory does. */
+async function follow(format: Format): Promise<Follow> {
+  const { stops, prompts } = await prepare(format);
+  const results = await saved<Result>(ENGINES, [format]);
+  await waitForQuiet(Infinity);
+  const replies: Follow["replies"] = [];
+  await using(await startMlx(format, stops), async (worker) => {
+    for (const { engine, greedy } of results) {
+      for (const { prompt, tokens } of greedy) {
+        const asked = prompts.find(({ id }) => id === prompt)?.tokens;
+        if (!asked) throw new Error(`"${prompt}" is no longer in the prompts`);
+        replies.push({ engine, prompt, tokens, ...(await worker.follow(asked, tokens)) });
+      }
+    }
+  });
+  return { format, replies };
+}
+
 const [first, second] = process.argv.slice(2);
 if (first === "report") {
-  const files = (await readdir(FOLDER)).filter((file) => /^(bf16|4bit)-/.test(file)).sort();
-  const results = await Promise.all(files.map(async (file) => JSON.parse(await readFile(join(FOLDER, file), "utf8")) as Result));
-  await writeFile("benches/nanoattention.md", report(results));
+  await writeFile("benches/nanoattention.md", report(await saved<Result>(ENGINES), await saved<Follow>(["follow"])));
   console.log("Written to benches/nanoattention.md");
 } else {
   const format = FORMATS.find((value) => value === first);
   const engine = ENGINES.find((value) => value === second);
-  if (!format || !engine) throw new Error(`Usage: node benches/run.ts <${FORMATS.join("|")}> <${ENGINES.join("|")}>, or report`);
-  const result = await measure(format, engine);
-  await writeFile(`${FOLDER}/${format}-${engine}.json`, `${JSON.stringify(result)}\n`);
+  if (!format || (!engine && second !== "follow")) throw new Error(`Usage: node benches/run.ts <${FORMATS.join("|")}> <${ENGINES.join("|")}|follow>, or report`);
+  const result = engine ? await measure(format, engine) : await follow(format);
+  await writeFile(`${FOLDER}/${format}-${second}.json`, `${JSON.stringify(result)}\n`);
 }

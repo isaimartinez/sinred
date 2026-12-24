@@ -26,5 +26,6 @@ for format in "${formats[@]}"; do
   for engine in "${engines[@]}"; do
     node benches/run.ts "$format" "$engine"
   done
+  node benches/run.ts "$format" follow
 done
 node benches/run.ts report

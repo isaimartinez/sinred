@@ -2,7 +2,8 @@
 
 One JSON object per line. {"id", "tokens", "max_tokens", "margins"} answers with a
 {"id", "delta"} line per token and then {"id", "tokens", "eos", "margins"}.
-{"encode": text} answers with the ids of the chat prompt, and {"decode": [[ids]]} with text.
+{"id", "tokens", "follow": [ids]} makes the model write that reply and answers with what it
+would have chosen at each step. {"encode": text} answers with the ids of the chat prompt, and {"decode": [[ids]]} with text.
 """
 
 import json
@@ -35,6 +36,20 @@ def generate(model, stops, request):
     say({"id": request["id"], "tokens": tokens, "eos": eos, "margins": margins})
 
 
+def follow(model, request):
+    """The same path as generate(), but the reply is given: so its own reply must come back whole."""
+    reply = request["follow"]
+    given = iter(reply)
+    choices, gaps, tied = [], [], []
+    steps = generate_step(mx.array(request["tokens"]), model, max_tokens=len(reply), sampler=lambda _: mx.array([next(given, 0)]))
+    for token, logprobs in steps:
+        best = mx.max(logprobs)
+        choices.append(int(mx.argmax(logprobs)))
+        gaps.append(round(float(best) - float(logprobs[int(token)]), 4))
+        tied.append(int(mx.sum(logprobs == best)))
+    say({"id": request["id"], "choices": choices, "gaps": gaps, "tied": tied})
+
+
 def main():
     # Without this, a config that names its own code asks on standard input whether to run it.
     model, tokenizer = load(sys.argv[1], tokenizer_config={"trust_remote_code": False})
@@ -51,6 +66,8 @@ def main():
                 say({"ids": list(ids)})
             elif "decode" in request:
                 say({"texts": [tokenizer.decode(ids) for ids in request["decode"]]})
+            elif "follow" in request:
+                follow(model, request)
             else:
                 generate(model, stops, request)
 

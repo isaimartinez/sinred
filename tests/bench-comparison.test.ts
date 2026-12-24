@@ -4,7 +4,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { agreement, firstDifference, median, reasonToWait, repeats, report, timing, type EngineName, type Result } from "../benches/comparison.ts";
+import { agreement, firstDifference, median, reasonToWait, repeats, report, timing, verdicts, type EngineName, type Result } from "../benches/comparison.ts";
 import { parseTime, startLineEngine, startLlama, using } from "../benches/engines.ts";
 
 const STOP = 9;
@@ -22,6 +22,18 @@ function result(engine: EngineName, tokens: number[], change: Partial<Result> = 
     ...change,
   };
 }
+
+test("a tie with MLX's first choice is not a token that was behind it", () => {
+  const reply = { tokens: [1, 5, 3], choices: [1, 2, 4], gaps: [0, 0, 0.25], tied: [1, 2, 1] };
+  assert.deepEqual(verdicts(reply), { first: 1, tied: 1, behind: 1 });
+  const page = report([result("nano", [1, 5, 3])], [{ format: "bf16", replies: [{ engine: "nano", prompt: "short", ...reply }] }]);
+  assert.match(page, /\| nanoattention \| 1 \| 1 \| 1 \|/);
+});
+
+test("a follow-up of a reply that has since changed is not published", () => {
+  const old = { engine: "nano" as const, prompt: "short", tokens: [1, 5, 4], choices: [1, 5, 4], gaps: [0, 0, 0], tied: [1, 1, 1] };
+  assert.throws(() => report([result("nano", [1, 5, 3])], [{ format: "bf16", replies: [old] }]), /not followed again/);
+});
 
 test("the median holds with an odd, an even and an empty list", () => {
   assert.equal(median([3, 1, 100]), 3);
