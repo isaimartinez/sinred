@@ -26,7 +26,7 @@ A local Next.js chat on top of `mlx_lm.server`. Start every session by reading t
 - Colors are written only in the `:root` block of `app/globals.css`. The contrast test reads that block.
 - `lib/mlx.ts` is the only door to the model, and `lib/mac.ts` the only one that reads processes.
 - Every state has its screen: empty, no server, no model, writing, stopped and failed.
-- Commits follow Conventional Commits: `feat:`, `fix:`, `docs:`.
+- Commits follow Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `ci:`. Changes go in small pull requests, and `main` only gets what passes the gate.
 - When something goes wrong, add it to `docs/agent-log.md` with the rule it leaves.
 
 ## Commands
@@ -36,5 +36,3 @@ npm run dev          # the app, at http://127.0.0.1:4317
 ./scripts/serve.sh   # the model, at http://127.0.0.1:8080
 ./scripts/gate.sh    # every check
 ```
-
-Use the repository owner's GitHub account for one command at a time: `GH_TOKEN=$(gh auth token --user isaimartinez) gh ...`. Do not switch accounts.

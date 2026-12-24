@@ -1,5 +1,7 @@
 # Sinred
 
+[![gate](https://github.com/isaimartinez/sinred/actions/workflows/gate.yml/badge.svg)](https://github.com/isaimartinez/sinred/actions/workflows/gate.yml)
+
 A Next.js chat that talks only to a language model running on your Mac, with [MLX](https://github.com/ml-explore/mlx). Every reply shows its speed, its wait and its memory. There is no cloud API and there are no keys. The name is Spanish for "no network".
 
 <img src="docs/howto/img/screen.jpg" alt="The app with two replies. Under each one, a bar separates waiting time from writing time. On the right: speed, time to first text and memory." width="820">
@@ -130,7 +132,7 @@ Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-
 | What went wrong, and the rule each mistake left | [docs/agent-log.md](docs/agent-log.md) |
 | The rules for working here with agents | [CLAUDE.md](CLAUDE.md) |
 
-`./scripts/gate.sh` runs every check. The code was written with Claude Code from a brief by Isai Martinez.
+`./scripts/gate.sh` runs every check, and GitHub runs it on each pull request. The code was written with Claude Code from a brief by Isai Martinez.
 
 ## Licenses
 
