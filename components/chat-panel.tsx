@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from "react";
-import { formatMs, formatRate, formatSeconds } from "@/lib/metrics";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { Chevron, ReplyMetrics } from "@/components/reply-metrics";
 import scores from "@/lib/scores.json";
 import { toBlocks, toSpans } from "@/lib/text";
 import type { ApiError, Health } from "@/lib/types";
@@ -12,20 +12,20 @@ type Props = {
   health: Health | null;
   model: string;
   healthError: ApiError | null;
-  selected: number | null;
-  onSelect: (id: number) => void;
+  onModel: (id: string) => void;
   onSend: (text: string) => void;
   onStop: () => void;
   onRetry: () => void;
 };
 
 export function ChatPanel(props: Props) {
-  const { turns, busy, health, model, healthError, selected, onSelect, onSend, onStop, onRetry } = props;
+  const { turns, busy, health, model, healthError, onModel, onSend, onStop, onRetry } = props;
   const [draft, setDraft] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
   const now = useNow(busy);
   const ready = health?.status === "ready";
+  const models = health?.models ?? [];
 
   // Follows new text, unless the person has scrolled up to read.
   useEffect(() => {
@@ -80,12 +80,11 @@ export function ChatPanel(props: Props) {
             {turn.cutShort && <p className="small">The reply reached the token limit and was cut here.</p>}
             {turn.state === "stopped" && <p className="small">You stopped this reply.</p>}
             {(turn.metrics || turn.state === "waiting" || turn.state === "writing") && (
-              <Trace
+              <ReplyMetrics
                 turn={turn}
                 total={elapsed(turn)}
                 longest={longest}
-                pressed={selected === turn.id}
-                onSelect={() => onSelect(turn.id)}
+                quantization={models.find(({ id }) => id === turn.model)?.quantization ?? null}
               />
             )}
           </article>
@@ -102,13 +101,22 @@ export function ChatPanel(props: Props) {
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={onKeyDown}
         />
+        <label className="picker">
+          <span className="visually-hidden">Model</span>
+          <select value={model} disabled={busy || !ready} onChange={(event) => onModel(event.target.value)}>
+            {(models.length > 0 ? models.map(({ id }) => id) : [model]).map((id) => (
+              <option key={id} value={id}>{id.split("/").at(-1)}</option>
+            ))}
+          </select>
+          <Chevron />
+        </label>
         {busy ? (
           <button type="button" className="main" onClick={onStop}>Stop</button>
         ) : (
           <button type="submit" className="main" disabled={!ready || draft.trim() === ""}>Send</button>
         )}
-        <p className="small">{scoreNote(model)}</p>
       </form>
+      <p className="small score">{scoreNote(model)}</p>
     </main>
   );
 }
@@ -129,34 +137,6 @@ function useNow(running: boolean): number {
     return () => clearInterval(timer);
   }, [running]);
   return now;
-}
-
-type TraceProps = { turn: Turn; total: number; longest: number; pressed: boolean; onSelect: () => void };
-
-/** The app's signature: how long you waited and how long it wrote, on one scale. */
-function Trace({ turn, total, longest, pressed, onSelect }: TraceProps) {
-  const wait = Math.min(turn.firstTextAt === null ? total : turn.firstTextAt - turn.sentAt, total);
-  const { metrics } = turn;
-  const size = (ms: number) => ({ "--share": ms / longest }) as CSSProperties;
-  return (
-    <button type="button" className="trace" aria-pressed={pressed} onClick={onSelect} disabled={!metrics}>
-      <span className="strip" aria-hidden="true">
-        <i className="wait" style={size(wait)} />
-        <i className="write" style={size(total - wait)} />
-      </span>
-      <span className="reading">
-        {metrics ? (
-          <>
-            {metrics.firstTextMs !== null && <span>Waited {formatMs(metrics.firstTextMs)}</span>}
-            <span>{formatSeconds(metrics.totalMs)} in total</span>
-            {metrics.tokensPerSecond !== null && <span>{formatRate(metrics.tokensPerSecond)} tokens/s</span>}
-          </>
-        ) : (
-          <span>{turn.state === "waiting" ? "Reading the message" : "Writing"}</span>
-        )}
-      </span>
-    </button>
-  );
 }
 
 function Answer({ text }: { text: string }) {

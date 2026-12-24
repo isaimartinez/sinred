@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 // The font comes from node_modules, not from Google, so the app also opens offline.
-import "@fontsource-variable/bricolage-grotesque/opsz.css";
+import "@fontsource-variable/geist";
 import "./globals.css";
 
 export const metadata: Metadata = {
