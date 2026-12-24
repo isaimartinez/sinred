@@ -78,7 +78,7 @@ export function streamChat(
   model: string,
   messages: ChatMessage[],
   signal: AbortSignal,
-  changes: { seed?: number; temperature?: number; max_tokens?: number } = {},
+  changes: { seed?: number; temperature?: number; max_tokens?: number; chat_template_kwargs?: Record<string, unknown> } = {},
 ): Promise<Response> {
   return fetch(new URL("/v1/chat/completions", mlxBaseUrl()), {
     method: "POST",

@@ -129,7 +129,7 @@ The 4B model stays the default: the 8B one passed one more case, which means not
 
 ### Spanish (es-MX) quality eval
 
-43 of those cases are in Mexican Spanish, and a native speaker reviewed the ones written for it. **No model here is reliable in it without a check:** the default one failed 12.
+43 of those cases are in Mexican Spanish, and a native speaker reviewed the ones written for it. **None of these four is reliable in it without a check:** the default one failed 12.
 
 <img src="evals/results/quality-speed.svg" alt="Mexican Spanish cases passed against tokens per second. Qwen3 8B: 32 of 43 at 34.7. Qwen3 4B: 31 at 55.9. Gemma 3 4B: 29 at 54.9. Llama 3.2 3B: 13 at 72.1." width="760">
 
@@ -156,6 +156,26 @@ npm run eval
 
 To score another model, see [how to run the evals](evals/README.md#run-them).
 
+### Three more models, two of them uncensored
+
+An uncensored model is one changed so that it refuses less. Does that cost quality? The same cases, on the same Mac, 2026-12-23 and 24:
+
+| | DeepSeek V4 Pro Qwen3.5 4B | The same, uncensored | Muse Glimmer 1.5 30B, uncensored |
+| --- | --- | --- | --- |
+| **Cases passed** | **49 of 63** | **51 of 63** | **63 of 63** |
+| English | 18 of 20 | 19 of 20 | 20 of 20 |
+| Mexican Spanish | 31 of 43 | 32 of 43 | 43 of 43 |
+| Tokens per second, median of these short replies | 52.2 | 54.6 | 11.8 |
+| Until the answer starts, median | 0.3 s | 0.3 s | 12.2 s |
+| Peak footprint | 3.73 GB | 3.78 GB | 15 GB |
+
+- **Removing the refusals changed little here.** The two DeepSeek models are the same one before and after. Four cases came out different, three for the uncensored one and one against, which is too few to call it better. These cases do not measure refusals.
+- **Muse Glimmer passed every case, and it is not an even match.** It has 30B parameters and always reasons before it answers, here at its lowest setting. The others do not reason. Whether the uncensoring matters is unknown: its original was not tried.
+- **It costs the wait and the memory.** On this 32 GB Mac it leaves little room for anything else, and it does not fit on 16 GB. The 4B model stays the default.
+- **Passing every case is not being right about everything.** It said that article 412 does not exist, and then made up how the Constitution is divided.
+
+DeepSeek V4.1 Flash, NemoChonk Nano 95B and Qwen4 35B were left out. The first does not fit on this Mac's disk. The second fits only at 1 bit, and the third only at 2 bits, because mlx-lm 0.32.2 does not load it.
+
 ## The model
 
 Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), under the Apache 2.0 license.
@@ -172,6 +192,9 @@ The evals also use these. Only the chat's model is needed to run the app:
 | Compared | [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-community/Qwen3-8B-4bit) | `545dc425` | Apache 2.0 |
 | Compared | [`mlx-community/gemma-3-4b-it-qat-4bit`](https://huggingface.co/mlx-community/gemma-3-4b-it-qat-4bit) | `3d9ef289` | Gemma terms |
 | Compared | [`mlx-community/Llama-3.2-3B-Instruct-4bit`](https://huggingface.co/mlx-community/Llama-3.2-3B-Instruct-4bit) | `7f0dc925` | Llama 3.2 |
+| Compared later | [`mlx-community/DeepSeek-V4-Pro-Qwen3.5-4B-4bit`](https://huggingface.co/mlx-community/DeepSeek-V4-Pro-Qwen3.5-4B-4bit) | `eeabede3` | Apache 2.0 |
+| Compared later | [`Efe2626/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-mlx-4Bit`](https://huggingface.co/Efe2626/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-mlx-4Bit) | `0f5d5f2c` | Apache 2.0 |
+| Compared later | [`jongstra/Muse-Glimmer-1.5-30B-Uncensored-QAD-Q4-MLX`](https://huggingface.co/jongstra/Muse-Glimmer-1.5-30B-Uncensored-QAD-Q4-MLX) | `f35404be` | Apache 2.0 |
 | Judge | [`mlx-community/Ministral-3-14B-Instruct-2512-4bit`](https://huggingface.co/mlx-community/Ministral-3-14B-Instruct-2512-4bit) | `95b6f345` | Apache 2.0 |
 
 `download-model.sh` pins the revisions and prints the hashes so you can compare them.
@@ -190,7 +213,7 @@ The evals also use these. Only the chat's model is needed to run the app:
 - The scores cover short texts only. Long documents, long conversations, code and reasoning have not been scored.
 - A cold number does not describe a long conversation, above all on a MacBook Air, which has no fan. Nothing here ran for 10 minutes straight, so there is no thermal curve.
 - The default is the 4B model even with 32 GB, so the demo can be repeated on 16 GB. A mixture-of-experts model of about 30B needs 32 GB or more and its own measurement, which was not done.
-- The picker lists the MLX models in your Hugging Face cache. Only Qwen3 4B and 8B were tried in the app. Gemma 3 4B and Llama 3.2 3B were only tried in the evals.
+- The picker lists the MLX models in your Hugging Face cache. Only Qwen3 4B and 8B were tried in the app. The others were only tried in the evals. **Muse Glimmer does not work in the chat yet:** its reasoning would show up as part of the reply.
 - Ollama is not this repo's runtime.
 
 ## How it was built

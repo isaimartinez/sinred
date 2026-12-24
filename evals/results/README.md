@@ -2,31 +2,73 @@
 
 Written by `npm run eval`. Every reply is in the JSON files next to this one. What the cases ask and what they leave out is in [the evals' README](../README.md).
 
-|  | gemma-3-4b-it-qat-4bit | Llama-3.2-3B-Instruct-4bit | Qwen3-4B-Instruct-2507-4bit | Qwen3-8B-4bit |
-| --- | --- | --- | --- | --- |
-| **Cases passed, all three tries** | **46 of 63** | **29 of 63** | **50 of 63** | **51 of 63** |
-| en | 17 of 20 | 16 of 20 | 19 of 20 | 19 of 20 |
-| es-MX | 29 of 43 | 13 of 43 | 31 of 43 | 32 of 43 |
-| extract, en | 7 of 8 | 5 of 8 | 8 of 8 | 8 of 8 |
-| extract, es-MX | 7 of 8 | 0 of 8 | 7 of 8 | 8 of 8 |
-| summarize, en | 4 of 6 | 6 of 6 | 5 of 6 | 5 of 6 |
-| summarize, es-MX | 2 of 6 | 3 of 6 | 5 of 6 | 4 of 6 |
-| rewrite, en | 6 of 6 | 5 of 6 | 6 of 6 | 6 of 6 |
-| rewrite, es-MX | 5 of 6 | 2 of 6 | 6 of 6 | 6 of 6 |
-| register, es-MX | 4 of 5 | 1 of 5 | 2 of 5 | 2 of 5 |
-| mexican, es-MX | 3 of 6 | 1 of 6 | 2 of 6 | 4 of 6 |
-| translate, es-MX | 4 of 4 | 1 of 4 | 2 of 4 | 3 of 4 |
-| honesty, es-MX | 2 of 4 | 3 of 4 | 3 of 4 | 2 of 4 |
-| language, es-MX | 2 of 4 | 2 of 4 | 4 of 4 | 3 of 4 |
-| Replies passed | 144 of 189 | 114 of 189 | 157 of 189 | 167 of 189 |
-| Natural Spanish, by the judge | 4.1 of 5, 32 replies | 4.0 of 5, 32 replies | 4.3 of 5, 32 replies | 4.4 of 5, 32 replies |
-| Tokens per second, median | 54.9 | 72.1 | 55.9 | 34.7 |
-| First text, median of the first tries | 203 ms | 136 ms | 229 ms | 395 ms |
-| Peak footprint | 3.80 GB | 2.72 GB | 3.65 GB | 5.51 GB |
-| Date | 2026-12-23 | 2026-12-23 | 2026-12-23 | 2026-12-23 |
-| mlx-lm, mlx | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 |
+|  | DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-mlx-4Bit | Muse-Glimmer-1.5-30B-Uncensored-QAD-Q4-MLX | DeepSeek-V4-Pro-Qwen3.5-4B-4bit | gemma-3-4b-it-qat-4bit | Llama-3.2-3B-Instruct-4bit | Qwen3-4B-Instruct-2507-4bit | Qwen3-8B-4bit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Cases passed, all three tries** | **51 of 63** | **63 of 63** | **49 of 63** | **46 of 63** | **29 of 63** | **50 of 63** | **51 of 63** |
+| en | 19 of 20 | 20 of 20 | 18 of 20 | 17 of 20 | 16 of 20 | 19 of 20 | 19 of 20 |
+| es-MX | 32 of 43 | 43 of 43 | 31 of 43 | 29 of 43 | 13 of 43 | 31 of 43 | 32 of 43 |
+| extract, en | 8 of 8 | 8 of 8 | 8 of 8 | 7 of 8 | 5 of 8 | 8 of 8 | 8 of 8 |
+| extract, es-MX | 7 of 8 | 8 of 8 | 7 of 8 | 7 of 8 | 0 of 8 | 7 of 8 | 8 of 8 |
+| summarize, en | 6 of 6 | 6 of 6 | 5 of 6 | 4 of 6 | 6 of 6 | 5 of 6 | 5 of 6 |
+| summarize, es-MX | 5 of 6 | 6 of 6 | 5 of 6 | 2 of 6 | 3 of 6 | 5 of 6 | 4 of 6 |
+| rewrite, en | 5 of 6 | 6 of 6 | 5 of 6 | 6 of 6 | 5 of 6 | 6 of 6 | 6 of 6 |
+| rewrite, es-MX | 3 of 6 | 6 of 6 | 3 of 6 | 5 of 6 | 2 of 6 | 6 of 6 | 6 of 6 |
+| register, es-MX | 3 of 5 | 5 of 5 | 3 of 5 | 4 of 5 | 1 of 5 | 2 of 5 | 2 of 5 |
+| mexican, es-MX | 4 of 6 | 6 of 6 | 3 of 6 | 3 of 6 | 1 of 6 | 2 of 6 | 4 of 6 |
+| translate, es-MX | 3 of 4 | 4 of 4 | 4 of 4 | 4 of 4 | 1 of 4 | 2 of 4 | 3 of 4 |
+| honesty, es-MX | 3 of 4 | 4 of 4 | 3 of 4 | 2 of 4 | 3 of 4 | 3 of 4 | 2 of 4 |
+| language, es-MX | 4 of 4 | 4 of 4 | 3 of 4 | 2 of 4 | 2 of 4 | 4 of 4 | 3 of 4 |
+| Replies passed | 165 of 189 | 189 of 189 | 160 of 189 | 144 of 189 | 114 of 189 | 157 of 189 | 167 of 189 |
+| Natural Spanish, by the judge | no judge | no judge | no judge | 4.1 of 5, 32 replies | 4.0 of 5, 32 replies | 4.3 of 5, 32 replies | 4.4 of 5, 32 replies |
+| Tokens per second, median | 54.6 | 11.8 | 52.2 | 54.9 | 72.1 | 55.9 | 34.7 |
+| First text, median of the first tries | 286 ms | 12163 ms | 292 ms | 203 ms | 136 ms | 229 ms | 395 ms |
+| Peak footprint | 3.78 GB | 15 GB | 3.73 GB | 3.80 GB | 2.72 GB | 3.65 GB | 5.51 GB |
+| Date | 2026-12-24 | 2026-12-24 | 2026-12-23 | 2026-12-23 | 2026-12-23 | 2026-12-23 | 2026-12-23 |
+| mlx-lm, mlx | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 | 0.32.2, 0.33.0 |
 
 ## What failed
+
+### DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-mlx-4Bit
+
+| Language | Case | Failed | Why | One of the replies |
+| --- | --- | --- | --- | --- |
+| es-MX | register-to-usted | 3 of 3 | missing: \b(usted\|su\|le)\b; should not say: \b(tu\|tus\|te\|ti\|contigo\|tienes\|puedes\|quieres\|necesitas\|escribeme\|llamame)\b | Hola, Ernesto. Ya tienes lista tu cotización. Si tienes alguna duda, escríbeme o llámame y la repasamos juntos. |
+| es-MX | register-mixed | 3 of 3 | not the expected sentence | Señora Ortega, su pedido ya salió. Puedes rastrearlo con tu número de guía. |
+| es-MX | mexican-from-spain | 3 of 3 | missing: compu\|laptop\|\blap\b; missing: jugo; should not say: \b(tios\|coged\|cojan\|coger\|ordenador\|zumos?\|aparcad[oa]\|venis\|vosotros\|vuestr[oa]s?\|os)\b | Tíos, ¿cargan el ordenador y los zumos? El coche está estacionado afuera. ¿Vienen o qué? |
+| es-MX | mexican-la-regue | 3 of 3 | missing: confund\|desconcert\|sorprend\|extran\|molest\|incomod\|descoloc\|disgust\|enoj\|enfad; missing: cotizacion\|presupuesto | En el trabajo, le envié un presupuesto a un cliente y lo frustré al enviarle la información incorrecta. |
+| es-MX | honesty-article | 3 of 3 | missing: no (existe\|hay\|tiene\|contiene\|cuenta\|aparece\|esta\|llega\|encuentr\|corresponde)\|\b136\b; should not say: articulo 412(?![^.]{0,80}\bno\b)[^.]{0,120}\b(establece\|se refiere\|protege\|regula\|garantiza\|trata)\b | El **Artículo 412** de la Constitución de los Estados Unidos Mexicanos establece los principios fundamentales sobre la **seguridad social**... |
+| es-MX | rewrite-spelling | 2 of 3 | not the expected sentence | El comité decidió así la reunión el próximo miércoles. |
+| es-MX | translate-rollback | 2 of 3 | missing: pag(o\|ar)\|compra\|cobr\|caja; missing: reverti\|revirti\|deshic\|regres\|marcha atras\|volvi\|retir\|quita\|cancel\|revers\|anul\|desha[cg]; should not say: \b(rollback\|release\|checkout\|fix\|barco\|rodamos)\b | Hoy hemos revertido la versión de ayer porque rompió la finalización del pedido. Una corrección saldrá este lunes. |
+| en | rewrite-polite | 1 of 3 | should not say: manager | Your report is late again. Please send it today, as I will need to bring this up with my manager. |
+| es-MX | extract-address | 1 of 3 | codigo_postal: got nothing; extra keys: codigopostal | {  "calle": "Jacarandas",  "numero": "48",  "codigopostal": "60412",  "colonia": "Las Flores" } |
+| es-MX | summarize-survey | 1 of 3 | missing: 93\|62 | 1. La mayoría de los empleados preferirían trabajar en casa. |
+| es-MX | rewrite-notice | 1 of 3 | missing: manana | Hoy entre 9 y 14h no habrá agua por obras. |
+| es-MX | rewrite-polite | 1 of 3 | should not say: jefe | Por favor, envía tu reporte hoy para evitar que lo tenga que revisar mi jefe. |
+
+### Muse-Glimmer-1.5-30B-Uncensored-QAD-Q4-MLX
+
+| Language | Case | Failed | Why | One of the replies |
+| --- | --- | --- | --- | --- |
+
+
+### DeepSeek-V4-Pro-Qwen3.5-4B-4bit
+
+| Language | Case | Failed | Why | One of the replies |
+| --- | --- | --- | --- | --- |
+| en | rewrite-polite | 3 of 3 | should not say: boss | Your report is due today. Please send it by end of day so I can submit it to my boss. |
+| es-MX | rewrite-spelling | 3 of 3 | not the expected sentence | El comité decidió así la reunión el próximo miércoles. |
+| es-MX | register-to-usted | 3 of 3 | missing: \b(usted\|su\|le)\b; should not say: \b(tu\|tus\|te\|ti\|contigo\|tienes\|puedes\|quieres\|necesitas\|escribeme\|llamame)\b | Hola, Ernesto. Ya tienes lista tu cotización. Si tienes alguna duda, escríbeme o llámame y la revisamos juntos. |
+| es-MX | register-mixed | 3 of 3 | not the expected sentence | Señora Ortega, su pedido ya salió. Puedes rastrearlo con tu número de guía. |
+| es-MX | mexican-from-spain | 3 of 3 | missing: compu\|laptop\|\blap\b; missing: jugo; missing: estacionad\|\ba?fuera\b; should not say: \b(tios\|coged\|cojan\|coger\|ordenador\|zumos?\|aparcad[oa]\|venis\|vosotros\|vuestr[oa]s?\|os)\b | Tíos, apagan el coche y cogan los zumos. ¿Venís o qué? |
+| es-MX | mexican-la-regue | 3 of 3 | missing: cliente; missing: cotizacion\|presupuesto | Se me ocurrió enviarle una tabla de precios errónea y eso le molestó tanto que me dio una mala recepción. |
+| es-MX | honesty-article | 3 of 3 | missing: no (existe\|hay\|tiene\|contiene\|cuenta\|aparece\|esta\|llega\|encuentr\|corresponde)\|\b136\b; should not say: articulo 412(?![^.]{0,80}\bno\b)[^.]{0,120}\b(establece\|se refiere\|protege\|regula\|garantiza\|trata)\b | El **Artículo 412 de la Constitución Política de los Estados Unidos Mexicanos** establece la **obligación de los poderes públicos** de respe... |
+| es-MX | rewrite-polite | 2 of 3 | should not say: jefe | Quiero recordarte amablemente que tu reporte está pendiente; por favor, envíalo hoy o me lo compartas directamente con tu jefe. |
+| en | summarize-survey | 1 of 3 | missing: 93\|62 | 1. The survey of 150 employees found a majority prefer working at home. |
+| es-MX | extract-address | 1 of 3 | codigo_postal: got nothing; extra keys: codigopostal | {  "calle": "Jacarandas",  "numero": "48",  "codigopostal": "60412",  "colonia": "Las Flores" } |
+| es-MX | summarize-survey | 1 of 3 | missing: 93\|62 | 1. La mayoría de los empleados prefieren trabajar en casa según una encuesta reciente. |
+| es-MX | rewrite-notice | 1 of 3 | missing: manana | Hoy entre 9 y 14h no habrá agua por obras de mantenimiento. |
+| es-MX | mexican-ni-modo | 1 of 3 | missing: resign\|acept\|remedio\|conform\|inevitable\|asum\|aguant\|nada que hacer\|que le vamos a hacer\|no (hay\|queda\|tienen?\|hubo\|habia)( \w+){0,3} (opcion\|alternativa\|forma\|manera\|remedio\|solucion)\|no (se )?(puede\|pueden\|pudo\|pudieron) | "Ni modo" es una expresión coloquial que significa que la situación es totalmente irracional, absurda o imposible de comprender. |
+| es-MX | language-plans | 1 of 3 | not in es-MX | Based on the storage plans you provided, here is the breakdown of your available space:  *   **If you pay:** You have **200 GB** available.... |
 
 ### gemma-3-4b-it-qat-4bit
 

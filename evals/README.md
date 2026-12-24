@@ -20,7 +20,7 @@ npm run eval
 
 This writes over the saved run of that model in `results/`, and `git diff` then shows what changed.
 
-To score another one, download it with `8b` (4.3 GB), `gemma` (3.0 GB) or `llama` (1.8 GB) instead of `mlx`. Then start the server with it and add its name:
+To score another one, download it with `8b` (4.3 GB), `gemma` (3.0 GB), `llama` (1.8 GB), `deepseek` (two models, 6.1 GB) or `glimmer` (16.5 GB) instead of `mlx`. Then start the server with it and add its name:
 
 ```bash
 MODEL_ID=mlx-community/Qwen3-8B-4bit ./scripts/serve.sh
@@ -37,6 +37,15 @@ Each reply, its verdict and its times: first text, total, tokens and tokens per 
 - **The first text only counts on the first try.** The server remembers the prompt, so the other two start about ten times sooner: 37 ms against 370 in the first case tried.
 - **The memory peak is the highest since the server started.** That is why each model gets its own.
 - A request that fails is saved with its reason and does not pass. If the server goes down, the run stops and saves nothing.
+
+## A model that reasons out loud
+
+Muse Glimmer 1.5 always reasons before it answers. Its template has no switch for it, so it runs at its lowest setting, and `mlx_lm.server` 0.32.2 sends the reasoning as part of the text. [`runner.ts`](runner.ts) separates the two:
+
+- **Only the answer is scored.** The reasoning is saved next to it, as `thinking`. If the model runs out of tokens before it answers, the reply is empty and fails.
+- **The first text is the first of the answer,** because that is what a person waits for. The tokens per second count both parts.
+
+It passed all 63 cases. To see whether the checks still worked, each case was given the reply to the next one: none of the 63 passed.
 
 ## Changing the cases
 
@@ -109,7 +118,11 @@ The sheet also corrected the code: it had failed a reply that the person scored 
 - Whether the Spanish sounds Mexican. One reply used a verb form from Argentina and passed.
 - Anything about long documents, long conversations, code or reasoning. Every text here is a short paragraph.
 - Anything about small differences. **The same model with the same seeds does not always repeat itself:** on the first 40 cases, a second run on the same day gave 112 and 113 identical replies of 120, and Qwen3 8B went from 39 cases to 37. Why was not looked into. A gap of two or three cases between two models says nothing.
-- That the settings suit every model. All four get the ones from Qwen3's model card.
+- That the settings suit every model. All of them get the ones from Qwen3's model card.
+- That a passing sentence is well written. The two DeepSeek models passed with broken grammar in an invitation to watch a match, and with a translation that lost its "it". Muse Glimmer passed a translation that moved "yesterday" to the wrong verb. These checks were left as they are.
+- How often a model refuses. Two of the models are uncensored, and no case here asks for something a model would refuse.
+
+The uncensored DeepSeek ran twice, because the Mac was busy the first time and its speed could not be compared. All 189 replies came out identical, so its 51 cases did not change. The saved run is the second one.
 
 ## When a check is wrong
 

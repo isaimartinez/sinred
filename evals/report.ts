@@ -21,6 +21,8 @@ export type Reply = {
   task: Task;
   seed: number;
   reply: string;
+  /** What a model that always reasons wrote before its answer. It is not scored. */
+  thinking?: string;
   problems: string[];
   /** null if the request failed. Missing in the runs from before the runner measured. */
   timing?: Timing | null;
@@ -66,6 +68,9 @@ export function judgeAgain(reply: Reply, item: Case): string[] {
 }
 
 const RESULTS = new URL("./results/", import.meta.url);
+// The chart is for the models first compared under the same conditions, none of them reasoning.
+// With more points the names no longer fit. The table has every model.
+const CHARTED = ["Qwen3-4B-Instruct-2507-4bit", "Qwen3-8B-4bit", "gemma-3-4b-it-qat-4bit", "Llama-3.2-3B-Instruct-4bit"];
 export const JUDGEMENTS = new URL("./judge/", RESULTS);
 // The app shows each model's score next to the composer, and reads it from here.
 export const SCORES = new URL("../lib/scores.json", import.meta.url);
@@ -152,7 +157,7 @@ export function writeReport() {
     row("mlx-lm, mlx", ({ mlxLm, mlx }) => `${mlxLm}, ${mlx}`),
   ];
 
-  const points = runs.flatMap((run) => {
+  const points = runs.filter(({ model }) => CHARTED.some((charted) => model.endsWith(`/${charted}`))).flatMap((run) => {
     const { passed, total } = solidCases(run.replies.filter(({ language }) => language === "es-MX"));
     const { tokensPerSecond } = speedOf(run.replies);
     return tokensPerSecond === null ? [] : [{ name: name(run) ?? run.model, passed, total, tokensPerSecond }];

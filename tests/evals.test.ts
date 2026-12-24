@@ -8,6 +8,8 @@ import { LANGUAGES, SHARED_TASKS, TASKS, check, loadCases, messagesOf, type Case
 import { SCORES, judgeAgain, median, speedOf, type Reply, loadRuns, solidCases } from "../evals/report.ts";
 import { REVIEW, reviewPage } from "../evals/review.ts";
 import { caseProblems } from "../evals/schema.ts";
+import { splitThinking } from "../evals/runner.ts";
+import { formatBytes } from "../lib/metrics.ts";
 
 for (const language of LANGUAGES) {
   for (const item of loadCases(language)) {
@@ -254,6 +256,15 @@ test("the README and the walkthrough say what the saved results say", () => {
   for (const [task, label] of Object.entries(tasks)) row(label, (reply) => reply.language === "es-MX" && reply.task === task);
   const speeds = runs.map((run) => run && speedOf(run.replies).tokensPerSecond?.toFixed(1));
   assert.ok(readme.includes(`| Tokens per second, median of these short replies | ${speeds.join(" | ")} |`));
+  // The second table, with the models that came later.
+  const later = ["DeepSeek-V4-Pro-Qwen3.5-4B-4bit", "DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-mlx-4Bit", "Muse-Glimmer-1.5-30B-Uncensored-QAD-Q4-MLX"]
+    .map((name) => loadRuns().find(({ model }) => model.endsWith(`/${name}`)));
+  const laterCells = later.map((run) => run && solidCases(run.replies)).map((score) => `**${score?.passed} of ${score?.total}**`);
+  assert.ok(readme.includes(`| **Cases passed** | ${laterCells.join(" | ")} |`));
+  const laterSpeeds = later.map((run) => run && speedOf(run.replies).tokensPerSecond?.toFixed(1));
+  assert.ok(readme.includes(`| Tokens per second, median of these short replies | ${laterSpeeds.join(" | ")} |`));
+  const laterPeaks = later.map((run) => formatBytes(run?.memory?.footprintPeakBytes ?? 0));
+  assert.ok(readme.includes(`| Peak footprint | ${laterPeaks.join(" | ")} |`));
   const howto = readFileSync(new URL("../docs/howto/index.html", import.meta.url), "utf8");
   const totals = runs.map((run) => run && solidCases(run.replies)).map((score) => `<td>${score?.passed} of ${score?.total}</td>`);
   assert.ok(howto.includes(`<tr><th>Cases passed</th>${totals.join("")}</tr>`));
@@ -263,4 +274,15 @@ test("the README and the walkthrough say what the saved results say", () => {
   };
   assert.ok(howto.includes(`it passed ${byDefault(["extract", "summarize", "rewrite"])} cases of extracting`));
   assert.ok(howto.includes(`idioms and facts it passed ${byDefault(["register", "mexican", "honesty"])}.`));
+});
+
+test("only the answer of a model that thinks out loud is scored", () => {
+  const thought = ' to=self<|message|>Maybe {"a": 1}.<|eom|><|start|>assistant ';
+  assert.deepEqual(splitThinking(`${thought}to=user<|message|>Hola.<|eot|>`), {
+    answer: "Hola.", answerAt: `${thought}to=user<|message|>`.length, thinking: thought,
+  });
+  assert.equal(splitThinking(" to=user<|message|>Hola.").answer, "Hola.");
+  // It never got to answer. What it was thinking must not pass a case.
+  assert.equal(splitThinking(" to=self<|message|>The answer is Hola").answer, "");
+  for (const plain of ["Hola.", "Send it to=user please", "a <|b|> c"]) assert.deepEqual(splitThinking(plain), { answer: plain, answerAt: 0 });
 });

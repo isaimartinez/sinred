@@ -8,6 +8,8 @@
 #        ./scripts/download-model.sh 8b         (only Qwen3 8B in MLX, for comparing the evals)
 #        ./scripts/download-model.sh gemma      (only Gemma 3 4B in MLX, under Google's Gemma terms)
 #        ./scripts/download-model.sh llama      (only Llama 3.2 3B in MLX, under Meta's Llama 3.2 license)
+#        ./scripts/download-model.sh deepseek   (DeepSeek V4 Pro Qwen3.5 4B in MLX, the original and an uncensored copy)
+#        ./scripts/download-model.sh glimmer    (only an uncensored Muse Glimmer 1.5 30B in MLX, 16.5 GB)
 #        ./scripts/download-model.sh judge      (only Ministral 3 14B in MLX, the evals' judge)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,6 +22,12 @@ GEMMA_REPO="mlx-community/gemma-3-4b-it-qat-4bit"
 GEMMA_REVISION="3d9ef289111449933c22761961f16a5df237ce2a"
 LLAMA_REPO="mlx-community/Llama-3.2-3B-Instruct-4bit"
 LLAMA_REVISION="7f0dc925e0d0afb0322d96f9255cfddf2ba5636e"
+DEEPSEEK_REPO="mlx-community/DeepSeek-V4-Pro-Qwen3.5-4B-4bit"
+DEEPSEEK_REVISION="eeabede3fa0f7d6a84917883bdc0468af01908ff"
+DEEPSEEK_UNCENSORED_REPO="Efe2626/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-mlx-4Bit"
+DEEPSEEK_UNCENSORED_REVISION="0f5d5f2c3317c0530717eceaeaa76ec9d6f53306"
+GLIMMER_REPO="jongstra/Muse-Glimmer-1.5-30B-Uncensored-QAD-Q4-MLX"
+GLIMMER_REVISION="f35404be66281f852c1c43f45b31891456e8f6b7"
 JUDGE_REPO="mlx-community/Ministral-3-14B-Instruct-2512-4bit"
 JUDGE_REVISION="95b6f345475c8c8c92b7959d02f4ad86d3ba8384"
 GGUF_REPO="unsloth/Qwen3-4B-Instruct-2507-GGUF"
@@ -34,7 +42,7 @@ if [[ ! -x "$HF" ]]; then
 fi
 
 what="${1:-all}"
-case "$what" in all | mlx | 8b | gemma | llama | judge) ;; *) echo "Unknown option: $what. Use mlx, 8b, gemma, llama, judge or nothing." >&2; exit 1 ;; esac
+case "$what" in all | mlx | 8b | gemma | llama | deepseek | glimmer | judge) ;; *) echo "Unknown option: $what. Use mlx, 8b, gemma, llama, deepseek, glimmer, judge or nothing." >&2; exit 1 ;; esac
 
 # download_mlx <repo> <revision>
 download_mlx() {
@@ -77,6 +85,19 @@ fi
 if [[ "$what" == "llama" ]]; then
   echo "== Llama 3.2 3B, for comparing the evals"
   download_mlx "$LLAMA_REPO" "$LLAMA_REVISION"
+  exit 0
+fi
+
+if [[ "$what" == "deepseek" ]]; then
+  echo "== DeepSeek V4 Pro Qwen3.5 4B, the original and an uncensored copy, for comparing the evals"
+  download_mlx "$DEEPSEEK_REPO" "$DEEPSEEK_REVISION"
+  download_mlx "$DEEPSEEK_UNCENSORED_REPO" "$DEEPSEEK_UNCENSORED_REVISION"
+  exit 0
+fi
+
+if [[ "$what" == "glimmer" ]]; then
+  echo "== Muse Glimmer 1.5 30B, uncensored, for comparing the evals"
+  download_mlx "$GLIMMER_REPO" "$GLIMMER_REVISION"
   exit 0
 fi
 

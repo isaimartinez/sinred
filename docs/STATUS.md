@@ -91,7 +91,7 @@ Each phase leaves an entry in [`agent-log.md`](agent-log.md): what the agent did
 
 ## Later
 
-None of this has started.
+None of this has started. Outside the plan, three more models ran the evals on 2026-12-23 and 24, two of them uncensored: see the [README](../README.md#three-more-models-two-of-them-uncensored).
 
 1. **More cases where the default model is weak:** register, idioms and facts. There are 15 today, too few to tell a better model from luck.
 2. **More than one run per model.** The same seeds gave different replies on the same day. Several runs would say how wide the noise is.

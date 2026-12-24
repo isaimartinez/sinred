@@ -141,3 +141,10 @@ To see whether two engines really disagreed, MLX was made to write the other eng
 
 **Noticed** because the control had to be perfect and was not.
 **Rule:** a comparison includes something compared with itself. If that is not perfect, no other row counts.
+
+## A perfect score
+
+Muse Glimmer passed 63 of 63. A checker that accepts everything would give the same number.
+
+**Noticed** because no other model had passed more than 51.
+**Rule:** a perfect score is checked before it is published. Every case got the reply to another one, and all 63 failed. The replies were read too, and two translations and an invented outline of the Constitution still had mistakes that no check catches.
