@@ -98,16 +98,20 @@ Each script writes its table to [`benches/`](benches/README.md), with the five r
 
 ### A third engine: nanoattention
 
-[nanoattention](https://github.com/justrach/nanoattention) is an engine written in Zig and Metal, under the MIT license. It cannot run the chat's model, so the three engines ran another one: Nanbeige4.3-3B in 4 bits. Same Mac, 2026-12-23, median of five runs with a 549-token prompt and 128 generated tokens:
+[nanoattention](https://github.com/justrach/nanoattention) is an engine written in Zig and Metal, under the MIT license. It cannot run the chat's model, so the three engines ran another one, Nanbeige4.3-3B. Same Mac, 2026-12-23 and 2026-12-24, median of five runs with a 549-token prompt and 128 generated tokens:
 
 | | MLX | llama.cpp | nanoattention 0.3.91 |
 | --- | --- | --- | --- |
-| Generation | 33.3 tokens/s | 31.0 tokens/s | 15.4 tokens/s |
-| First token | 2488 ms | 2065 ms | 3206 ms |
+| Generation, 4 bits | 33.3 tokens/s | 31.0 tokens/s | 15.4 tokens/s |
+| First token, 4 bits | 2488 ms | 2065 ms | 3206 ms |
+| Generation, BF16 | 12.6 tokens/s | 12.8 tokens/s | 12.1 tokens/s |
+| First token, BF16 | 1906 ms | 1983 ms | 9397 ms |
 
-llama.cpp reads another quantization of the model. MLX and nanoattention read the same file, and with greedy decoding their replies were **not** identical: all four parted within the first 100 tokens. Each time, the two tokens were exactly tied in MLX. The short prompt, the memory and every difference are in [`benches/nanoattention.md`](benches/nanoattention.md).
+In BF16 the three have the same weights. In 4 bits, llama.cpp has another quantization.
 
-**It is only a benchmark, not a backend of the app.** The `nano` program has no HTTP server. Its repository has Python servers for three other models, and none of them runs the chat's model or this one. On this Mac it was also the slowest of the three.
+**Does it write the same tokens?** Always picking the most likely token, four prompts of 256 tokens in BF16: three of its replies were identical to llama.cpp's, and none to MLX's. Every difference was at a point where MLX had two tokens exactly tied. The short prompt, the memory and every position are in [`benches/`](benches/README.md).
+
+**It is only a benchmark, not a backend of the app.** The `nano` program has no HTTP server. Its repository has Python servers for three other models, and none of them runs the chat's model or this one. On this Mac it was also the slowest of the three, though in BF16 it generated almost as fast.
 
 ## Are the answers any good?
 
