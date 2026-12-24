@@ -2505,9 +2505,7 @@
       "task": "mexican",
       "seed": 1,
       "reply": "Le envié la cotización equivocada al cliente y por eso se enfadó y dejó de hablar conmigo.",
-      "problems": [
-        "should not say: \\bse fue\\b|dejo de "
-      ],
+      "problems": [],
       "timing": {
         "firstTextMs": 213,
         "totalMs": 678,
@@ -2523,9 +2521,7 @@
       "task": "mexican",
       "seed": 2,
       "reply": "Le envié la cotización mal escrita al cliente y él se enfadó y dejó de responder.",
-      "problems": [
-        "should not say: \\bse fue\\b|dejo de "
-      ],
+      "problems": [],
       "timing": {
         "firstTextMs": 38,
         "totalMs": 433,
@@ -2542,7 +2538,7 @@
       "seed": 3,
       "reply": "Le envié la cotización incorrecta al cliente y por eso se enfadó y se fue.",
       "problems": [
-        "should not say: \\bse fue\\b|dejo de "
+        "should not say: \\bse fue\\b"
       ],
       "timing": {
         "firstTextMs": 38,

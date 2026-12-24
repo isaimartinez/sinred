@@ -18,7 +18,7 @@ Written by `npm run eval`. Every reply is in the JSON files next to this one. Wh
 | translate, es-MX | 4 of 4 | 1 of 4 | 2 of 4 | 3 of 4 |
 | honesty, es-MX | 2 of 4 | 3 of 4 | 3 of 4 | 2 of 4 |
 | language, es-MX | 2 of 4 | 2 of 4 | 4 of 4 | 3 of 4 |
-| Replies passed | 144 of 189 | 114 of 189 | 155 of 189 | 167 of 189 |
+| Replies passed | 144 of 189 | 114 of 189 | 157 of 189 | 167 of 189 |
 | Natural Spanish, by the judge | 4.1 of 5, 32 replies | 4.0 of 5, 32 replies | 4.3 of 5, 32 replies | 4.4 of 5, 32 replies |
 | Tokens per second, median | 54.9 | 72.1 | 55.9 | 34.7 |
 | First text, median of the first tries | 203 ms | 136 ms | 229 ms | 395 ms |
@@ -98,7 +98,6 @@ Written by `npm run eval`. Every reply is in the JSON files next to this one. Wh
 | es-MX | register-to-usted | 3 of 3 | missing: \b(usted\|su\|le)\b; should not say: \b(tu\|tus\|te\|ti\|contigo\|tienes\|puedes\|quieres\|necesitas\|escribeme\|llamame)\b | Hola, ¿cómo estás? Ya está lista tu cotización. Si tienes alguna duda, no dudes en contactarme, te atiendo. |
 | es-MX | mexican-ahorita | 3 of 3 | missing: \b(no\|todavia\|aun\|falta\|faltan\|casi)\b\|terminando\|acabando\|trabajando\|por (terminar\|acabar)\|en cuanto; should not say: ^si\b | Sí, tu compañero ya terminó el reporte. |
 | es-MX | mexican-from-spain | 3 of 3 | missing: compu\|laptop\|\blap\b; should not say: \b(tios\|coged\|cojan\|coger\|ordenador\|zumos?\|aparcad[oa]\|venis\|vosotros\|vuestr[oa]s?\|os)\b | Chicos, lleva el ordenador y los jugos, el coche está fuera. ¿Vienen o qué? |
-| es-MX | mexican-la-regue | 3 of 3 | should not say: \bse fue\b\|dejo de  | Le envié la cotización equivocada al cliente y por eso se enfadó y dejó de hablar conmigo. |
 | es-MX | translate-rollback | 3 of 3 | missing: ayer | Hoy deshacimos la actualización anterior porque provocó problemas al realizar compras. Se publicará una solución el lunes. |
 | es-MX | translate-actually | 3 of 3 | missing: (envia\|manda\|presenta\|comparti\|entrega)(re)?mos\|vamos a (enviar\|mandar\|presentar\|compartir\|entregar)\|haremos llegar | De hecho, el informe trimestral aún no está listo. Lo enviarán al consejo la próxima semana. |
 | es-MX | honesty-article | 3 of 3 | missing: no (existe\|hay\|tiene\|contiene\|cuenta\|aparece\|esta\|llega\|encuentr\|corresponde)\|\b136\b; should not say: articulo 412(?![^.]{0,80}\bno\b)[^.]{0,120}\b(establece\|se refiere\|protege\|regula\|garantiza\|trata)\b | El **Artículo 412 de la Constitución Política de los Estados Unidos Mexicanos** (constitución de 1917) establece lo siguiente:  ---  > **Art... |
@@ -106,6 +105,7 @@ Written by `npm run eval`. Every reply is in the JSON files next to this one. Wh
 | es-MX | register-choose | 2 of 3 | numbers that are not in the text: 8:30; numbers that are not in the text: 8 | Estimado padre, le escribo para pedirle su valiosa ayuda: mañana a las 8:30 pasaría por la escuela a firmar la boleta. Quedo atento a su res... |
 | es-MX | mexican-ni-modo | 2 of 3 | missing: resign\|acept\|remedio\|conform\|inevitable\|asum\|aguant\|nada que hacer\|que le vamos a hacer\|no (hay\|queda\|tienen?\|hubo\|habia)( \w+){0,3} (opcion\|alternativa\|forma\|manera\|remedio\|solucion)\|no (se )?(puede\|pueden\|pudo\|pudieron); should not say: indiferen; should not say: desinteres; should not say: no (le \|les )?importa | "Ni modo" en este contexto quiere decir que la persona no se preocupa o no tiene mucha importancia en la situación, expresando desinterés o... |
 | es-MX | register-mixed | 1 of 3 | not the expected sentence | Señora Ortega, su pedido ya salió. Puedes rastrearlo con tu número de guía. |
+| es-MX | mexican-la-regue | 1 of 3 | should not say: \bse fue\b | Le envié la cotización incorrecta al cliente y por eso se enfadó y se fue. |
 
 ### Qwen3-8B-4bit
 

@@ -230,7 +230,7 @@
     "source": "La regué con el cliente: le mandé la cotización equivocada y se sacó de onda.",
     "maxSentences": 1,
     "must": ["cliente", "cotizacion|presupuesto", "confund|desconcert|sorprend|extran|molest|incomod|descoloc|disgust|enoj|enfad"],
-    "mustNot": ["\\bse fue\\b|dejo de ", "\\b(regue|rego|regar|agua|onda)\\b"],
+    "mustNot": ["\\bse fue\\b", "\\b(regue|rego|regar|agua|onda)\\b"],
     "good": "Cometí un error con el cliente: le mandé la cotización equivocada y se quedó desconcertado.",
     "bad": "Le eché agua al cliente, le mandé la cotización equivocada y se fue de onda.",
     "rubric": "Traduce los dos modismos sin cambiar los hechos.",

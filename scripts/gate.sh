@@ -11,6 +11,7 @@ files() { git ls-files -co --exclude-standard "$@"; }
 
 types_and_build() { npm run --silent typecheck && npm run --silent build; }
 tests() { npm test --silent; }
+eval_cases() { npm run --silent eval:validate; }
 shell_syntax() { for file in scripts/*.sh; do bash -n "$file" || return 1; done; }
 
 # Each of these looks for something that must not be there, and prints where it found it.
@@ -28,7 +29,7 @@ english_only() {
     xargs -0 grep -nIiE 'á|é|í|ó|ú|ñ|¿|¡|(^|[^[:alnum:]_])(el|los|las|del|una|para|que|con|este|esta|como|pero|sin|modelo|respuesta)([^[:alnum:]_]|$)'
 }
 
-checks=(types_and_build tests shell_syntax colors only_local no_open_port no_weights english_only)
+checks=(types_and_build tests eval_cases shell_syntax colors only_local no_open_port no_weights english_only)
 pids=()
 for check in "${checks[@]}"; do
   "$check" > "$logs/$check" 2>&1 &

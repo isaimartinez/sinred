@@ -2,7 +2,7 @@
 
 **The question:** how well does a local model of about 4B answer real tasks in Mexican Spanish?
 
-**Now:** phase 4, the comparison, is done except for the owner's 10 scores in [`human-check.md`](../evals/results/human-check.md). Next is phase 5, publishing. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). Their questions have not changed since. Some of their checks have, after reading the replies.
+**Now:** the five phases are done, and the owner scored the 10 replies in [`human-check.md`](../evals/results/human-check.md). What could come next is at the end. The owner approved the plan and then the 23 new cases on 2026-12-23, as a native speaker and with no corrections. They are in [`es-MX.review.md`](../evals/cases/es-MX.review.md). Their questions have not changed since. Some of their checks have, after reading the replies.
 
 ## What existed at the start
 
@@ -73,8 +73,8 @@ One branch and one pull request each. Nothing is pushed without the owner's yes,
 | **1. Cases**, done | 23 cases with `rubric` and `notes`, a validator, `npm run eval:validate`, and a readable table of all 43 | Every case has a reply that passes and one that fails, and **the owner has reviewed the table as a native speaker** |
 | **2. Runner**, done | Streaming, times, tokens, errors and the machine's details. Tests against a fake server | A run saves everything in the table above, and a server that is down gives the command that starts it |
 | **3. Scoring**, done | The checks that are missing, the optional judge, and a sheet of 10 cases for the owner to score. The sheet is written in phase 4, when there are new replies | Each kind of check has been seen passing and failing. Without a judge, the report says so |
-| **4. Compare**, done except the human check | Four models, the summary, the three worst cases of each, and a chart of quality against speed | Every number comes from a file in `evals/results/` |
-| **5. Publish** | Method, README section, how-to, and `eval:validate` in the gate | Someone else with an Apple Silicon Mac can repeat it in three commands |
+| **4. Compare**, done | Four models, the summary, the three worst cases of each, and a chart of quality against speed | Every number comes from a file in `evals/results/` |
+| **5. Publish**, done | Method, README section, how-to, and `eval:validate` in the gate | Someone else with an Apple Silicon Mac can repeat it in three commands |
 
 Each phase leaves an entry in [`agent-log.md`](agent-log.md): what the agent did, what the owner corrected, and what was decided.
 
@@ -91,4 +91,10 @@ Each phase leaves an entry in [`agent-log.md`](agent-log.md): what the agent did
 
 ## Later
 
-More cases, other chips, and the same eval on a phone.
+None of this has started.
+
+1. **More cases where the default model is weak:** register, idioms and facts. There are 15 today, too few to tell a better model from luck.
+2. **More than one run per model.** The same seeds gave different replies on the same day. Several runs would say how wide the noise is.
+3. **A prompt for the formal register and for Mexican usage.** The chat sends no system prompt. The eval can now say whether one helps.
+4. **Other chips,** above all one with 16 GB, which is the minimum the README names and has not been tried.
+5. **The same eval on a phone.**
