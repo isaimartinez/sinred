@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>How Sinred was built, a chat that runs entirely on a Mac</title>
-<meta name="description" content="The path of a message, how a reply is measured, MLX against llama.cpp on an M2 Pro, how four models were scored in Mexican Spanish, what went wrong, and seven exercises to practice.">
+<meta name="description" content="The path of a message, how a reply is measured, MLX against llama.cpp and nanoattention on an M2 Pro, how four models were scored in Mexican Spanish, what went wrong, and seven exercises to practice.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:Geist;src:url(font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -127,6 +127,25 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
 </section>
 
 <section>
+  <h2>A third engine, with another model</h2>
+  <p><a href="https://github.com/justrach/nanoattention">nanoattention</a> is written in Zig and Metal. It cannot run Qwen3 4B, so the three engines ran Nanbeige4.3-3B, and these numbers do not compare with the ones above. The prompt has 549 tokens and the reply 128. Each number is the median of five runs on the same Mac.</p>
+  <div class="table"><table>
+    <thead><tr><th>Nanbeige4.3-3B</th><th>nanoattention 0.3.91</th><th>MLX</th><th>llama.cpp</th></tr></thead>
+    <tbody>
+      <tr><th>Writing, BF16</th><td>12.1 tokens/s</td><td>12.6 tokens/s</td><td>12.8 tokens/s</td></tr>
+      <tr><th>First token, BF16</th><td>9.4 s</td><td>1.9 s</td><td>2.0 s</td></tr>
+      <tr><th>Writing, 4 bits</th><td>15.4 tokens/s</td><td>33.3 tokens/s</td><td>31.0 tokens/s</td></tr>
+      <tr><th>First token, 4 bits</th><td>3.2 s</td><td>2.5 s</td><td>2.1 s</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">In BF16 the three have the same weights. In 4 bits, llama.cpp has another quantization.</p>
+  <div class="two">
+    <div class="stack"><h3>Does it write the same tokens?</h3><p>Four prompts in BF16, with replies of 256 tokens, always taking the most likely one. Three of its replies were identical to llama.cpp's, and none to MLX's. Each time it left MLX's text, MLX had two tokens exactly tied.</p></div>
+    <div class="stack"><h3>Why it is not in the app</h3><p>Its <code>nano</code> program has no HTTP server and cannot run the chat's model. It stays as a benchmark. The memory and every position are in <a href="../../benches/nanoattention.md">benches</a>.</p></div>
+  </div>
+</section>
+
+<section>
   <h2>Are the answers any good?</h2>
   <p>63 short cases: 20 tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish, and 23 more only in Spanish. Code judges the replies, and a case passes only if three tries out of three pass.</p>
   <div class="table"><table>
@@ -180,6 +199,7 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
     <div class="lessons">
     <div class="stack"><h3>The same seed gave another score</h3><p>A second run of the same 40 cases took Qwen3 8B from 39 to 37, with nothing changed. Do not rank two models by one or two cases.</p></div>
     <div class="stack"><h3>The answers were in the question</h3><p>The judge's new prompt used the same words as the replies that were going to test it. What tunes a prompt cannot be what tests it.</p></div>
+    <div class="stack"><h3>The control did not match itself</h3><p>MLX was asked to repeat its own reply, and 5 of 1,024 tokens came back different: the check read the prompt in one piece and MLX in two. A comparison includes something compared with itself.</p></div>
     </div>
     <figure><img src="img/no-server.jpg" width="1024" height="768" loading="lazy" alt="The app, in its dark theme, says the server is not running and gives the command to start it"><figcaption>With no server, the screen gives the exact command and recovers by itself once you run it.</figcaption></figure>
   </div>
