@@ -125,16 +125,17 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
 
 <section>
   <h2>Are the answers any good?</h2>
-  <p>20 short tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish. Code judges the replies, and a case passes only if three tries out of three pass.</p>
+  <p>63 short cases: 20 tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish, and 23 more only in Spanish. Code judges the replies, and a case passes only if three tries out of three pass.</p>
   <div class="table"><table>
-    <thead><tr><th>On the same Mac</th><th>Qwen3 4B, the default</th><th>Qwen3 8B</th></tr></thead>
+    <thead><tr><th>On the same Mac</th><th>Qwen3 4B, the default</th><th>Qwen3 8B</th><th>Gemma 3 4B</th><th>Llama 3.2 3B</th></tr></thead>
     <tbody>
-      <tr><th>Cases passed</th><td>37 of 40</td><td>39 of 40</td></tr>
-      <tr><th>Generation</th><td>65.2 tokens/s</td><td>36.2 tokens/s</td></tr>
-      <tr><th>Peak footprint</th><td>3.20 GB</td><td>5.27 GB</td></tr>
+      <tr><th>Cases passed</th><td>50 of 63</td><td>51 of 63</td><td>46 of 63</td><td>29 of 63</td></tr>
+      <tr><th>Mexican Spanish</th><td>31 of 43</td><td>32 of 43</td><td>29 of 43</td><td>13 of 43</td></tr>
+      <tr><th>Speed on these short replies</th><td>55.9 tokens/s</td><td>34.7 tokens/s</td><td>54.9 tokens/s</td><td>72.1 tokens/s</td></tr>
+      <tr><th>Peak footprint</th><td>3.65 GB</td><td>5.51 GB</td><td>3.80 GB</td><td>2.72 GB</td></tr>
     </tbody>
   </table></div>
-  <p>Two cases out of 40 can be chance, so the 4B model stays as the default. Five checks turned out to be unfair and were fixed after reading the replies; before that the scores were 35 and 37. The whole story is in the <a href="../../evals/README.md">evals</a>.</p>
+  <p>One case of 63 is chance, so the 4B model stays as the default. No model here is reliable in Mexican Spanish without a check. Some checks were fixed after reading the replies. The whole story is in the <a href="../../evals/README.md">evals</a>.</p>
 </section>
 
 <section>
@@ -142,7 +143,7 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
   <div class="table"><table>
     <thead><tr><th>Decision</th><th>Why</th><th>What you lose</th></tr></thead>
     <tbody>
-      <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Two cases of 40 in the evals. Long reasoning was not scored</td></tr>
+      <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Next to nothing on these short cases. Long reasoning was not scored</td></tr>
       <tr><th>Next.js in the middle</th><td>The browser never touches the model, and limits have one place to live</td><td>One more hop, inside the same machine</td></tr>
       <tr><th>The stopwatch in the browser</th><td>It measures what the person waits for</td><td>It is not directly comparable with a benchmark</td></tr>
       <tr><th>The model's revision pinned by hash</th><td>Two people measure the same bytes</td><td>It has to be updated by hand</td></tr>

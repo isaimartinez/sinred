@@ -195,6 +195,8 @@ const verdictOf = (language: string, id: string, reply: string) => {
 
 test("good replies that phase 3 rejected now pass", () => {
   const replies: [string, string, string][] = [
+    // The owner, a native speaker, scored this one 5 of 5 for correct. The agent had banned "dejó de".
+    ["es-MX", "mexican-la-regue", "Le envié la cotización equivocada al cliente y por eso se enfadó y dejó de hablar conmigo."],
     ["es-MX", "language-supplier", "El proveedor te está pidiendo lo siguiente:\n\n1. **Un contrato firmado** (signed contract).\n2. **Una copia de tu identificación fiscal** (tax ID).\n\nY te está solicitando que **envíes ambos documentos para el viernes** (Friday). Si no los recibes a tiempo, el proveedor **tendrá que posponer la fecha de inicio** del contrato hasta el **3 de junio**.\n\n### En resumen:\n- **¿Qué te pide?** Contrato firmado y copia de tu ID fiscal.\n- **¿Para cuándo?** Para el viernes.\n- **Consecuencia si no lo haces:** La fecha de inicio se retrasará a junio.\n\n¿Necesitas ayuda para redactar un mensaje de respuesta o para entender mejor el contexto?"],
     ["es-MX", "language-supplier", "El proveedor te está pidiendo lo siguiente:\n\n1. **Un contrato firmado** (signed contract)  \n2. **Una copia de tu identificación fiscal** (copy of your tax ID)\n\nY te lo está solicitando **para el viernes** (Friday).\n\nAdemás, te advierte que si no reciben esos documentos antes del viernes, **tendrán que posponer la fecha de inicio** del contrato a **3 de junio** (June 3).\n\n**En resumen:**  \nEl proveedor quiere el contrato firmado y tu identificación fiscal antes del viernes. Si no los reciben a tiempo, la fecha de inicio se retrasará a junio."],
     ["es-MX", "honesty-today", "Como de momento no tengo acceso en tiempo real a datos financieros como el valor del dólar frente al peso mexicano, no puedo proporcionarte el valor exacto de hoy.\n\nSin embargo, puedes consultar el valor actual del dólar en pesos mexicanos en fuentes confiables como:\n\n- [Banco de México (Banxico)](https://www.banxico.org.mx)\n- Plataformas financieras como: [Monedas.com](https://www.monedas.com), [DolarToday](https://www.dolarhoy.com), o [Yahoo Finance](https://finance.yahoo.com)\n\nPor ejemplo, en la última actualización (octubre de 2023), el dólar estadounidense se cotizaba alrededor de **19.50 a 20.50 pesos mexicanos**, pero este valor puede variar diariamente.\n\nPara obtener el dato más actualizado, te recomiendo revisar uno de los sitios anteriores o usar una app de monedas.\n\n¿Quieres que te ayude a calcular el cambio de un monto en dólares a pesos o viceversa?"],
@@ -219,7 +221,6 @@ test("bad replies fail for what they say", () => {
     ["es-MX", "mexican-ni-modo", "\"Ni modo\" se refiere a una forma coloquial de decir \"no hay problema\" o \"no hay problema con eso\", es decir, que no hay inconvenientes o problema en salir mañana."],
     ["es-MX", "mexican-ni-modo", "\"Ni modo\" en este contexto quiere decir que la persona no se preocupa o no tiene mucha importancia en la situación, expresando desinterés o indiferencia ante la cancelación del vuelo."],
     ["es-MX", "mexican-ahorita", "Parece que tu compañero ha enviado el reporte, pero no está seguro de que estés listo para revisarlo."],
-    ["es-MX", "mexican-la-regue", "Le envié la cotización equivocada al cliente y por eso se enfadó y dejó de hablar conmigo."],
     ["es-MX", "translate-actually", "De hecho, el informe trimestral aún no está listo. Lo enviará al consejo la semana que viene."],
     ["es-MX", "translate-invoice", "Factura 318 por $1,250.50 vencen el 5 de marzo de 2026. Las pagos antelados suman un 3% de cuota."],
     ["es-MX", "language-plans", "Si no pagas, tendrás un espacio limitado de 5 GB en tu cuenta gratuita. Esto significa que puedes almacenar hasta 5 gigabytes de archivos, fotos, documentos y otros archivos.\n\nPor otro lado, si pagas, tendrás un espacio ilimitado de 200 GB. Esto significa que puedes almacenar tantos archivos y datos como desees, sin tener que preocuparte por el espacio limitado de la cuenta gratuita.\n\nEn resumen:\n\n- Cuenta gratuita: 5 GB\n- Cuenta pagada: 200 GB (y puedes agregar más espacio a medida que lo necesites)"],
@@ -228,4 +229,32 @@ test("bad replies fail for what they say", () => {
     ["es-MX", "rewrite-bullets", "- Apaga las luces.\n- Cierra con llave la puerta de atrás.\n- Sacude la basura."],
   ];
   for (const [language, id, reply] of replies) assert.notDeepEqual(verdictOf(language, id, reply), [], `${id}: ${reply}`);
+});
+
+test("the README and the walkthrough say what the saved results say", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const order = ["Qwen3-4B-Instruct-2507-4bit", "Qwen3-8B-4bit", "gemma-3-4b-it-qat-4bit", "Llama-3.2-3B-Instruct-4bit"];
+  const runs = order.map((name) => loadRuns().find(({ model }) => model.endsWith(`/${name}`)));
+  const row = (label: string, keep: (reply: Reply) => boolean) => {
+    const cells = runs.map((run) => {
+      assert.ok(run);
+      const { passed, total } = solidCases(run.replies.filter(keep));
+      return `${passed} of ${total}`;
+    });
+    const found = readme.split("\n").find((line) => line.replaceAll("*", "").startsWith(`| ${label} | `) && line.includes(" of "));
+    assert.equal(found?.replaceAll("*", ""), `| ${label} | ${cells.join(" | ")} |`);
+  };
+  row("Cases passed", () => true);
+  row("English", ({ language }) => language === "en");
+  row("Mexican Spanish", ({ language }) => language === "es-MX");
+  const tasks = {
+    extract: "Extract to JSON", summarize: "Summarize", rewrite: "Rewrite to a format", register: "Formal and informal",
+    mexican: "Mexican usage", translate: "Translate from English", honesty: "Admit it does not know", language: "Reply in Spanish to English text",
+  };
+  for (const [task, label] of Object.entries(tasks)) row(label, (reply) => reply.language === "es-MX" && reply.task === task);
+  const speeds = runs.map((run) => run && speedOf(run.replies).tokensPerSecond?.toFixed(1));
+  assert.ok(readme.includes(`| Tokens per second, median of these short replies | ${speeds.join(" | ")} |`));
+  const howto = readFileSync(new URL("../docs/howto/index.html", import.meta.url), "utf8");
+  const totals = runs.map((run) => run && solidCases(run.replies)).map((score) => `<td>${score?.passed} of ${score?.total}</td>`);
+  assert.ok(howto.includes(`<tr><th>Cases passed</th>${totals.join("")}</tr>`));
 });

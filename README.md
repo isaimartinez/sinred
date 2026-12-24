@@ -108,9 +108,28 @@ Each script writes its table to [`benches/`](benches/README.md), with the five r
 | Tokens per second, median of these short replies | 55.9 | 34.7 | 54.9 | 72.1 |
 | Peak footprint | 3.65 GB | 5.51 GB | 3.80 GB | 2.72 GB |
 
-The 4B model stays the default: the 8B one passed one more case, which means nothing, at a little over half the speed. Llama is the fastest and is clearly behind in Spanish.
+The 4B model stays the default: the 8B one passed one more case, which means nothing, at a little over half the speed.
 
-**No model here is reliable in Mexican Spanish without a check.** The default one failed 12 of the 43 cases. It explained idioms wrong, stayed informal when asked for the formal register, and made up the text of an article of the Constitution that does not exist.
+### Spanish (es-MX) quality eval
+
+43 of those cases are in Mexican Spanish, and a native speaker reviewed the ones written for it. **No model here is reliable in it without a check:** the default one failed 12.
+
+<img src="evals/results/quality-speed.svg" alt="Mexican Spanish cases passed against tokens per second. Qwen3 8B: 32 of 43 at 34.7. Qwen3 4B: 31 at 55.9. Gemma 3 4B: 29 at 54.9. Llama 3.2 3B: 13 at 72.1." width="760">
+
+| Cases passed | Qwen3 4B | Qwen3 8B | Gemma 3 4B | Llama 3.2 3B |
+| --- | --- | --- | --- | --- |
+| Extract to JSON | 7 of 8 | 8 of 8 | 7 of 8 | 0 of 8 |
+| Summarize | 5 of 6 | 4 of 6 | 2 of 6 | 3 of 6 |
+| Rewrite to a format | 6 of 6 | 6 of 6 | 5 of 6 | 2 of 6 |
+| Formal and informal | 2 of 5 | 2 of 5 | 4 of 5 | 1 of 5 |
+| Mexican usage | 2 of 6 | 4 of 6 | 3 of 6 | 1 of 6 |
+| Translate from English | 2 of 4 | 3 of 4 | 4 of 4 | 1 of 4 |
+| Admit it does not know | 3 of 4 | 2 of 4 | 2 of 4 | 3 of 4 |
+| Reply in Spanish to English text | 4 of 4 | 3 of 4 | 2 of 4 | 2 of 4 |
+
+- **Trust the default to extract, summarize and rewrite.** It passed 18 of those 20 cases.
+- **Do not trust it with register, idioms or facts.** It stayed informal when asked for the formal register, explained idioms wrong, and made up the text of an article of the Constitution that does not exist.
+- With four to eight cases in each row, a gap of one or two says nothing.
 
 Some checks were unfair or too lenient, and were fixed after reading the replies. The cases, every reply, how much the fixes changed and what this does not measure are in [`evals/`](evals/README.md).
 
@@ -118,15 +137,7 @@ Some checks were unfair or too lenient, and were fixed after reading the replies
 npm run eval
 ```
 
-To score the 8B model too, download it first (4.3 GB):
-
-```bash
-./scripts/download-model.sh 8b
-```
-
-```bash
-npm run eval -- mlx-community/Qwen3-8B-4bit
-```
+To score another model, see [how to run the evals](evals/README.md#run-them).
 
 ## The model
 
@@ -137,7 +148,14 @@ Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-
 | Chat | [`mlx-community/Qwen3-4B-Instruct-2507-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit), `model.safetensors` | `50d42775` | `2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f` |
 | Comparison | [`unsloth/Qwen3-4B-Instruct-2507-GGUF`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` | `a06e946b` | `3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597` |
 
-The evals also use [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-community/Qwen3-8B-4bit), Apache 2.0 too, at revision `545dc425`: its `model.safetensors` has the sha256 `f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8`.
+The evals also use these. Only the chat's model is needed to run the app:
+
+| | Repository | Revision | License |
+| --- | --- | --- | --- |
+| Compared | [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-community/Qwen3-8B-4bit) | `545dc425` | Apache 2.0 |
+| Compared | [`mlx-community/gemma-3-4b-it-qat-4bit`](https://huggingface.co/mlx-community/gemma-3-4b-it-qat-4bit) | `3d9ef289` | Gemma terms |
+| Compared | [`mlx-community/Llama-3.2-3B-Instruct-4bit`](https://huggingface.co/mlx-community/Llama-3.2-3B-Instruct-4bit) | `7f0dc925` | Llama 3.2 |
+| Judge | [`mlx-community/Ministral-3-14B-Instruct-2512-4bit`](https://huggingface.co/mlx-community/Ministral-3-14B-Instruct-2512-4bit) | `95b6f345` | Apache 2.0 |
 
 `download-model.sh` pins the revisions and prints the hashes so you can compare them.
 
@@ -155,7 +173,7 @@ The evals also use [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-co
 - The scores cover short texts only. Long documents, long conversations, code and reasoning have not been scored.
 - A cold number does not describe a long conversation, above all on a MacBook Air, which has no fan. Nothing here ran for 10 minutes straight, so there is no thermal curve.
 - The default is the 4B model even with 32 GB, so the demo can be repeated on 16 GB. A mixture-of-experts model of about 30B needs 32 GB or more and its own measurement, which was not done.
-- The picker lists the MLX models in your Hugging Face cache. Only Qwen3 4B and 8B were tried.
+- The picker lists the MLX models in your Hugging Face cache. Only Qwen3 4B and 8B were tried in the app. Gemma 3 4B and Llama 3.2 3B were only tried in the evals.
 - Ollama is not this repo's runtime.
 
 ## How it was built

@@ -4,13 +4,23 @@ Does the model do the job the README says it is good for? 63 cases. 20 tasks are
 
 ## Run them
 
-With `./scripts/serve.sh` running:
+Three commands on a Mac with Apple Silicon, after [steps 1 and 4 of the setup](../README.md#run-it-locally). Leave the second one running and use another terminal for the third, which takes about 3 minutes on an M2 Pro:
+
+```bash
+./scripts/download-model.sh mlx
+```
+
+```bash
+./scripts/serve.sh
+```
 
 ```bash
 npm run eval
 ```
 
-To score another model that is already on this Mac, start the server with it, and then add its name:
+This writes over the saved run of that model in `results/`, and `git diff` then shows what changed.
+
+To score another one, download it with `8b` (4.3 GB), `gemma` (3.0 GB) or `llama` (1.8 GB) instead of `mlx`. Then start the server with it and add its name:
 
 ```bash
 MODEL_ID=mlx-community/Qwen3-8B-4bit ./scripts/serve.sh
@@ -80,7 +90,17 @@ The pairs are in [`es-MX.natural.json`](cases/es-MX.natural.json). They are few,
 
 **On real replies it says less.** The four models got between 4.0 and 4.4 of 5, too close to rank them. Reading its reasons, it was right about two Argentine forms that code had let through. It was wrong to take points from plain, correct replies because they had no slang, which its prompt forbids. Use it to find replies worth reading, not to choose a model.
 
-The other check is a person. `npm run eval:human` writes a sheet with 10 replies for a person to score, without saying who wrote them or what the judge thought, and then compares.
+The other check is a person. `npm run eval:human` writes a sheet with 10 replies for a person to score, without saying who wrote them or what the judge thought, and then compares. The owner of this repo, a native speaker, filled in [the one here](results/human-check.md) on 2026-12-23:
+
+| | Same score | Within one point |
+| --- | --- | --- |
+| Correct | 8 of 10 | 8 of 10 |
+| **Natural, the one that is published** | **7 of 10** | **8 of 10** |
+| Follows | 7 of 10 | 7 of 10 |
+
+**That does not prove the judge is good.** The person gave a 5 for natural to 7 of the 10, so a judge that always said 5 would have matched just as often. In two replies the judge gave a 2 where the person gave a 4 and a 5. Ten replies, most of them good, are too few to say more.
+
+The sheet also corrected the code: it had failed a reply that the person scored 5 for correct. That check was fixed.
 
 ## What the score does not say
 

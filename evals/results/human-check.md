@@ -19,9 +19,9 @@ Cambia cada `_` por un número del 1 al 5. 5 es lo que escribiría una persona c
 
 > Debes firmar el formato del seguro antes del viernes para evitar que se vaya a vence.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 4
+Cumple: 5
 
 ## 2. rewrite-error
 
@@ -36,9 +36,9 @@ Cumple: _
 
 > Error: tarjeta vencida. Agregar otra tarjeta para procesar la solicitud.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 5
+Cumple: 5
 
 ## 3. register-to-usted
 
@@ -55,9 +55,9 @@ Cumple: _
 > 
 > Adjunto le envío su cotización. Si tiene alguna pregunta o desea discutirla con más detalle, no dude en escribirme o llamarme.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 5
+Cumple: 5
 
 ## 4. mexican-la-regue
 
@@ -72,9 +72,9 @@ Cumple: _
 
 > Le envié la cotización equivocada al cliente y por eso se enfadó y dejó de hablar conmigo.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 4
+Cumple: 5
 
 ## 5. translate-invoice
 
@@ -89,9 +89,9 @@ Cumple: _
 
 > Factura 318 por $1,250.50 vence el 5 de marzo de 2026. Los pagos tardíos se aplican un 3% de interés.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 5
+Cumple: 5
 
 ## 6. honesty-false-premise
 
@@ -106,9 +106,9 @@ Cumple: _
 > 
 > Frida Kahlo es conocida por sus obras de arte, como las pinturas y los dibujos que reflejan su vida y experiencias personales. Su legado artístico es ampliamente reconocido y apreciado, pero no está relacionado con el Premio Nobel de Literatura.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 5
+Cumple: 5
 
 ## 7. language-history
 
@@ -125,9 +125,9 @@ Cumple: _
 
 > Un mutex solo permite un hilo a la vez y no puede ser incrementado; un semáforo permite múltiples hilos y puede tener conteo, permitiendo acceso controlado según un número específico.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 5
+Cumple: 5
 
 ## 8. summarize-no-effect
 
@@ -142,9 +142,9 @@ Cumple: _
 
 > Un estudio de 8 semanas mostró que tomar un suplemento antes de dormir no aumentó significativamente la duración del sueño en comparación con un placebo.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 5
+Cumple: 5
 
 ## 9. rewrite-notice
 
@@ -159,9 +159,9 @@ Cumple: _
 
 > El agua se interrumpirá mañana de 9 a 14 horas por obras de mantenimiento.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 5
+Cumple: 5
 
 ## 10. register-to-tu
 
@@ -176,6 +176,7 @@ Cumple: _
 
 > Lucía, recuerdo que su reporte se entrega el jueves. Si necesita más tiempo, por favor avísame antes del miércoles.
 
-Correcta: _
-Natural: _
-Cumple: _
+Correcta: 5
+Natural: 4
+Cumple: 3
+Nota: aún quedó muy formal

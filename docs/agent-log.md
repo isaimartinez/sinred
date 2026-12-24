@@ -106,3 +106,17 @@ The first 40 cases ran again with the same model, seeds and versions. 7 or 8 rep
 
 **Noticed** by comparing the new run with the published one.
 **Rule:** never rank two models by one or two cases.
+
+## The native speaker overruled a check
+
+The checker failed a reply that explained an idiom as "got angry and stopped talking to me". The agent had banned the second half as made up. The owner scored that reply 5 of 5 for correct.
+
+**Noticed** by putting the owner's 10 scores next to the verdicts of the code, and not only next to the judge's.
+**Rule:** on what a phrase means in Mexico, the owner decides. The reply is a test now, and no total changed.
+
+## Agreement that proves nothing
+
+The judge gave the same score as the owner in 7 of 10 replies for "natural". It sounds good, but the owner gave a 5 to 7 of them: always answering 5 would have matched as often.
+
+**Noticed** by comparing the judge with the dumbest possible judge.
+**Rule:** an agreement is published next to what a constant answer would get.
