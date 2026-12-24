@@ -1,0 +1,22 @@
+[
+  {
+    "id": "short",
+    "timed": true,
+    "text": "Explain why the sky is blue during the day and red at sunset. Write at least three paragraphs."
+  },
+  {
+    "id": "long",
+    "timed": true,
+    "text": "Here is a report about a small library.\n\nThe library opened in 1962 in a former railway station, two years after the last train left. The town bought the building for the price of its roof tiles. For the first decade it had one room, one librarian and about four thousand books, most of them donated by a school that had closed. The waiting room became the reading room, and the ticket window is still where books are returned.\n\nIn 1978 a flood reached the second shelf. The staff and some forty neighbors carried the books to the church on the hill in a line that lasted all night. They lost about six hundred volumes, nearly all of them encyclopedias, which had been on the lowest shelves because of their weight. Since then nothing is kept below knee height, and the floor plan has a blue line that marks how far the water came.\n\nThe second room was added in 1991 for children. It was designed by a student of architecture who had learned to read in the building, and it has a window at the height of a five-year-old. The library measured the effect in a simple way: loans of children's books went from about nine hundred a year to more than three thousand, and they have not gone below two thousand since.\n\nComputers arrived in 1999. There were four, and people signed up on a sheet of paper for half an hour each. The sheet was kept, and it shows that most of the first users were over sixty and were writing to relatives abroad. Today there are twelve computers, but the busiest service is the repair table on Thursday evenings, where volunteers fix lamps, radios and bicycles while people wait and read.\n\nThe building now has a problem that is not water but heat. The station was made of iron and glass so that the smoke would rise, and in July the reading room passes thirty-four degrees by noon. The council has two proposals. The first is to cover the glass with a second roof, which would cost less but would make the room dark. The second is to plant trees along the old platform and open the upper windows at night, which would take about eight years to work fully. The librarian prefers the trees. The accountant prefers the roof. The children who were asked wanted both, and a train.\n\nSummarize the report for the town council, then argue for one of the two proposals, with its costs and its risks. Write at least four paragraphs."
+  },
+  {
+    "id": "code",
+    "timed": false,
+    "text": "Write a Python class for a least-recently-used cache with get and put in constant time, without using OrderedDict. Add type hints and a short test."
+  },
+  {
+    "id": "math",
+    "timed": false,
+    "text": "A tank fills through one pipe in 6 hours and through another in 4 hours, and a drain empties it in 12 hours. With all three open and the tank empty, how long does it take to fill? Show every step."
+  }
+]
