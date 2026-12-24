@@ -139,7 +139,8 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
     </tbody>
   </table></div>
   <figure class="chart"><div class="table"><img src="../../evals/results/quality-speed.svg" width="760" height="420" alt="Mexican Spanish cases passed against tokens per second. Qwen3 8B: 32 of 43 at 34.7. Qwen3 4B: 31 at 55.9. Gemma 3 4B: 29 at 54.9. Llama 3.2 3B: 13 at 72.1."></div><figcaption>Up is better, and right is faster. The 8B model passed one more case, which can be chance, at a little over half the speed. The 4B one stays as the default.</figcaption></figure>
-  <div class="stack"><h3>What the default model can be trusted with</h3><p>In Mexican Spanish it passed 18 of 20 cases of extracting, summarizing and rewriting. With the formal register, idioms and facts it passed 7 of 15. It even made up the text of an article of the Constitution that does not exist.</p><p>No model here is reliable in Mexican Spanish without a check.</p></div>
+  <div class="stack"><h3>What the default model can be trusted with</h3><p>In Mexican Spanish it passed 18 of 20 cases of extracting, summarizing and rewriting. With the formal register, idioms and facts it passed 7 of 15. It even made up the text of an article of the Constitution that does not exist.</p><p>None of these four is reliable in Mexican Spanish without a check.</p></div>
+  <div class="stack"><h3>A larger model passed them all</h3><p>Muse Glimmer 1.5 30B, uncensored, passed 63 of 63. It is not an even match: it reasons before it answers, takes 12.2 seconds to start, and peaks at 15 GB. Another model was tried before and after being uncensored, and its score barely moved: 49 of 63 and 51 of 63. See the <a href="../../README.md#three-more-models-two-of-them-uncensored">README</a>.</p></div>
 </section>
 
 <section>
@@ -209,7 +210,7 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
 
 <section>
   <h2>What is still open</h2>
-  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried in Safari or Firefox either, and the app has only been used with Qwen3 4B and 8B. The evals ran once per model, so how much the scores move from one run to another is not measured, apart from the case above.</p>
+  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried in Safari or Firefox either, and the app has only been used with Qwen3 4B and 8B. Almost every model ran the evals only once, so how much the scores move from one run to another is not measured, apart from the case above.</p>
 </section>
 
 <footer class="small"><p>Built by Isai Martinez with Claude Code: I wrote the brief, set the rules and made the design decisions. Continue with the <a href="../../README.md">README</a>, the <a href="../design/identity.md">design system</a> or the <a href="../code-system.md">code system</a>.</p></footer>

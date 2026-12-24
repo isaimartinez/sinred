@@ -120,3 +120,17 @@ The judge gave the same score as the owner in 7 of 10 replies for "natural". It 
 
 **Noticed** by comparing the judge with the dumbest possible judge.
 **Rule:** an agreement is published next to what a constant answer would get.
+
+## A download that looked slow and was stuck
+
+A model stopped arriving, and it was put down to a slow connection, with an estimate of 11 hours. The file had not grown in nine minutes, while a plain request to the same address ran at 5 MB/s.
+
+**Noticed** by comparing the file's size twice, a few seconds apart.
+**Rule:** before blaming the network, check that the file grows. The download was restarted with `HF_HUB_DISABLE_XET=1`, and every file's sha256 was compared with the published one.
+
+## A perfect score
+
+Muse Glimmer passed 63 of 63. A checker that accepts everything would give the same number.
+
+**Noticed** because no other model had passed more than 51.
+**Rule:** a perfect score is checked before it is published. Every case got the reply to another one, and all 63 failed. The replies were read too, and two translations and an invented outline of the Constitution still had mistakes that no check catches.

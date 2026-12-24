@@ -7,7 +7,7 @@ import { readMac, readProcessMemory } from "../lib/mac.ts";
 import { DEFAULT_MODEL, SERVE_COMMAND, chatBody, listModels, modelRevision } from "../lib/mlx.ts";
 import { LANGUAGES, loadCases } from "./check.ts";
 import { solidCases, writeReport, type Run } from "./report.ts";
-import { SEEDS, runCases } from "./runner.ts";
+import { SEEDS, runCases, settingsFor } from "./runner.ts";
 
 const model = process.argv[2] ?? DEFAULT_MODEL;
 const models = await listModels();
@@ -26,7 +26,7 @@ const run: Run = {
   date: new Date().toLocaleDateString("sv"),
   mlxLm,
   mlx,
-  settings: { ...settings, seeds: SEEDS },
+  settings: { ...settings, ...settingsFor(model), seeds: SEEDS },
   mac: await readMac(),
   memory: memory && { rssBytes: memory.rssBytes, footprintPeakBytes: memory.footprintPeakBytes },
   replies,
