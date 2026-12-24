@@ -42,7 +42,7 @@ async function readMemory(): Promise<ProcessMemory | null> {
   }
 }
 
-export function useChat(onFailure: () => void) {
+export function useChat(onSettled: () => void) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const abort = useRef<AbortController | null>(null);
   const nextId = useRef(1);
@@ -90,7 +90,6 @@ export function useChat(onFailure: () => void) {
         if (!response.ok || !response.body) {
           const error = (await response.json().catch(() => LOST)) as ApiError;
           patch({ state: "failed", error });
-          onFailure();
           return;
         }
 
@@ -116,7 +115,6 @@ export function useChat(onFailure: () => void) {
         // The stream closed without saying it was done: the server went down halfway.
         if (endedAt === null) {
           patch({ state: "failed", error: { ...LOST, error: "The model server cut the reply off." }, metrics: measure() });
-          onFailure();
           return;
         }
         const metrics = measure();
@@ -126,13 +124,13 @@ export function useChat(onFailure: () => void) {
           patch({ state: "stopped", metrics: measure(), memory: await readMemory() });
         } else {
           patch({ state: "failed", error: LOST, metrics: measure() });
-          onFailure();
         }
       } finally {
         abort.current = null;
+        onSettled();
       }
     },
-    [turns, onFailure],
+    [turns, onSettled],
   );
 
   const stop = useCallback(() => abort.current?.abort(), []);

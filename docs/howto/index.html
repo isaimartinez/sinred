@@ -6,22 +6,21 @@
 <meta name="description" content="The path of a message, how a reply is measured, MLX against llama.cpp on an M2 Pro, what went wrong, and seven exercises to practice.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-@font-face{font-family:Bricolage;src:url(font/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Geist;src:url(font/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;
---bg:light-dark(#edf1ee,#16201d);--surface:light-dark(#fff,#202c28);--ink:light-dark(#16211e,#eaf1ee);--mute:light-dark(#4c5b56,#a3b3ad);
---brand:light-dark(#0f4c45,#8ed6c8);--soft:light-dark(#d9e7e2,#2a3f39);--line:light-dark(#d3dcd7,#31403b);
---wait:light-dark(#b86e0b,#f0b252);--write:light-dark(#1b7f72,#5cc2b1);--focus:light-dark(#5b3fb0,#c9b6ff)}
+--bg:light-dark(#fff,#121215);--surface:light-dark(#f3f3f6,#1f1f24);--ink:light-dark(#111114,#f4f4f6);--mute:light-dark(#5f5f69,#a6a6b0);
+--line:light-dark(#e3e3e8,#2e2e35);--wait:light-dark(#85858f,#8e8e99);--write:light-dark(#2f4bff,#8e9dff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Bricolage,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
-h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.03em;font-weight:750;max-width:14ch;color:var(--brand);text-wrap:balance}
-h2{font-size:clamp(27px,3.4vw,38px);line-height:1.12;letter-spacing:-.022em;font-weight:700;max-width:24ch;text-wrap:balance}
-h3{font-size:20px;line-height:1.3;font-weight:650}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.02;letter-spacing:-.05em;font-weight:600;max-width:14ch;text-wrap:balance}
+h2{font-size:clamp(27px,3.4vw,38px);line-height:1.12;letter-spacing:-.035em;font-weight:600;max-width:24ch;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.015em;font-weight:600}
 p{max-width:66ch}
-a{color:var(--brand);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 code{font:.86em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
-img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
 figcaption{margin-top:10px}
 .small,figcaption{font-size:16px;line-height:1.5;color:var(--mute)}
 .wrap{max-width:1080px;margin:auto;padding:0 24px}
@@ -32,10 +31,10 @@ section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid var(--line);display:
 .stack{display:grid;gap:14px}
 /* The annotated trace */
 .trace{display:grid;gap:12px;margin-top:clamp(36px,6vw,64px)}
-.trace .strip{display:flex;height:34px}
-.wait{background:repeating-linear-gradient(115deg,var(--wait) 0 5px,transparent 5px 10px);border:1.5px solid var(--wait)}
-.write{background:var(--write)}
-.trace .strip .wait{flex:257 0 0}.trace .strip .write{flex:253 0 0;border-radius:0 5px 5px 0}
+.trace .strip{display:flex;gap:4px;height:26px}
+.wait{background:repeating-linear-gradient(115deg,var(--wait) 0 5px,transparent 5px 10px);border-radius:99px}
+.write{background:var(--write);border-radius:99px}
+.trace .strip .wait{flex:257 0 0}.trace .strip .write{flex:253 0 0}
 .trace .notes{display:grid;grid-template-columns:257fr 253fr;gap:0;font-size:16px;line-height:1.45;color:var(--mute)}
 .trace .notes>div{padding-right:16px}
 .trace b{display:block;color:var(--ink);font-size:clamp(20px,2.6vw,28px);line-height:1.2;letter-spacing:-.015em}
@@ -43,27 +42,27 @@ section{padding:clamp(40px,6vw,76px) 0;border-top:1px solid var(--line);display:
 .path{list-style:none;counter-reset:step;display:grid;gap:0}
 .path li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,17rem) minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
 .path li:first-child{border-top:0;padding-top:0}
-.path li::before{content:counter(step);font-size:28px;font-weight:700;line-height:1.1;color:var(--write)}
+.path li::before{content:counter(step);font-size:28px;font-weight:600;line-height:1.1;letter-spacing:-.03em}
 .path p{color:var(--mute)}
 /* Bars */
 .bars{display:grid;gap:26px}
 .bars .group{display:grid;gap:8px}
 .row{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 7.5rem;gap:14px;align-items:center}
-.row i{display:block;height:24px;width:calc(var(--v)*1%);background:var(--write);border-radius:0 4px 4px 0}
+.row i{display:block;height:20px;width:calc(var(--v)*1%);background:var(--write);border-radius:99px}
 .row.other i{background:none;border:1.5px solid var(--write)}
 .row span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .table{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.5}
 th,td{text-align:left;vertical-align:top;padding:12px 24px 12px 0;border-top:1px solid var(--line)}
-th{font-weight:650}
+th{font-weight:600}
 thead th{border-top:0;color:var(--mute);font-weight:500}
 /* Exercises */
 .practice{list-style:none;display:grid}
 .practice li{padding:22px 0;border-top:1px solid var(--line);display:grid;gap:8px}
 .practice li:first-child{border-top:0;padding-top:0}
 details{max-width:66ch}
-summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
-details p{padding:12px 16px;background:var(--surface);border-radius:10px}
+summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+details p{padding:12px 16px;background:var(--surface);border-radius:14px}
 footer{padding:32px 0 64px;border-top:1px solid var(--line)}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}
 .path li{grid-template-columns:36px minmax(0,1fr)}.path li p{grid-column:2}
@@ -96,7 +95,7 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
   </ol>
   <div class="two">
     <figure><img src="img/screen.jpg" width="1024" height="768" alt="The app with two replies and their traces on the same scale"><figcaption>Two replies on one scale. You can compare the bars before reading the numbers.</figcaption></figure>
-    <figure><img src="img/offline.jpg" width="1024" height="768" alt="The Offline panel, with the path from the browser to the app and from the app to the model"><figcaption>"Offline" shows the path and says whether the Mac is online. It does not turn off Wi-Fi.</figcaption></figure>
+    <figure><img src="img/this-mac.jpg" width="1024" height="768" alt="The panel under On this Mac, with the path from the browser to the app and from the app to the model"><figcaption>"On this Mac" shows the path, the memory, and whether the Mac is online. It does not turn off Wi-Fi.</figcaption></figure>
   </div>
 </section>
 
@@ -121,7 +120,21 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
       <div class="row"><span>MLX</span><i style="--v:78.6"></i><span>403.6</span></div>
       <div class="row other"><span>llama.cpp</span><i style="--v:100"></i><span>513.4</span></div></div>
   </div>
-  <p class="small">Each group has its own scale. These are two different quantizations, MLX 4-bit and Q4_K_M, so this compares each whole package. In the chat the speed was lower, 52.3 to 57.2, and the cause was not investigated. The runs are in <a href="../../benches/README.md">benches</a>.</p>
+  <p class="small">Each group has its own scale. These are two different quantizations, MLX 4-bit and Q4_K_M, so this compares each whole package. In the chat the speed was lower, 52 to 58, and the cause was not investigated. The runs are in <a href="../../benches/README.md">benches</a>.</p>
+</section>
+
+<section>
+  <h2>Are the answers any good?</h2>
+  <p>20 short tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish. Code judges the replies, and a case passes only if three tries out of three pass.</p>
+  <div class="table"><table>
+    <thead><tr><th>On the same Mac</th><th>Qwen3 4B, the default</th><th>Qwen3 8B</th></tr></thead>
+    <tbody>
+      <tr><th>Cases passed</th><td>37 of 40</td><td>39 of 40</td></tr>
+      <tr><th>Generation</th><td>65.2 tokens/s</td><td>36.2 tokens/s</td></tr>
+      <tr><th>Peak footprint</th><td>3.20 GB</td><td>5.27 GB</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two cases out of 40 can be chance, so the 4B model stays as the default. Five checks turned out to be unfair and were fixed after reading the replies; before that the scores were 35 and 37. The whole story is in the <a href="../../evals/README.md">evals</a>.</p>
 </section>
 
 <section>
@@ -129,12 +142,12 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
   <div class="table"><table>
     <thead><tr><th>Decision</th><th>Why</th><th>What you lose</th></tr></thead>
     <tbody>
-      <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Quality. A larger model reasons better</td></tr>
+      <tr><th>4B by default, even with 32 GB</th><td>The demo has to be repeatable on a 16 GB Mac</td><td>Two cases of 40 in the evals. Long reasoning was not scored</td></tr>
       <tr><th>Next.js in the middle</th><td>The browser never touches the model, and limits have one place to live</td><td>One more hop, inside the same machine</td></tr>
       <tr><th>The stopwatch in the browser</th><td>It measures what the person waits for</td><td>It is not directly comparable with a benchmark</td></tr>
       <tr><th>The model's revision pinned by hash</th><td>Two people measure the same bytes</td><td>It has to be updated by hand</td></tr>
       <tr><th>Minimal Markdown, no library</th><td>About fifty lines you can read in full</td><td>Lists and tables stay as text</td></tr>
-      <tr><th>The typeface inside the package</th><td>Asking Google for it would break the offline demo</td><td>78 KB in the repo for this page</td></tr>
+      <tr><th>The typeface inside the package</th><td>Asking Google for it would break the offline demo</td><td>29 KB in the repo for this page</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -164,19 +177,19 @@ footer{padding:32px 0 64px;border-top:1px solid var(--line)}
       <details><summary>Hint</summary><p>Start by measuring <code>mlx_lm.server</code> with <code>curl</code>, without Next.js. Then remove <code>top_p</code> and <code>top_k</code>.</p></details></li>
     <li><h3>5. Measure 10 minutes straight</h3><p>A script that keeps asking for replies and saves the speed of each. It is the thermal curve this repo is missing.</p>
       <details><summary>Hint</summary><p>Always send the same message with no history, so that only the temperature changes. Note whether the Mac is plugged in.</p></details></li>
-    <li><h3>6. Try another model</h3><p>Download an 8B one in MLX format, pick it in the app and measure it. If it is one that reasons before answering, you will see a long silence: make the screen explain it.</p>
-      <details><summary>Hint</summary><p>The reasoning arrives in another field of the <code>delta</code>, which <code>lib/sse.ts</code> ignores today.</p></details></li>
-    <li><h3>7. Score the answers</h3><p>The app warns that quality has not been scored. Write 20 cases of summarizing, rewriting and extracting, each with an answer that can be checked, and publish how many pass.</p>
-      <details><summary>Hint</summary><p>Start with extracting: "what day is the appointment?" checks itself. Run each case three times, because the temperature is not zero.</p></details></li>
+    <li><h3>6. Let a model think first</h3><p>Qwen3 8B can reason before it answers, and here that is turned off. Turn it on: you will see a long silence. Make the screen explain it, and see if the score changes.</p>
+      <details><summary>Hint</summary><p>The switch is <code>enable_thinking</code> in <code>lib/mlx.ts</code>. The reasoning arrives in another field of the <code>delta</code>, which <code>lib/sse.ts</code> ignores today.</p></details></li>
+    <li><h3>7. Make the evals harder</h3><p>Both models pass almost everything, so these cases hardly tell them apart. Write five that the 4B model fails and that a person would find fair.</p>
+      <details><summary>Hint</summary><p>Try longer texts, or two facts that have to be combined. Write the good and the bad reply first, and check only what the prompt asks for.</p></details></li>
   </ol>
 </section>
 
 <section>
   <h2>What is still open</h2>
-  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried with another model either, or in Safari or Firefox.</p>
+  <p>It has not been tried on a 16 GB Mac, on a MacBook Air, or with Wi-Fi actually off: the offline test blocked the two processes from reaching out. It has not been tried in Safari or Firefox either, or with a model other than Qwen3 4B and 8B.</p>
 </section>
 
-<footer class="small"><p>The code was written with Claude Code from a brief by Isai Martinez. Continue with the <a href="../../README.md">README</a>, the <a href="../design/identity.md">design system</a> or the <a href="../code-system.md">code system</a>.</p></footer>
+<footer class="small"><p>Built by Isai Martinez with Claude Code: I wrote the brief, set the rules and made the design decisions. Continue with the <a href="../../README.md">README</a>, the <a href="../design/identity.md">design system</a> or the <a href="../code-system.md">code system</a>.</p></footer>
 </div>
 </body>
 </html>

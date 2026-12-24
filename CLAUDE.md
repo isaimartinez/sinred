@@ -7,6 +7,7 @@ A local Next.js chat on top of `mlx_lm.server`. Start every session by reading t
 | `README.md` | Setup, measurements and limits |
 | `docs/code-system.md` | Where each file goes, and which way imports go. Read it before adding one |
 | `docs/design/identity.md` | Colors, type, the trace and the voice |
+| `evals/README.md` | How the answers are scored |
 | `docs/agent-log.md` | What went wrong |
 
 ## What does not change
@@ -18,7 +19,7 @@ A local Next.js chat on top of `mlx_lm.server`. Start every session by reading t
 
 ## Rules
 
-- Everything in the repository and on GitHub is in English: docs, comments, the interface and commits. `scripts/gate.sh` checks it.
+- Everything in the repository and on GitHub is in English: docs, comments, the interface and commits. `scripts/gate.sh` checks it. The evals' Spanish cases and the replies to them are the only exception.
 - Never invent a result. If something was not checked, say so: "not measured", "not tried".
 - A number comes with its Mac, its date and its counter. Never copy one from another machine.
 - A check is not trusted until it has been seen failing.
@@ -34,5 +35,6 @@ A local Next.js chat on top of `mlx_lm.server`. Start every session by reading t
 ```bash
 npm run dev          # the app, at http://127.0.0.1:4317
 ./scripts/serve.sh   # the model, at http://127.0.0.1:8080
+npm run eval         # score the model's answers
 ./scripts/gate.sh    # every check
 ```

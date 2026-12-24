@@ -57,6 +57,22 @@ export async function listModels(): Promise<string[] | null> {
   }
 }
 
+/** What every request sends. The evals use it too, so they score what the chat does. */
+export function chatBody(model: string, messages: ChatMessage[]) {
+  return {
+    model,
+    messages,
+    max_tokens: MAX_TOKENS,
+    // The values the Qwen3 4B Instruct 2507 model card recommends.
+    temperature: 0.7,
+    top_p: 0.8,
+    top_k: 20,
+    // Some models reason in a hidden field before they answer, and the screen would
+    // look frozen. Templates without this switch ignore it.
+    chat_template_kwargs: { enable_thinking: false },
+  };
+}
+
 /** Asks for a streamed reply. The caller forwards the body as it is. */
 export function streamChat(model: string, messages: ChatMessage[], signal: AbortSignal): Promise<Response> {
   return fetch(new URL("/v1/chat/completions", mlxBaseUrl()), {
@@ -64,17 +80,7 @@ export function streamChat(model: string, messages: ChatMessage[], signal: Abort
     redirect: "error",
     signal,
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      model,
-      messages,
-      stream: true,
-      stream_options: { include_usage: true },
-      max_tokens: MAX_TOKENS,
-      // The values the Qwen3 4B Instruct 2507 model card recommends.
-      temperature: 0.7,
-      top_p: 0.8,
-      top_k: 20,
-    }),
+    body: JSON.stringify({ ...chatBody(model, messages), stream: true, stream_options: { include_usage: true } }),
   });
 }
 

@@ -1,8 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { ChatPanel } from "@/components/chat-panel";
-import { MetricsPanel } from "@/components/metrics-panel";
-import { ModelStatus } from "@/components/model-status";
+import { MacStatus } from "@/components/mac-status";
 import type { ApiError, Health, SystemMetrics } from "@/lib/types";
 import { useChat } from "@/lib/use-chat";
 
@@ -13,7 +12,6 @@ export default function Page() {
   const [healthError, setHealthError] = useState<ApiError | null>(null);
   const [system, setSystem] = useState<SystemMetrics | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
-  const [selected, setSelected] = useState<number | null>(null);
 
   const check = useCallback(async () => {
     try {
@@ -43,25 +41,21 @@ export default function Page() {
     return () => clearInterval(timer);
   }, [ready, check]);
 
+  // Asked again after every reply, so the memory in the top bar is the current one.
   const { turns, busy, send, stop } = useChat(check);
   const model = picked ?? health?.defaultModel ?? "";
-  const shown = turns.find((turn) => turn.id === selected) ?? turns.at(-1) ?? null;
 
   return (
     <div className="app">
-      <ModelStatus health={health} model={model} onModel={setPicked} busy={busy} />
-      <MetricsPanel turn={shown} health={health} system={system} />
+      <MacStatus health={health} system={system} />
       <ChatPanel
         turns={turns}
         busy={busy}
         health={health}
+        model={model}
         healthError={healthError}
-        selected={shown?.id ?? null}
-        onSelect={setSelected}
-        onSend={(text) => {
-          setSelected(null);
-          void send(text, model);
-        }}
+        onModel={setPicked}
+        onSend={(text) => void send(text, model)}
         onStop={stop}
         onRetry={() => void check()}
       />

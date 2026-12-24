@@ -4,25 +4,27 @@ How Sinred looks and sounds. How the code is organized is in [`code-system.md`](
 
 ## Idea
 
-A measuring instrument on the desk, not a console. The conversation comes first, and the numbers stay in view without competing with it.
+**The conversation takes everything.** There is no side panel. The numbers live under the reply they measure, and the model is chosen where you write.
 
 - **One signature: the trace.** The bar under each reply separates waiting time, striped, from writing time, solid. All traces share one scale, and the longest takes the full width. It is only for measured time, never decoration and never a loading bar.
-- **One brand color, petrol.** Amber means waiting and nothing else.
-- **Flat.** No shadows, no gradients, no cards. Areas are separated by a line or by the tone of the background.
-- **Big numbers only where they are compared:** speed, first text and memory. The rest goes in a list.
+- **One color, blue, and it only means writing time.** Never a button, a link or a highlight. Everything else is black, white and grey.
+- **Space instead of lines.** The only outlines are the composer and the open panel. Dividers separate rows of data and nothing else.
+- **Detail on demand.** Speed, wait and total are always visible. Tapping them opens the rest.
 
-Avoid: neon green on black, text that imitates a terminal, sparkles or robots, and "thinking" animations. The trace already says how long it has been.
+Avoid: gradients, shadows, sparkles or robots, and "thinking" animations. The trace already says how long it has been.
+
+This is the second identity. The first one, in petrol and amber with a metrics panel, is in the git history. Three directions were drawn on the same screen before choosing this one.
 
 ## What comes first
 
 | Rule | What it means |
 | --- | --- |
 | **1. What blocks the app goes on top** | If the server or the model is missing, that is the first thing in the conversation, with the exact command and a button to copy it |
-| **2. The three metrics are always visible** | On a narrow screen they sit in one row above the conversation, and the rest opens with "Show details" |
-| **3. A missing value is drawn as "–"** | Never as zero. A stopped reply says that its tokens were not counted |
-| **4. A limit is stated where it matters** | The note about answer quality is next to where you write |
+| **2. Every reply shows its three times** | Speed, first text and total, under the reply and without opening anything. The memory in use is in the top bar |
+| **3. A missing value is never zero** | It is left out, or drawn as "–" in a list. A stopped reply says that its tokens were not counted |
+| **4. A limit is stated where it matters** | The model's score in the evals is right below where you write |
 
-To check it, open the app at 375 × 812, scroll nothing, and answer: can I write? Do I see the three numbers? Do I know what is missing?
+To check it, open the app at 375 × 812, send a message, and answer: can I write? Do I see how long it took? Do I know what is missing?
 
 ## Colors
 
@@ -30,21 +32,20 @@ Two themes with the same roles. The app follows the system.
 
 | Role | Day | Night | Use |
 | --- | --- | --- | --- |
-| `background` | `#EDF1EE` | `#16201D` | Page |
-| `surface` | `#FFFFFF` | `#202C28` | Controls, code, the selected trace |
-| `text` | `#16211E` | `#EAF1EE` | Text |
-| `text-muted` | `#4C5B56` | `#A3B3AD` | Secondary text and units |
-| `primary` | `#0F4C45` | `#8ED6C8` | Main action and wordmark |
-| `primary-pressed` | `#0A3731` | `#78C2B3` | Main action while pressed |
-| `on-primary` | `#FFFFFF` | `#0C2B26` | Text on `primary` |
-| `primary-soft` | `#D9E7E2` | `#2A3F39` | Your messages and open buttons |
-| `border` | `#6B7C76` | `#7C8F88` | Edge of anything you tap or type in |
-| `divider` | `#D3DCD7` | `#31403B` | Lines between areas. Never the edge of a control |
-| `wait` | `#B86E0B` | `#F0B252` | Waiting time |
-| `write` | `#1B7F72` | `#5CC2B1` | Writing time |
-| `error` | `#A12A1E` | `#FFA79A` | Text of a problem |
-| `error-soft` | `#F8E3DF` | `#43241F` | Behind a problem |
-| `focus` | `#5B3FB0` | `#C9B6FF` | Focus ring only: 3 px, 3 px away from the control |
+| `background` | `#FFFFFF` | `#121215` | Page |
+| `surface` | `#F3F3F6` | `#1F1F24` | Your messages, code, quiet buttons |
+| `text` | `#111114` | `#F4F4F6` | Text |
+| `text-muted` | `#5F5F69` | `#A6A6B0` | Secondary text and units |
+| `primary` | `#111114` | `#F4F4F6` | Main action |
+| `primary-pressed` | `#3A3A42` | `#CFCFD8` | Main action while pressed |
+| `on-primary` | `#FFFFFF` | `#121215` | Text on `primary` |
+| `border` | `#8A8A94` | `#777782` | Edge of the composer and the open panel |
+| `divider` | `#E3E3E8` | `#2E2E35` | Between rows of data, and behind a disabled button |
+| `wait` | `#85858F` | `#8E8E99` | Waiting time |
+| `write` | `#2F4BFF` | `#8E9DFF` | Writing time |
+| `error` | `#B3261E` | `#FFB1A8` | Text of a problem |
+| `error-soft` | `#FCECEA` | `#3B1D1B` | Behind a problem |
+| `focus` | `#111114` | `#F4F4F6` | Focus ring |
 
 ### Measured contrast
 
@@ -52,27 +53,28 @@ Two themes with the same roles. The app follows the system.
 
 | Pair | Day | Night | Needs |
 | --- | --- | --- | --- |
-| `text-muted` on `divider` | 5.10 | 4.98 | 4.5 |
-| `error` on `error-soft` | 5.94 | 7.44 | 4.5 |
-| `text-muted` on `background` | 6.26 | 7.63 | 4.5 |
-| `wait` on `background` | 3.49 | 8.89 | 3 |
-| `border` on `background` | 3.86 | 4.88 | 3 |
-| `write` on `background` | 4.25 | 7.79 | 3 |
+| `text-muted` on `divider` | 4.93 | 5.58 | 4.5 |
+| `text-muted` on `surface` | 5.69 | 6.80 | 4.5 |
+| `error` on `error-soft` | 5.70 | 8.78 | 4.5 |
+| `border` on `surface` | 3.08 | 3.70 | 3 |
+| `wait` on `surface` | 3.29 | 5.06 | 3 |
+| `write` on `surface` | 5.30 | 6.57 | 3 |
 
 Waiting and writing never differ by color alone: one is striped, and both are written out below the bar.
 
 ## Typography
 
-One family, **Bricolage Grotesque**, with its optical size axis: open in small text and tight in the numbers. It comes from an npm package and not from Google Fonts, because the app has to open offline. Code uses the system's monospace.
+One family, **Geist**, in three weights: 400, 500 and 600. It comes from an npm package and not from Google Fonts, because the app has to open offline. Code uses the system's monospace.
 
 | Use | Size | Weight |
 | --- | --- | --- |
-| Title of the empty screen | 34 to 52 | 700 |
-| Number | 46, and 26 on a narrow screen | 700 |
-| Wordmark | 26 | 750 |
-| Text | 17 / 1.55 | 400 |
-| Buttons | 17 | 600 to 650 |
-| Secondary | 15. Nothing is smaller | 400 |
+| Title of the empty screen | 34 to 48, tracking -0.045em | 600 |
+| Title of the panel | 20 | 600 |
+| Wordmark | 19 | 600 |
+| Text | 17 / 1.6 | 400 |
+| Main button | 15 | 600 |
+| Numbers of a reply | 14, tabular | 600, and 400 for the units |
+| Secondary | 14. Only the path's addresses on a phone are smaller, 13 | 400 to 500 |
 
 Sentence case everywhere, buttons included.
 
@@ -80,10 +82,10 @@ Sentence case everywhere, buttons included.
 
 | Group | Values |
 | --- | --- |
-| Touch targets | 44 minimum, 52 to write and send |
-| Radius | 10 for controls, 16 for messages and notices |
+| Touch targets | 44 minimum |
+| Radius | 22 for buttons and messages, 26 for the composer and the panel, 14 for blocks inside them |
 | Reading width | 720 |
-| Metrics panel | 340. Under 860 it moves to the top, in a row |
+| Trace | 6 high |
 
 ## Motion
 

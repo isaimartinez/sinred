@@ -4,7 +4,9 @@
 
 A Next.js chat that talks only to a language model running on your Mac, with [MLX](https://github.com/ml-explore/mlx). Every reply shows its speed, its wait and its memory. There is no cloud API and there are no keys. The name is Spanish for "no network".
 
-<img src="docs/howto/img/screen.jpg" alt="The app with two replies. Under each one, a bar separates waiting time from writing time. On the right: speed, time to first text and memory." width="820">
+<img src="docs/howto/img/demo.gif" alt="The app answers two messages. Under each reply, a bar separates waiting time from writing time, next to its speed, its wait and its total. The memory in use is in the top bar." width="820">
+
+<sub>Recorded in real time on the MacBook Pro M2 Pro described below.</sub>
 
 The bar under each reply is its time: the striped part is the wait until the first text, the solid part is how long it took to write. All bars share one scale, so you can compare them at a glance.
 
@@ -55,7 +57,7 @@ The model goes to the Hugging Face cache (`~/.cache/huggingface`) and the GGUF t
 2. Turn off the Mac's Wi-Fi.
 3. Send a message. It should answer just the same.
 
-The **Offline** button in the app shows the path of a message, and whether the Mac is online at that moment. It does not turn off Wi-Fi.
+The **On this Mac** button in the app shows the path of a message, the memory in use, and whether the Mac is online at that moment.
 
 **What was checked:** on 2026-12-23 both processes ran in a macOS sandbox that denied every connection except to localhost, and the chat gave a full answer. It has not been tried with Wi-Fi actually off.
 
@@ -74,7 +76,7 @@ On a MacBook Pro with an Apple M2 Pro, 32 GB and macOS 27.2.1, plugged in. It ha
 
 Here MLX writes faster and llama.cpp reads faster. These are two different quantizations of the same model, so the table compares each whole package, not only the engines. **Do not compare the two footprints:** llama.cpp's leaves out the weights, which it reads as a mapped file.
 
-In the chat, nine short replies that day ran at 52.3 to 57.2 tokens/s, with 183 to 322 ms to the first text. That is slower than the benchmark, and the cause was not investigated.
+In the chat, the short replies written down that day ran at 52 to 58 tokens/s, with 183 to 322 ms to the first text once the model was loaded. That is slower than the benchmark, and the cause was not investigated.
 
 ### Run the benchmarks
 
@@ -94,7 +96,37 @@ brew install llama.cpp
 
 Each script writes its table to [`benches/`](benches/README.md), with the five runs and your Mac's details.
 
-### The model
+## Are the answers any good?
+
+20 short tasks of extracting, summarizing and rewriting, each in English and in Mexican Spanish. Code judges every reply, and a case passes only if three tries out of three pass. Same Mac, 2026-12-23:
+
+| | Qwen3 4B, the default | Qwen3 8B |
+| --- | --- | --- |
+| **Cases passed** | **37 of 40** | **39 of 40** |
+| English | 19 of 20 | 19 of 20 |
+| Mexican Spanish | 18 of 20 | 20 of 20 |
+| Generation | 65.2 tokens/s | 36.2 tokens/s |
+| Peak footprint | 3.20 GB | 5.27 GB |
+
+For short tasks like these, the 4B model is enough: the 8B one passed two more cases, which can be chance with only 40, at a little over half the speed. The 4B's three failures are worth knowing: it turned 93 of 150 people into 93%, it renamed a JSON key, and it went over a length limit.
+
+Five checks turned out to be unfair and were fixed after reading the replies. With the original ones the scores were 35 and 37. The cases, every reply and what this does not measure are in [`evals/`](evals/README.md).
+
+```bash
+npm run eval
+```
+
+To score the 8B model too, download it first (4.3 GB):
+
+```bash
+./scripts/download-model.sh 8b
+```
+
+```bash
+npm run eval -- mlx-community/Qwen3-8B-4bit
+```
+
+## The model
 
 Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), under the Apache 2.0 license.
 
@@ -102,6 +134,8 @@ Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-
 | --- | --- | --- | --- |
 | Chat | [`mlx-community/Qwen3-4B-Instruct-2507-4bit`](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit), `model.safetensors` | `50d42775` | `2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f` |
 | Comparison | [`unsloth/Qwen3-4B-Instruct-2507-GGUF`](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF), `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` | `a06e946b` | `3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597` |
+
+The evals also use [`mlx-community/Qwen3-8B-4bit`](https://huggingface.co/mlx-community/Qwen3-8B-4bit), Apache 2.0 too, at revision `545dc425`: its `model.safetensors` has the sha256 `f2d29621aab300336ad645567ff38c42aac755513006ef4e8a579cf7ef5256d8`.
 
 `download-model.sh` pins the revisions and prints the hashes so you can compare them.
 
@@ -116,10 +150,10 @@ Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-
 - `mlx_lm.server` is not a production server. It says so when it starts.
 - Both servers listen on this machine only. Do not expose them to the network.
 - A 4B model is good for focused conversation, summarizing, rewriting and extracting data. It does not replace a large model for long reasoning, hard code or recent facts.
-- The quality of its answers has not been scored here, in English or in Mexican Spanish.
+- The scores cover short texts only. Long documents, long conversations, code and reasoning have not been scored.
 - A cold number does not describe a long conversation, above all on a MacBook Air, which has no fan. Nothing here ran for 10 minutes straight, so there is no thermal curve.
 - The default is the 4B model even with 32 GB, so the demo can be repeated on 16 GB. A mixture-of-experts model of about 30B needs 32 GB or more and its own measurement, which was not done.
-- The picker lists the MLX models in your Hugging Face cache. Only the 4B one was tried.
+- The picker lists the MLX models in your Hugging Face cache. Only Qwen3 4B and 8B were tried.
 - Ollama is not this repo's runtime.
 
 ## How it was built
@@ -132,8 +166,10 @@ Both files come from [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-
 | What went wrong, and the rule each mistake left | [docs/agent-log.md](docs/agent-log.md) |
 | The rules for working here with agents | [CLAUDE.md](CLAUDE.md) |
 
-`./scripts/gate.sh` runs every check, and GitHub runs it on each pull request. The code was written with Claude Code from a brief by Isai Martinez.
+`./scripts/gate.sh` runs every check, and GitHub runs it on each pull request.
+
+Built by Isai Martinez with Claude Code: I wrote the brief, set the rules and made the design decisions.
 
 ## Licenses
 
-The code is [MIT](LICENSE). The model is not in the repo and has its own license, Apache 2.0. The typeface is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage), under the SIL Open Font License 1.1.
+The code is [MIT](LICENSE). The model is not in the repo and has its own license, Apache 2.0. The typeface is [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License 1.1.

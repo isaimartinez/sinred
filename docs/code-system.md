@@ -21,9 +21,10 @@ app/
   api/health/         whether there is a server, which models and which version
   api/metrics/        the process's memory and the Mac's details
 components/
-  chat-panel.tsx      conversation, trace, notices and composer
-  metrics-panel.tsx   the numbers of the selected reply
-  model-status.tsx    wordmark, model picker and "Offline"
+  chat-panel.tsx      conversation, notices, model picker and composer
+  reply-metrics.tsx   the trace, its numbers and the details of a reply
+  mac-status.tsx      top bar: memory, the path of a message and the Mac
+  facts.tsx           a list of names and values
 lib/
   mlx.ts              server: the only door to mlx_lm.server
   mac.ts              server: chip, macOS and the process's memory
@@ -31,10 +32,12 @@ lib/
   metrics.ts          pure: the arithmetic and the formats
   sse.ts              pure: reads the stream
   text.ts             pure: the minimal Markdown
+  scores.json         written by the evals: what the note by the composer says
   types.ts            what crosses between server and browser
 scripts/              download, serve, measure and check
 tests/                one file per subject, with node --test
 benches/              the tables the scripts write
+evals/                the cases, the checker and every reply that was scored
 ```
 
 The brief asked for `lib/mlx.ts` and `lib/metrics.ts`. The rest was split out because `mac.ts` uses Node modules that must not reach the browser, and because pure code is easy to test alone.
@@ -60,9 +63,10 @@ Nothing on the browser's side imports `mlx.ts` or `mac.ts`. The two sides talk o
 | --- | --- |
 | A color, or a size used more than once | `:root` in `app/globals.css`, and its row in `identity.md` |
 | A new pair of colors | Also `tests/contrast.test.ts` |
-| A new detail of the Mac | `lib/mac.ts`, `Mac` in `types.ts` and a row in `metrics-panel.tsx` |
+| A new detail of the Mac | `lib/mac.ts`, `Mac` in `types.ts` and a row in `mac-status.tsx` |
 | A new metric per reply | `replyMetrics` in `lib/metrics.ts`, with its test |
-| A model parameter | `streamChat` in `lib/mlx.ts` |
+| A model parameter | `chatBody` in `lib/mlx.ts`. The chat and the evals share it, so run the evals again |
+| A new eval case | Both files in `evals/cases/`, with a good and a bad reply |
 | A personal setting | `.env`, with its line in `.env.example` |
 | A state of the conversation | `Turn` in `lib/use-chat.ts` |
 

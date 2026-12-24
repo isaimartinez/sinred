@@ -43,3 +43,10 @@ The brief asked for a Spanish README and interface, and also for this repo to fo
 
 **Noticed** by the owner, after it was public.
 **Rule:** when two instructions disagree, ask before publishing. `scripts/gate.sh` now fails on Spanish text.
+
+## Good answers were marked wrong
+
+The first eval run gave the 4B model 35 of 40. Two of the five failures were the checker's: it did not know a normal way of saying "interruption", and it applied a word limit the prompt never mentioned. The 8B run then showed two more of the same kind: a correct percentage, and a banned word the prompt did not ban.
+
+**Noticed** by reading all the replies, the ones that passed too, before publishing the score.
+**Rule:** read the replies before believing the score, and check only what the prompt asks for. A fix applies to every model, and the old score is told.
