@@ -1,9 +1,51 @@
 // Turns the saved replies into evals/results/README.md. It judges nothing again.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { LANGUAGES, TASKS, type Language, type Task } from "./check.ts";
+import type { Mac, ProcessMemory } from "../lib/types.ts";
+import { LANGUAGES, TASKS, check, type Case, type Language, type Task } from "./check.ts";
 
-export type Reply = { language: Language; id: string; task: Task; seed: number; reply: string; problems: string[] };
-export type Run = { model: string; date: string; mlxLm: string; mlx: string; replies: Reply[] };
+export type Timing = {
+  firstTextMs: number | null;
+  totalMs: number;
+  tokens: number | null;
+  tokensPerSecond: number | null;
+  promptTokens: number | null;
+  /** The second and third tries reuse the prompt of the first, so their first text comes sooner. */
+  cachedTokens: number | null;
+};
+
+export type Reply = {
+  language: Language;
+  id: string;
+  task: Task;
+  seed: number;
+  reply: string;
+  problems: string[];
+  /** null if the request failed. Missing in the runs from before the runner measured. */
+  timing?: Timing | null;
+};
+
+export type Run = {
+  model: string;
+  date: string;
+  mlxLm: string;
+  mlx: string;
+  // The runs from before the runner measured do not have these.
+  revision?: string | null;
+  settings?: Record<string, unknown>;
+  mac?: Mac;
+  memory?: Pick<ProcessMemory, "rssBytes" | "footprintPeakBytes"> | null;
+  replies: Reply[];
+};
+
+/** The two problems that come from the run and not from the text. */
+export const CUT = "cut at the token limit";
+export const FAILED = "the request failed: ";
+
+/** Today's verdict on a saved reply. What happened during the run stays. */
+export function judgeAgain(reply: Reply, item: Case): string[] {
+  if (reply.problems.some((problem) => problem.startsWith(FAILED))) return reply.problems;
+  return [...check(item, reply.language, reply.reply), ...reply.problems.filter((problem) => problem === CUT)];
+}
 
 const RESULTS = new URL("./results/", import.meta.url);
 // The app shows each model's score next to the composer, and reads it from here.

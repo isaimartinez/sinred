@@ -3,11 +3,20 @@
 export type StreamEvent =
   | { type: "text"; text: string }
   | { type: "finish"; reason: string }
-  | { type: "usage"; completionTokens: number };
+  | {
+      type: "usage";
+      completionTokens: number;
+      promptTokens: number | null;
+      /** The part of the prompt the server had already read for an earlier request. */
+      cachedTokens: number | null;
+      /** The versions of mlx-lm, mlx and macOS, as the server gives them. */
+      runtime: string;
+    };
 
 type Chunk = {
   choices?: { delta?: { content?: string | null }; finish_reason?: string | null }[];
-  usage?: { completion_tokens?: number };
+  usage?: { completion_tokens?: number; prompt_tokens?: number; prompt_tokens_details?: { cached_tokens?: number } };
+  system_fingerprint?: string;
 };
 
 function eventsOf(chunk: Chunk): StreamEvent[] {
@@ -16,7 +25,13 @@ function eventsOf(chunk: Chunk): StreamEvent[] {
   if (choice?.delta?.content) events.push({ type: "text", text: choice.delta.content });
   if (choice?.finish_reason) events.push({ type: "finish", reason: choice.finish_reason });
   if (typeof chunk.usage?.completion_tokens === "number") {
-    events.push({ type: "usage", completionTokens: chunk.usage.completion_tokens });
+    events.push({
+      type: "usage",
+      completionTokens: chunk.usage.completion_tokens,
+      promptTokens: chunk.usage.prompt_tokens ?? null,
+      cachedTokens: chunk.usage.prompt_tokens_details?.cached_tokens ?? null,
+      runtime: chunk.system_fingerprint ?? "",
+    });
   }
   return events;
 }

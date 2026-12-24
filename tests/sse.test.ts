@@ -13,7 +13,7 @@ test("reads text, the end and the token count, and ignores keepalives", () => {
   assert.deepEqual(parse(`: keepalive 13/14\n\n${text("Hello")}${end}${usage}data: [DONE]\n\n`), [
     { type: "text", text: "Hello" },
     { type: "finish", reason: "stop" },
-    { type: "usage", completionTokens: 11 },
+    { type: "usage", completionTokens: 11, promptTokens: 14, cachedTokens: null, runtime: "" },
   ]);
 });
 

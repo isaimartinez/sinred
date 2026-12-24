@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LANGUAGES, SHARED_TASKS, TASKS, check, loadCases, messagesOf, type Case, type Task } from "../evals/check.ts";
-import { SCORES, loadRuns, solidCases } from "../evals/report.ts";
+import { SCORES, judgeAgain, loadRuns, solidCases } from "../evals/report.ts";
 import { REVIEW, reviewPage } from "../evals/review.ts";
 import { caseProblems } from "../evals/schema.ts";
 
@@ -141,8 +141,7 @@ test("the published scores are the ones the saved replies get today", () => {
     const judged = replies.map((reply) => {
       const item = loadCases(reply.language).find(({ id }) => id === reply.id);
       assert.ok(item, `${reply.id} is not a case any more: run the evals again`);
-      const cut = reply.problems.filter((problem) => problem === "cut at the token limit");
-      return { ...reply, problems: [...check(item, reply.language, reply.reply), ...cut] };
+      return { ...reply, problems: judgeAgain(reply, item) };
     });
     assert.deepEqual(solidCases(judged), scores[model], `${model}: run npm run eval:judge`);
   }
